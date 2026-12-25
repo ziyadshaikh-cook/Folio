@@ -1,0 +1,21 @@
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+enableStaticServing = false
+
+[browser]
+serverAddress = "127.0.0.1"
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#6046be"
+backgroundColor = "#f8f8fc"
+secondaryBackgroundColor = "#efedf9"
+textColor = "#22233b"
+font = "sans serif"
