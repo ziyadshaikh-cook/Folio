@@ -1,7 +1,8 @@
 """Local, deterministic paragraph retrieval for Project 41."""
 
 import re
-from collections.abc import Iterator
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -65,3 +66,12 @@ def load_notes(folder: Path) -> list[Paragraph]:
             continue
         paragraphs.extend(parse(file.name, file.read_text(encoding="utf-8-sig")))
     return paragraphs
+
+
+class Index:
+    def __init__(self, paragraphs: Iterable[Paragraph]):
+        self.paragraphs = {p.id: p for p in paragraphs}
+        self.postings: dict[str, set[str]] = defaultdict(set)
+        for pid, paragraph in self.paragraphs.items():
+            for word in words(paragraph.heading) | words(paragraph.text):
+                self.postings[word].add(pid)
