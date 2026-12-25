@@ -1,0 +1,176 @@
+[
+  {
+    "id": "P01",
+    "kind": "direct",
+    "question": "When should I return borrowed microphones?",
+    "answer": "By noon on Monday.",
+    "evidence": [
+      {
+        "id": "field.md:007",
+        "file": "field.md",
+        "heading": "Microphone returns"
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "kind": "direct",
+    "question": "Where do spare cables hang?",
+    "answer": "On brass hooks behind the control room door.",
+    "evidence": [
+      {
+        "id": "studio.txt:007",
+        "file": "studio.txt",
+        "heading": "Spare cables"
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "kind": "direct",
+    "question": "When does the archive backup run?",
+    "answer": "Every Friday at midnight.",
+    "evidence": [
+      {
+        "id": "archive.md:007",
+        "file": "archive.md",
+        "heading": "Backup schedule"
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "kind": "direct",
+    "question": "Who can collect a meal voucher?",
+    "answer": "Volunteers on the overnight shift.",
+    "evidence": [
+      {
+        "id": "volunteers.md:008",
+        "file": "volunteers.md",
+        "heading": "Meal vouchers"
+      }
+    ]
+  },
+  {
+    "id": "P05",
+    "kind": "paraphrase",
+    "question": "When must rented mics come back?",
+    "answer": "By noon on Monday.",
+    "evidence": [
+      {
+        "id": "field.md:007",
+        "file": "field.md",
+        "heading": "Microphone returns"
+      }
+    ]
+  },
+  {
+    "id": "P06",
+    "kind": "paraphrase",
+    "question": "Where can I park my bike?",
+    "answer": "At the silver rail in the courtyard.",
+    "evidence": [
+      {
+        "id": "volunteers.md:007",
+        "file": "volunteers.md",
+        "heading": "Bike parking"
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "kind": "paraphrase",
+    "question": "Can I take a closed water bottle into the recording room?",
+    "answer": "No. All drinks stay on the kitchen shelf.",
+    "evidence": [
+      {
+        "id": "studio.txt:008",
+        "file": "studio.txt",
+        "heading": "Coffee break"
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "kind": "paraphrase",
+    "question": "How can I ask for a song to be played?",
+    "answer": "Leave a music request on the studio voicemail by six in the evening.",
+    "evidence": [
+      {
+        "id": "programming.md:007",
+        "file": "programming.md",
+        "heading": "Music requests"
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "kind": "two_passage",
+    "question": "When should a signal check start and what belongs in a photo caption?",
+    "answer": "Fifteen minutes before a live field report. Credit the photographer and include the shoot year.",
+    "evidence": [
+      {
+        "id": "field.md:008",
+        "file": "field.md",
+        "heading": "Signal checks"
+      },
+      {
+        "id": "archive.md:008",
+        "file": "archive.md",
+        "heading": "Photo credits"
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "kind": "paraphrase",
+    "question": "How does Night Ferry end and who selects the poem?",
+    "answer": "A short poem selected by the presenter.",
+    "evidence": [
+      {
+        "id": "programming.md:008",
+        "file": "programming.md",
+        "heading": "Night ferry"
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "kind": "two_passage",
+    "question": "When does the archive backup run and where should I return borrowed microphones?",
+    "answer": "Friday at midnight and the blue locker.",
+    "evidence": [
+      {
+        "id": "archive.md:007",
+        "file": "archive.md",
+        "heading": "Backup schedule"
+      },
+      {
+        "id": "field.md:007",
+        "file": "field.md",
+        "heading": "Microphone returns"
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "kind": "unanswerable",
+    "question": "How much is the late fee for borrowed microphones?",
+    "answer": "absent",
+    "evidence": []
+  },
+  {
+    "id": "P13",
+    "kind": "unanswerable",
+    "question": "What is the Wi-Fi password?",
+    "answer": "absent",
+    "evidence": []
+  },
+  {
+    "id": "P14",
+    "kind": "unanswerable",
+    "question": "Wheelchair rental prices?",
+    "answer": "absent",
+    "evidence": []
+  }
+]
