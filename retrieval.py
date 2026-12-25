@@ -1,0 +1,53 @@
+"""Local, deterministic paragraph retrieval for Project 41."""
+
+import re
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DEMO = ROOT / "notes"
+PRIVATE = ROOT / "private_notes"
+TOP_K = 3
+TOKEN = re.compile(r"[^\W_]+")
+HEADING = re.compile(r"^ {0,3}#{1,6}(?:[ \t]+(.*)|$)")
+
+
+@dataclass(frozen=True)
+class Paragraph:
+    filename: str
+    number: int
+    heading: str
+    text: str
+
+    @property
+    def id(self) -> str:
+        return f"{self.filename}:{self.number:03d}"
+
+
+@dataclass(frozen=True)
+class Hit:
+    paragraph: Paragraph
+    score: int
+
+
+def words(text: str) -> set[str]:
+    return {word.lower() for word in TOKEN.findall(text)}
+
+
+def parse(filename: str, text: str) -> Iterator[Paragraph]:
+    """Flush at a blank line, a new heading or the end of the file."""
+    heading = ""
+    lines: list[str] = []
+    number = 0
+    for line in [*text.splitlines(), ""]:
+        match = HEADING.match(line)
+        if not match and line.strip():
+            lines.append(line)
+            continue
+        if lines:
+            number += 1
+            yield Paragraph(filename, number, heading, "\n".join(lines))
+            lines.clear()
+        if match:
+            heading = re.sub(r"\s+#+\s*$", "", match[1] or "").strip()
