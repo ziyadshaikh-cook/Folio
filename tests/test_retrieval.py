@@ -76,6 +76,16 @@ def test_counts_distinct_terms_including_heading_and_breaks_ties(index):
 
 
 @pytest.mark.parametrize("query", ["", "  ", "???", "missing"])
-@pytest.mark.parametrize("method", ["keyword"])
+@pytest.mark.parametrize("method", ["keyword", "phrase"])
 def test_no_zero_scores(index, query, method):
     assert not index.search(query, method)
+
+
+def test_literal_substring_in_single_field(index):
+    assert [h.score for h in index.search(" APPLE PIE. ", "phrase")] == [1]
+    assert len(index.search("apple", "phrase")) == 3
+    assert index.search("green", "phrase")[0].paragraph.filename == "z.txt"
+    assert not index.search("green apple", "phrase")
+    assert not index.search("apple.*pie", "phrase")
+    with pytest.raises(ValueError):
+        index.search("apple", "other")

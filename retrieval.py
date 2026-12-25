@@ -85,6 +85,14 @@ class Index:
         if method == "keyword":
             for term in terms:
                 scores.update(self.postings.get(term, ()))
+        elif method == "phrase":
+            phrase = query.strip().lower()
+            for pid, paragraph in self.paragraphs.items():
+                if (
+                    phrase in paragraph.heading.lower()
+                    or phrase in paragraph.text.lower()
+                ):
+                    scores[pid] = 1
         else:
             raise ValueError("Unknown search method")
 
