@@ -5,7 +5,7 @@ from html import escape
 
 import streamlit as st
 
-from retrieval import ROOT, TOKEN, Hit
+from retrieval import DEMO, PRIVATE, ROOT, TOKEN, Hit, Index, load_notes, words
 
 EXAMPLE = (
     "When does the archive backup run and where should I return borrowed microphones?"
@@ -82,3 +82,77 @@ def search_controls(demo: bool) -> tuple[str, str]:
         )
         st.html(f'<div class="hint">{hint}</div>', width="content")
     return query.strip(), METHODS[mode]
+
+
+def main() -> None:
+    st.set_page_config(page_title="Folio · Local note search", layout="wide")
+    st.html(ROOT / "style.css")
+    with st.container(
+        horizontal=True, wrap=False, vertical_alignment="center", key="nav"
+    ):
+        st.html(f"""
+        <div class="brand">
+          {icon("logo")}Folio
+          <span class="local">
+            {icon("lock")}Local only
+          </span>
+        </div>""")
+        collection = st.selectbox(
+            "Collection",
+            ["Harborlight Radio", "My notes"],
+            label_visibility="collapsed",
+            width=200,
+        )
+
+    demo = collection == "Harborlight Radio"
+    try:
+        paragraphs = load_notes(DEMO if demo else PRIVATE)
+    except (OSError, ValueError):
+        st.html(
+            '<p class="empty">Could not open this collection. Check folder access, links and UTF-8 encoding.</p>'
+        )
+        return
+
+    files = len({p.filename for p in paragraphs})
+    count = len(paragraphs)
+    label = "Fictional demo" if demo else "My notes"
+    st.html(f"""
+      <div class="hero">
+        <div><h1>Search your notes</h1>
+        <div class="summary">{label} &nbsp;·&nbsp; {files} file{"s" if files != 1 else ""}
+        &nbsp;·&nbsp; {count} paragraph{"s" if count != 1 else ""}</div></div>
+        {icon("illustration")}
+      </div>""")
+    if not paragraphs:
+        folder = "notes" if demo else "private_notes"
+        st.html(
+            f'<p class="empty">Add UTF-8 .txt or .md files to <b>{folder}/</b> and refresh this page.</p>'
+        )
+        return
+
+    query, method = search_controls(demo)
+    if not words(query) or len(query) > 500:
+        st.html(
+            '<p class="empty">Enter a word or question of up to 500 characters.</p>'
+        )
+        return
+
+    results = Index(paragraphs).search(query, method)
+    if not results:
+        st.html(
+            '<p class="empty"><b>No matches found.</b> Try fewer words or switch search methods.</p>'
+        )
+        return
+
+    st.html(f"""
+      <div class="results">
+        <h2>Top passages <span>{len(results)}</span></h2>
+        <div>Check the source before relying on a match.</div>
+      </div>""")
+    terms = words(query) if method == "keyword" else set()
+    for hit in results:
+        st.html(result_card(hit, terms))
+
+
+if __name__ == "__main__":
+    main()
