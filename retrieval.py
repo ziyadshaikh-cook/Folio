@@ -1,7 +1,7 @@
 """Local, deterministic paragraph retrieval for Project 41."""
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -75,3 +75,18 @@ class Index:
         for pid, paragraph in self.paragraphs.items():
             for word in words(paragraph.heading) | words(paragraph.text):
                 self.postings[word].add(pid)
+
+    def search(self, query: str, method: str = "keyword") -> list[Hit]:
+        terms = words(query)
+        if not terms:
+            return []
+
+        scores: Counter[str] = Counter()
+        if method == "keyword":
+            for term in terms:
+                scores.update(self.postings.get(term, ()))
+        else:
+            raise ValueError("Unknown search method")
+
+        ranked = sorted(scores, key=lambda pid: (-scores[pid], pid))
+        return [Hit(self.paragraphs[pid], scores[pid]) for pid in ranked[:TOP_K]]

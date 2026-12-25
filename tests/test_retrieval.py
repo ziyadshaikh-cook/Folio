@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from retrieval import Paragraph, load_notes, parse, words
+from retrieval import Index, Paragraph, load_notes, parse, words
 
 
 def test_boundaries_and_original_text():
@@ -46,3 +46,36 @@ def test_invalid_utf8(tmp_path):
 
 def test_unicode_and_distinct_words():
     assert words("CAFÉ, café 42! side-by_side") == {"café", "42", "side", "by"}
+
+
+@pytest.fixture
+def index():
+    return Index(
+        [
+            Paragraph("z.txt", 1, "Green", "Apple apple pie."),
+            Paragraph("a.md", 4, "", "Apple"),
+            Paragraph("a.md", 2, "Apple", "Pie"),
+            Paragraph("a.md", 3, "", "Apple"),
+            Paragraph("a.md", 1, "", "Red apple"),
+        ]
+    )
+
+
+def test_counts_distinct_terms_including_heading_and_breaks_ties(index):
+    hits = index.search("APPLE apple, pie PIE green")
+    assert [(hit.paragraph.id, hit.score) for hit in hits] == [
+        ("z.txt:001", 3),
+        ("a.md:002", 2),
+        ("a.md:001", 1),
+    ]
+    assert [h.paragraph.id for h in index.search("apple")] == [
+        "a.md:001",
+        "a.md:002",
+        "a.md:003",
+    ]
+
+
+@pytest.mark.parametrize("query", ["", "  ", "???", "missing"])
+@pytest.mark.parametrize("method", ["keyword"])
+def test_no_zero_scores(index, query, method):
+    assert not index.search(query, method)
