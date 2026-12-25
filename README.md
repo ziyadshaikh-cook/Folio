@@ -56,14 +56,14 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 
 For a small laptop collection, rebuilding the in-memory index on each submission keeps edits visible without a cache or database. Very large files can consume significant memory. Scanning the whole collection each time is a deliberate simplicity trade-off.
 
-## Practice results and Project 42
+## Practice results
 
 | Method | All evidence in top 3 | Answerable misses | Absent questions with results | Identical repeat rankings |
 | --- | ---: | ---: | ---: | ---: |
 | Keywords | 7/11 (63.6%) | 4 | 2/3 (66.7%) | 14/14 |
 | Literal phrase | 0/11 (0%) | 11 | 0/3 (0%) | 14/14 |
 
-These are descriptive results for the 14 practice questions only. See the [worked examples and handoff](baseline/README.md) and [saved passages and scores](baseline/practice-results.json). The 30 final questions remain reserved for the joint comparison in Project 42.
+These are descriptive results for the 14 practice questions only. See the [worked examples and handoff](baseline/README.md) and [saved passages and scores](baseline/practice-results.json). The 30 final questions remain reserved for a future comparison of retrieval methods.
 
 ## Verify locally
 

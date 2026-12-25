@@ -1,4 +1,4 @@
-# Project 41 verification record
+# Folio verification record
 
 The acceptance criteria came from the project brief. A reader must be able to trace each result to its original passage, compare search methods, see an honest empty state and evaluate practice without exposing the final questions.
 
@@ -22,7 +22,7 @@ The [README](../README.md#verify-locally) has the exact commands. Windows, Pytho
 
 - Compilation, installed dependency consistency, Ruff lint and formatting passed.
 - 21 tests passed, no failures or skips. All 180 measured application statements ran, including 75 in retrieval, 38 in evaluation and 67 in the app. This measures statement coverage only.
-- Three independent runs of `evaluate.py` with `PYTHONHASHSEED` set to 41, 42 and 2026 produced byte-identical JSON. Each process also compared two independently loaded indexes.
+- Three independent runs of `evaluate.py` with three different `PYTHONHASHSEED` values produced byte-identical JSON. Each process also compared two independently loaded indexes.
 - The server health check returned `ok` at `127.0.0.1:8501`. Effective configuration confirmed loopback binding, usage statistics and static serving disabled, and CORS and XSRF protections enabled. App review covered file selection, escaping, logging, input limits and collection isolation.
 - The final key digest matched its value at creation. No final questions were evaluated. No real private documents were used in testing.
 - The original build preceded Git initialization. No standalone type checker, deployment or remote application acceptance test was run.

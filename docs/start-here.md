@@ -41,7 +41,7 @@ We wrote down which paragraphs should answer each question before building searc
 
 On 14 practice questions, keyword search found all the needed evidence for **7 of 11** answerable questions. It also showed results for **2 of 3** questions with no answer. Literal search found zero full questions. Repeating the tests gave identical rankings. These numbers describe this small practice exercise.
 
-The 30 final cases are a separate exam for Project 42. The files are public fictional examples. Leave the final key closed during development so it cannot influence how you improve the search. The saved Project 41 version is the **baseline**, the version you will compare future work against.
+The 30 final cases are a separate exam for comparing future search methods. The files are public fictional examples. Leave the final key closed during development so it cannot influence how you improve the search. The saved version of Folio is the **baseline**. It gives you a fixed reference for measuring improvements.
 
 ## Which files matter?
 
@@ -64,7 +64,7 @@ There are **32 tracked files**. The ZIP counts as one file. Start with the three
 | `assets/logo.svg`, `assets/lock.svg`, `assets/file.svg`, `assets/illustration.svg` | Folio logo, privacy symbol, source icon and folder illustration. |
 | `requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt` | App dependency, development tools and the exact tested package versions. |
 | `.gitignore`, `.gitattributes` | Keep local files out of Git and preserve consistent text and binary formats. |
-| `baseline/practice-results.json`, `baseline/project41.zip`, `baseline/README.md` | Saved rankings, a restorable project copy and the comparison instructions. |
+| `baseline/practice-results.json`, `baseline/folio-baseline.zip`, `baseline/README.md` | Saved rankings, a restorable project copy and the comparison instructions. |
 | `README.md`, `docs/verification.md` | Setup instructions and the record of checks and limitations. |
 | `docs/start-here.md`, `docs/how-folio-works.png` | This guide and its diagram. |
 

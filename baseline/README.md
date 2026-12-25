@@ -1,4 +1,4 @@
-# Project 41 baseline and handoff
+# Folio retrieval baseline
 
 ## Answer key first
 
@@ -39,6 +39,6 @@ The [machine-readable report](practice-results.json) includes every question, an
 
 ## Carry forward
 
-Keep [project41.zip](project41.zip) as a frozen copy of the search code, demo notes, practice data, tests, UI, environment pins and practice results. It deliberately excludes the final key, private notes and virtual environment. Extract it to a separate directory to restore the reference implementation. Keep the original final key separate.
+Keep [the Folio baseline archive](folio-baseline.zip) as a frozen copy of the search code, demo notes, practice data, tests, UI, environment pins and practice results. It deliberately excludes the final key, private notes and virtual environment. Extract it to a separate directory to restore the reference implementation. Keep the original final key separate.
 
-In Project 42, develop the alternative using only practice. Before opening the final questions, freeze the alternative, check that both methods use the same paragraphs and IDs, and verify the Project 41 snapshot test. Then run the joint comparison on the final set once, preserving raw ranked passages for both systems. Keep new output separate from this directory.
+Use only the practice questions to develop a new retrieval method. Before opening the final questions, freeze the alternative, check that both methods use the same paragraphs and IDs, and check that Folio still reproduces the saved practice results. Then run the joint comparison on the final set once, preserving raw ranked passages for both systems. Keep new output separate from this directory.

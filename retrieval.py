@@ -1,4 +1,4 @@
-"""Local, deterministic paragraph retrieval for Project 41."""
+"""Local, deterministic paragraph retrieval for Folio."""
 
 import re
 from collections import Counter, defaultdict
