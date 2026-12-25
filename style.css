@@ -1,0 +1,52 @@
+[data-testid="stHeader"] {display:none}
+[data-testid="stMainBlockContainer"] {max-width: 960px; padding: 1.45rem 2.5rem 4rem}
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {gap: 14px}
+.st-key-nav {border-bottom: 1px solid #e1e1ec; padding-bottom: 20px}
+.brand, .local, .hero, .results, .meta, .results h2 {display:flex; align-items:center}
+.brand {font-size:26px; font-weight:760; letter-spacing:-1px; gap:10px}
+.local {gap:6px; font-size:14px; font-weight:500; color:#397364; letter-spacing:0;
+  margin-left:10px; padding-left:20px; border-left:1px solid #dedde8}
+.st-key-nav [role="group"] {background:white; border-color:#dedde8; border-radius:11px}
+.hero {position:relative; min-height:140px; justify-content:space-between}
+.hero h1, .results h2, .passage h3 {margin:0}
+.hero h1 {padding:0; font: bold 48px/1.2 Georgia,serif; letter-spacing:-1.8px; color:#22213c}
+.summary {margin-top:10px; color:#60617a; font-size:16px}
+.icon-illustration {width:255px; margin-right:12px}
+[data-testid="stForm"] {padding:0}
+.st-key-query {background:white; border:1px solid #d1cde7; border-radius:16px;
+  padding:8px; box-shadow:0 4px 14px #39266609,0 2px 4px #39266605}
+.st-key-query:focus-within {border-color:#785cd8; box-shadow:0 0 0 3px #e5dfff}
+.st-key-query [data-testid="stTextInputRootElement"] {background:white; border:none}
+.st-key-query button[kind*="primary"] {min-height:44px; min-width:112px; border-radius:10px; font-weight:600}
+.st-key-query input {font-size:16px}
+.st-key-options {gap:18px; padding-top:1px}
+.st-key-options button {font-size:14px; min-height:34px}
+.hint, .results > div {color:#64647a; font-size:14px}
+.results {margin-top:16px; justify-content:space-between; gap:8px}
+.results h2 {font-size:21px; padding:0; letter-spacing:-.5px; gap:10px}
+.results h2 span {font-size:14px; color:#5e47b3; background:#ebe6ff; padding:3px 9px; border-radius:9px}
+.passage, .empty {padding:18px 23px 20px; border:1px solid #e1e0ed; border-radius:16px;
+  background:white; box-shadow:0 2px 4px #23213e04; overflow-wrap:anywhere}
+.meta {font-size:14px; gap:8px; color:#5943aa}
+.file {font-weight:600}
+.number {color:#6a6980; white-space:nowrap}
+.score {margin-left:auto; padding:4px 12px; background:#eeebff; color:#563bb1; font-weight:650;
+  font-size:14px; border-radius:9px; white-space:nowrap}
+.passage h3 {padding:5px 0 4px; font-size:19px; font-weight:650; letter-spacing:-.35px}
+.passage p {color:#404156; font-size:16px; line-height:1.55; margin:0; white-space:pre-wrap}
+.passage mark {background:#fff0bc; color:inherit; border-radius:3px}
+.empty {margin-top:18px; color:#52516a}
+@media (max-width: 650px) {
+  [data-testid="stMainBlockContainer"] {padding:1.1rem}
+  .brand {font-size:22px; gap:6px}
+  .brand .icon-logo {width:27px}
+  .local, .icon-illustration {display:none}
+  .hero {min-height:108px}
+  .hero h1 {font-size:36px}
+  .summary {font-size:14px}
+  .st-key-query button[kind*="primary"] {min-width:72px}
+  .st-key-options {gap:8px}
+  .results {align-items:start; flex-direction:column; margin-top:6px}
+  .passage {padding:14px 16px}
+  .meta {gap:6px}
+}
