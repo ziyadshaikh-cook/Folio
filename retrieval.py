@@ -51,3 +51,17 @@ def parse(filename: str, text: str) -> Iterator[Paragraph]:
             lines.clear()
         if match:
             heading = re.sub(r"\s+#+\s*$", "", match[1] or "").strip()
+
+
+def load_notes(folder: Path) -> list[Paragraph]:
+    """Read only regular UTF-8 text files directly inside a local collection."""
+    if folder.is_symlink() or folder.is_junction():
+        raise ValueError("Choose a local folder without links.")
+    paragraphs = []
+    for file in sorted(folder.iterdir(), key=lambda path: path.name):
+        if file.suffix.lower() not in {".txt", ".md"}:
+            continue
+        if file.is_symlink() or file.is_junction() or not file.is_file():
+            continue
+        paragraphs.extend(parse(file.name, file.read_text(encoding="utf-8-sig")))
+    return paragraphs
