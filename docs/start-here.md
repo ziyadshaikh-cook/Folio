@@ -45,7 +45,7 @@ The 30 final cases are a separate exam for Project 42. The files are public fict
 
 ## Which files matter?
 
-There are **31 tracked files**. The ZIP counts as one file. Start with the three Python files in this order.
+There are **32 tracked files**. The ZIP counts as one file. Start with the three Python files in this order.
 
 | File | What it does |
 | --- | --- |

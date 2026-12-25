@@ -2,7 +2,7 @@
 
 This project finds original paragraphs in local Markdown and text notes. It shows the source, section, paragraph number and score. The reader decides whether the passage answers the question. There is no answer generator, model, external search service or persistent index.
 
-**[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a map of all 31 files.
+**[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a map of all 32 files.
 
 ![A question and the word index lead to three matching words and the original microphone return rule. If no words match, Folio shows no results.](docs/how-folio-works.png)
 
