@@ -1,0 +1,387 @@
+[
+  {
+    "id": "F01",
+    "kind": "direct",
+    "question": "What format and sample rate should I use for a master recording?",
+    "answer": "Stereo WAV at 48 kHz.",
+    "evidence": [
+      {
+        "id": "archive.md:001",
+        "file": "archive.md",
+        "heading": "Master recordings"
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "kind": "direct",
+    "question": "How are catalogue numbers structured?",
+    "answer": "HR, the broadcast year and a four-digit sequence.",
+    "evidence": [
+      {
+        "id": "archive.md:002",
+        "file": "archive.md",
+        "heading": "Catalogue numbers"
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "kind": "direct",
+    "question": "What does each loan kit include?",
+    "answer": "A handheld recorder, a windscreen and two spare batteries.",
+    "evidence": [
+      {
+        "id": "field.md:001",
+        "file": "field.md",
+        "heading": "Loan kits"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "kind": "direct",
+    "question": "What weather cover goes over the mixer when rain starts?",
+    "answer": "The yellow sleeve.",
+    "evidence": [
+      {
+        "id": "field.md:002",
+        "file": "field.md",
+        "heading": "Weather cover"
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "kind": "direct",
+    "question": "When does Morning Tide start on weekdays?",
+    "answer": "At 7:15.",
+    "evidence": [
+      {
+        "id": "programming.md:001",
+        "file": "programming.md",
+        "heading": "Morning tide"
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "kind": "direct",
+    "question": "What is the word limit for community notices?",
+    "answer": "Sixty words including contact details.",
+    "evidence": [
+      {
+        "id": "programming.md:002",
+        "file": "programming.md",
+        "heading": "Community notices"
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "kind": "direct",
+    "question": "Where do I collect the studio key?",
+    "answer": "The reception desk.",
+    "evidence": [
+      {
+        "id": "studio.txt:001",
+        "file": "studio.txt",
+        "heading": "Studio access"
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "kind": "direct",
+    "question": "How many guests can Studio B seat in addition to the host?",
+    "answer": "Three.",
+    "evidence": [
+      {
+        "id": "studio.txt:002",
+        "file": "studio.txt",
+        "heading": "Guest limit"
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "kind": "direct",
+    "question": "How long does volunteer induction last?",
+    "answer": "Ninety minutes.",
+    "evidence": [
+      {
+        "id": "volunteers.md:001",
+        "file": "volunteers.md",
+        "heading": "Induction"
+      }
+    ]
+  },
+  {
+    "id": "F10",
+    "kind": "direct",
+    "question": "Who receives shift swaps and when are they due?",
+    "answer": "The rota coordinator by Thursday evening.",
+    "evidence": [
+      {
+        "id": "volunteers.md:002",
+        "file": "volunteers.md",
+        "heading": "Shift swaps"
+      }
+    ]
+  },
+  {
+    "id": "F11",
+    "kind": "paraphrase",
+    "question": "Who is allowed to carry an old tape off the premises?",
+    "answer": "Only the archive steward.",
+    "evidence": [
+      {
+        "id": "archive.md:003",
+        "file": "archive.md",
+        "heading": "Tape loans"
+      }
+    ]
+  },
+  {
+    "id": "F12",
+    "kind": "paraphrase",
+    "question": "When can members of the public come in to listen to past broadcasts?",
+    "answer": "Wednesday afternoons.",
+    "evidence": [
+      {
+        "id": "archive.md:004",
+        "file": "archive.md",
+        "heading": "Listening booth"
+      }
+    ]
+  },
+  {
+    "id": "F13",
+    "kind": "paraphrase",
+    "question": "Before interviewing a stranger outdoors, how should I capture their consent?",
+    "answer": "Record verbal permission before asking any questions.",
+    "evidence": [
+      {
+        "id": "field.md:003",
+        "file": "field.md",
+        "heading": "Street interviews"
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "kind": "paraphrase",
+    "question": "How long do I have to turn in my public transport receipts after covering a story?",
+    "answer": "Fourteen days after the trip.",
+    "evidence": [
+      {
+        "id": "field.md:004",
+        "file": "field.md",
+        "heading": "Travel claims"
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "kind": "paraphrase",
+    "question": "When can I propose a new series to the production team?",
+    "answer": "The first Tuesday of each month.",
+    "evidence": [
+      {
+        "id": "programming.md:003",
+        "file": "programming.md",
+        "heading": "Pitch meetings"
+      }
+    ]
+  },
+  {
+    "id": "F16",
+    "kind": "paraphrase",
+    "question": "Which detail about its first airing must be announced when we replay an episode?",
+    "answer": "The original broadcast date in the introduction.",
+    "evidence": [
+      {
+        "id": "programming.md:004",
+        "file": "programming.md",
+        "heading": "Repeat slots"
+      }
+    ]
+  },
+  {
+    "id": "F17",
+    "kind": "paraphrase",
+    "question": "What does a blinking purple light tell me about the room?",
+    "answer": "A recording is in progress.",
+    "evidence": [
+      {
+        "id": "studio.txt:003",
+        "file": "studio.txt",
+        "heading": "Quiet light"
+      }
+    ]
+  },
+  {
+    "id": "F18",
+    "kind": "paraphrase",
+    "question": "How should I wipe down the pads on my headset when I finish work?",
+    "answer": "Use a dry cloth.",
+    "evidence": [
+      {
+        "id": "studio.txt:004",
+        "file": "studio.txt",
+        "heading": "Headphones"
+      }
+    ]
+  },
+  {
+    "id": "F19",
+    "kind": "paraphrase",
+    "question": "How many programmes must a rookie observe before hosting solo?",
+    "answer": "Four shows.",
+    "evidence": [
+      {
+        "id": "volunteers.md:003",
+        "file": "volunteers.md",
+        "heading": "Mentoring"
+      }
+    ]
+  },
+  {
+    "id": "F20",
+    "kind": "paraphrase",
+    "question": "What size picture should a new team member bring to get identification?",
+    "answer": "A passport-sized portrait.",
+    "evidence": [
+      {
+        "id": "volunteers.md:004",
+        "file": "volunteers.md",
+        "heading": "Badge photos"
+      }
+    ]
+  },
+  {
+    "id": "F21",
+    "kind": "two_passage",
+    "question": "Where should signed release forms be filed and how soon must the producer deliver them?",
+    "answer": "In the green binder beside the scanner, within two working days of the interview.",
+    "evidence": [
+      {
+        "id": "archive.md:005",
+        "file": "archive.md",
+        "heading": "Release forms"
+      },
+      {
+        "id": "volunteers.md:006",
+        "file": "volunteers.md",
+        "heading": "Interview paperwork"
+      }
+    ]
+  },
+  {
+    "id": "F22",
+    "kind": "two_passage",
+    "question": "What must accompany an oral history recording for permanent archiving and how long can it run on air in the oral history hour?",
+    "answer": "A written transcript and a maximum length of twenty minutes.",
+    "evidence": [
+      {
+        "id": "archive.md:006",
+        "file": "archive.md",
+        "heading": "Oral history"
+      },
+      {
+        "id": "programming.md:005",
+        "file": "programming.md",
+        "heading": "Oral history hour"
+      }
+    ]
+  },
+  {
+    "id": "F23",
+    "kind": "two_passage",
+    "question": "Where do reporters get festival wristbands and which console channel carries the festival feed?",
+    "answer": "The festival desk at the south entrance and channel eight.",
+    "evidence": [
+      {
+        "id": "field.md:005",
+        "file": "field.md",
+        "heading": "Festival desk"
+      },
+      {
+        "id": "studio.txt:005",
+        "file": "studio.txt",
+        "heading": "Festival feed"
+      }
+    ]
+  },
+  {
+    "id": "F24",
+    "kind": "two_passage",
+    "question": "When does the harbor parade broadcast start and who handles its remote line reservation?",
+    "answer": "Saturday at 10:30 and the engineering desk.",
+    "evidence": [
+      {
+        "id": "programming.md:006",
+        "file": "programming.md",
+        "heading": "Harbor parade"
+      },
+      {
+        "id": "field.md:006",
+        "file": "field.md",
+        "heading": "Remote line"
+      }
+    ]
+  },
+  {
+    "id": "F25",
+    "kind": "two_passage",
+    "question": "Which console should we use during a power cut and what should we log afterward?",
+    "answer": "The battery console in Studio A and the outage duration in the red incident book.",
+    "evidence": [
+      {
+        "id": "studio.txt:006",
+        "file": "studio.txt",
+        "heading": "Power cuts"
+      },
+      {
+        "id": "volunteers.md:005",
+        "file": "volunteers.md",
+        "heading": "Outage log"
+      }
+    ]
+  },
+  {
+    "id": "F26",
+    "kind": "unanswerable",
+    "question": "How much does it cost to replace a staff pass?",
+    "answer": "absent",
+    "evidence": []
+  },
+  {
+    "id": "F27",
+    "kind": "unanswerable",
+    "question": "Which insurer covers the station building?",
+    "answer": "absent",
+    "evidence": []
+  },
+  {
+    "id": "F28",
+    "kind": "unanswerable",
+    "question": "How many listeners tuned in to Morning Tide last year?",
+    "answer": "absent",
+    "evidence": []
+  },
+  {
+    "id": "F29",
+    "kind": "unanswerable",
+    "question": "What is the station's FM frequency?",
+    "answer": "absent",
+    "evidence": []
+  },
+  {
+    "id": "F30",
+    "kind": "unanswerable",
+    "question": "What is the minimum age to become a volunteer?",
+    "answer": "absent",
+    "evidence": []
+  }
+]
