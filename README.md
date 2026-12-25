@@ -1,0 +1,84 @@
+# Folio · Private document retrieval
+
+This project finds original paragraphs in local Markdown and text notes. It shows the source, section, paragraph number and score. The reader decides whether the passage answers the question. There is no answer generator, model, external search service or persistent index.
+
+**[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a map of all 31 files.
+
+![A question and the word index lead to three matching words and the original microphone return rule. If no words match, Folio shows no results.](docs/how-folio-works.png)
+
+## Run on Windows
+
+For a new checkout, install Python 3.12 and run these commands from the project root in PowerShell. The lock includes the tested Windows development environment. Only package installation needs access to a package index.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+```
+
+Once the environment is installed, start the app with
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open [Folio on this computer](http://127.0.0.1:8501). Press **Ctrl+C** in the launching terminal to stop it. If the page is already running, use the open page. If another program owns that port, append `--server.port=8502` and use that port instead.
+
+For a smaller app-only installation, use `requirements.txt`. For development with fresh transitive dependencies, use `requirements-dev.txt`. Python 3.12 is required for the directory junction checks. The search engine and evaluator themselves use only the standard library.
+
+## Try it
+
+1. **Harborlight Radio** opens with a two-part practice question. The first passage gives the microphone return location. The second gives the backup schedule. The third matches only “the” and “and”.
+2. Enter **When should I return borrowed microphones?** and press **Search** or Enter. Read the highlighted words and check the heading and source.
+3. Try **When must rented mics come back?** and compare it with the [actual return rule](notes/field.md#microphone-returns). Both questions ask about the same fact.
+4. Select **Literal phrase** to compare the last submitted query. Try **borrowed microphones** without quotes. A full question usually fails this stricter check.
+
+## Use your own notes
+
+Copy local files you have permission to use directly into [private_notes/](private_notes/). Choose **My notes** in the collection menu and refresh after changing files. To use a read-only collection, mark the copied files read-only in Windows Properties. The app only reads them. Git does not preserve the Windows read-only flag on the demonstration files.
+
+- Use UTF-8 `.txt` or `.md` files. A UTF-8 byte order mark is fine. Use a blank line between paragraphs and headings such as `## Equipment` in either format. Text before any heading is shown under “No heading”.
+- Only direct regular files are searched. Subfolders, symbolic links, junctions and other extensions are excluded. If loading fails, check permissions and re-save invalid files as UTF-8. One unreadable file stops the collection from loading.
+- Keep the demo [notes/](notes/) separate. The evaluator prints demo passages to standard output. Never copy private documents into the demo or a synced folder. The private directory is Git-ignored apart from its empty placeholder.
+- Start from this directory so Streamlit reads [.streamlit/config.toml](.streamlit/config.toml). The server binds to loopback, static file serving is off and usage reporting is disabled. No query history or index is written by the app. Private text is escaped before display, including HTML, links and image syntax.
+- Use a trusted computer and browser. There is no login or encryption layer. Other users or processes on this computer with access to the port may be able to read the notes. Keep the server off public interfaces and avoid port forwarding. Use a browser without cloud spell-check or extensions that transmit typed text.
+
+## How ranking works
+
+[retrieval.py](retrieval.py) splits at blank lines and Markdown ATX headings with one to six hash marks. Each paragraph inherits the latest heading. Internal line breaks and Markdown text are retained. This small parser does not interpret underline-style headings, code fences, lists or tables specially.
+
+The filename and one-based paragraph position form an ID such as `field.md:007`, displayed as **field.md · ¶ 007**. Adding a different file leaves existing IDs alone. Renaming a file or inserting an earlier paragraph in it can change IDs. Keep the comparison corpus fixed.
+
+1. Extract lowercase runs of Unicode letters and numbers. Punctuation, underscores and hyphens separate words.
+2. Build an inverted index mapping each word to a set of paragraph IDs. Index the heading and body together. Filenames supply attribution only.
+3. Look up each distinct query word once. A `collections.Counter` adds one point to every ID in its posting set. Repetition in any field adds no points. Common words count. There is no stemming, synonym expansion or stop-word filtering.
+4. Sort positive scores descending, then sort ties by ascending ID string. Return at most three and never pad with zeroes. A number is a count of matching terms, never a probability.
+5. Literal mode trims the query ends and compares the entire lowercased string as a substring of either heading or body separately. Internal spacing, punctuation and word order matter. Each match scores one, with the same tie rule. The app prompts for input if there are no words and caps input at 500 characters.
+
+For a small laptop collection, rebuilding the in-memory index on each submission keeps edits visible without a cache or database. Very large files can consume significant memory. Scanning the whole collection each time is a deliberate simplicity trade-off.
+
+## Practice results and Project 42
+
+| Method | All evidence in top 3 | Answerable misses | Absent questions with results | Identical repeat rankings |
+| --- | ---: | ---: | ---: | ---: |
+| Keywords | 7/11 (63.6%) | 4 | 2/3 (66.7%) | 14/14 |
+| Literal phrase | 0/11 (0%) | 11 | 0/3 (0%) | 14/14 |
+
+These are descriptive results for the 14 practice questions only. See the [worked examples and handoff](baseline/README.md) and [saved passages and scores](baseline/practice-results.json). The 30 final questions remain reserved for the joint comparison in Project 42.
+
+## Verify locally
+
+Run these from the project root with the development dependencies installed.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip check
+& $python -m compileall -q app.py retrieval.py evaluate.py tests
+& $python -m ruff check .
+& $python -m ruff format --check .
+& $python -m pytest -q --cov=app --cov=retrieval --cov=evaluate --cov-report=term-missing --cov-fail-under=80
+& $python evaluate.py
+```
+
+The last command prints fresh JSON to the terminal and leaves the snapshot untouched. A failing comparison test means something changed. Inspect the difference before drawing conclusions. See the [verification record](docs/verification.md).
+
+For the underlying Streamlit behavior, see the official [basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts), [text input](https://docs.streamlit.io/develop/api-reference/widgets/st.text_input) and [configuration reference](https://docs.streamlit.io/develop/api-reference/configuration/config.toml).
