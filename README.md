@@ -1,8 +1,10 @@
 # Folio · Private document retrieval
 
-This project finds original paragraphs in local Markdown and text notes. It shows the source, section, paragraph number and score. The reader decides whether the passage answers the question. There is no answer generator, model, external search service or persistent index.
+Folio searches local PDFs, Word documents, Markdown and text notes. Each result shows the source, paragraph number, score and any available section heading. PDF results include the page number. The reader decides whether the passage answers the question. There is no answer generator, external search service or persistent index.
 
-**[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a map of all 32 files.
+**[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
+
+**Looking for a book?** Put it directly in [`private_notes/`](private_notes/), then choose **My notes** from the top-right menu. **All files** searches only the selected collection.
 
 ![A question and the word index lead to three matching words and the original microphone return rule. If no words match, Folio shows no results.](docs/how-folio-works.png)
 
@@ -23,9 +25,18 @@ Once the environment is installed, start the app with
 
 Open [Folio on this computer](http://127.0.0.1:8501). Press **Ctrl+C** in the launching terminal to stop it. If the page is already running, use the open page. If another program owns that port, append `--server.port=8502` and use that port instead.
 
-For a smaller app-only installation, use `requirements.txt`. For development with fresh transitive dependencies, use `requirements-dev.txt`. Python 3.12 is required for the directory junction checks. The search engine and evaluator themselves use only the standard library.
+For a smaller app-only installation, use `requirements.txt`. For development with fresh transitive dependencies, use `requirements-dev.txt`. Python 3.12 is required for the directory junction checks. If upgrading an existing environment, rerun the install command and restart Streamlit.
 
-## Try it
+## Choose a collection
+
+| Top-right selection | Folder | What gets searched |
+| --- | --- | --- |
+| **Harborlight Radio** (default) | [`notes/`](notes/) | The fictional radio demo. Only Markdown and plain text files are indexed here. |
+| **My notes** | [`private_notes/`](private_notes/) | Personal PDFs with searchable text, Word `.docx`, Markdown and plain text files. |
+
+If you see **Fictional demo · 5 files · 40 paragraphs**, you are searching the sample collection. A result like `archive.md` can score a point for a common word such as “can” even if your question is about a book. Switch to **My notes**, verify the file count, and try a distinctive phrase from a known page. Refresh after adding files.
+
+## Try the demo
 
 1. **Harborlight Radio** opens with a two-part practice question. The first passage gives the microphone return location. The second gives the backup schedule. The third matches only “the” and “and”.
 2. Enter **When should I return borrowed microphones?** and press **Search** or Enter. Read the highlighted words and check the heading and source.
@@ -36,8 +47,16 @@ For a smaller app-only installation, use `requirements.txt`. For development wit
 
 Copy local files you have permission to use directly into [private_notes/](private_notes/). Choose **My notes** in the collection menu and refresh after changing files. To use a read-only collection, mark the copied files read-only in Windows Properties. The app only reads them. Git does not preserve the Windows read-only flag on the demonstration files.
 
-- Use UTF-8 `.txt` or `.md` files. A UTF-8 byte order mark is fine. Use a blank line between paragraphs and headings such as `## Equipment` in either format. Text before any heading is shown under “No heading”.
-- Only direct regular files are searched. Subfolders, symbolic links, junctions and other extensions are excluded. If loading fails, check permissions and re-save invalid files as UTF-8. One unreadable file stops the collection from loading.
+When two or more files have searchable passages, use **Search in** to restrict the top three results to one book or leave **All files** selected. Try a short phrase from a page you know, then check the page number beside the result.
+
+| File | How Folio reads it |
+| --- | --- |
+| PDF | [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/recipes-text.html) extracts embedded text in blocks and joins likely line continuations within a page. Page 1 means the first page of the file, including covers. Printed book numbering may differ. The latest PDF bookmark supplies a heading when available. |
+| Word (`.docx`) | [python-docx](https://python-docx.readthedocs.io/en/latest/api/document.html) reads body paragraphs, Title and Heading styles, and top-level table rows. Word pagination varies by layout, so use the heading and paragraph number. |
+| UTF-8 `.txt` and `.md` | Separate paragraphs with blank lines. Use headings such as `## Equipment`. A UTF-8 byte order mark is fine. |
+
+- Use trusted files. Folio skips password-protected PDFs, unreadable files and Word packages over 128 MiB unpacked, and shows a warning while keeping readable files searchable. Subfolders, symbolic links, junctions, Word lock files and legacy `.doc` files are excluded.
+- Scans and figures need a searchable text layer. Folio does no OCR. Blank and image-only pages are skipped. Complex layouts, columns and unusual fonts can affect extraction. Phrases cannot span separate passages or pages.
 - Keep the demo [notes/](notes/) separate. The evaluator prints demo passages to standard output. Never copy private documents into the demo or a synced folder. The private directory is Git-ignored apart from its empty placeholder.
 - Start from this directory so Streamlit reads [.streamlit/config.toml](.streamlit/config.toml). The server binds to loopback, static file serving is off and usage reporting is disabled. No query history or index is written by the app. Private text is escaped before display, including HTML, links and image syntax.
 - Use a trusted computer and browser. There is no login or encryption layer. Other users or processes on this computer with access to the port may be able to read the notes. Keep the server off public interfaces and avoid port forwarding. Use a browser without cloud spell-check or extensions that transmit typed text.
@@ -54,28 +73,47 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 4. Sort positive scores descending, then sort ties by ascending ID string. Return at most three and never pad with zeroes. A number is a count of matching terms, never a probability.
 5. Literal mode trims the query ends and compares the entire lowercased string as a substring of either heading or body separately. Internal spacing, punctuation and word order matter. Each match scores one, with the same tie rule. The app prompts for input if there are no words and caps input at 500 characters.
 
-For a small laptop collection, rebuilding the in-memory index on each submission keeps edits visible without a cache or database. Very large files can consume significant memory. Scanning the whole collection each time is a deliberate simplicity trade-off.
+**My notes** keeps one in-memory index per Streamlit session. A change to a filename, size or modification time triggers a rebuild on the next rerun. Switching to the demo clears that session's private index. Very large files can consume significant memory. The demo and practice evaluator remain text-only.
 
-## Practice results
+## Retrieval evaluation
 
-| Method | All evidence in top 3 | Answerable misses | Absent questions with results | Identical repeat rankings |
-| --- | ---: | ---: | ---: | ---: |
-| Keywords | 7/11 (63.6%) | 4 | 2/3 (66.7%) | 14/14 |
-| Literal phrase | 0/11 (0%) | 11 | 0/3 (0%) | 14/14 |
+**Keyword search retrieved every required passage in the top three for 7 of 11 answerable questions (63.6%).** It found all four direct lookups and both two-passage answers. All four misses were paraphrases.
 
-These are descriptive results for the 14 practice questions only. See the [worked examples and handoff](baseline/README.md) and [saved passages and scores](baseline/practice-results.json). The 30 final questions remain reserved for a future comparison of retrieval methods.
+The benchmark uses [14 practice questions](evaluation/practice.json) against the same 40 paragraphs in five fictional notes. Each method receives the full question unchanged. The answer key specifies the exact paragraph IDs required for each question. Three questions deliberately have no supporting evidence.
+
+| Metric | Keyword search | Literal phrase search |
+| --- | ---: | ---: |
+| Complete evidence in the top 3, all answerable questions | 7/11 (63.6%) | 0/11 (0%) |
+| Direct lookups | 4/4 (100%) | 0/4 (0%) |
+| Paraphrases | 1/5 (20%) | 0/5 (0%) |
+| Two-passage questions | 2/2 (100%) | 0/2 (0%) |
+| False positive rate on unanswerable questions | 2/3 (66.7%) | 0/3 (0%) |
+| Identical results after rebuilding the index | 14/14 (100%) | 14/14 (100%) |
+
+### How to interpret the metrics
+
+- **Complete evidence rate at 3** counts an answerable question as a hit only if every required paragraph ID appears in the first three results. For a two-passage question, finding one source counts as a miss. The first row combines the next three groups.
+- **False positive rate** divides the number of unanswerable questions that returned at least one passage by the number of unanswerable questions. Lower is better. A question about late fees returned the microphone return rule, which gives a deadline but says nothing about fees.
+- **Repeatability** compares ordered passages, source details and scores across two independent index builds. Repeating the same mistake still counts as consistent.
+
+Literal search returned nothing for all 14 questions because none occurred verbatim in a heading or passage. This explains both its zero false positives and its zero evidence hits. Keyword search handled exact vocabulary well but missed “rented mics” when the note said “borrowed microphones”.
+
+These results describe a small practice set with some shared evidence. They do not estimate performance on personal books or the 30 reserved final questions. PDF and Word support is tested separately. See the [worked examples](baseline/README.md) and [ranked passages and scores](baseline/practice-results.json).
 
 ## Verify locally
+
+The full suite passed **36/36 tests (100%)** with **304/304 executable statements covered (100%)** across `app.py`, `retrieval.py`, `document_readers.py` and `evaluate.py`. The tests check parsing, search rules, document handling, Streamlit interactions and evaluation logic. Statement coverage counts lines of code exercised. It cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
 
 Run these from the project root with the development dependencies installed.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py evaluate.py tests
+& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m pytest -q --cov=app --cov=retrieval --cov=evaluate --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py
+& $python -m pytest -q --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 ```
 

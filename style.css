@@ -27,7 +27,9 @@
 .results h2 span {font-size:14px; color:#5e47b3; background:#ebe6ff; padding:3px 9px; border-radius:9px}
 .passage, .empty {padding:18px 23px 20px; border:1px solid #e1e0ed; border-radius:16px;
   background:white; box-shadow:0 2px 4px #23213e04; overflow-wrap:anywhere}
-.meta {font-size:14px; gap:8px; color:#5943aa}
+.meta {font-size:14px; gap:8px; color:#5943aa; flex-wrap:wrap}
+.page {white-space:nowrap; color:#38365f; font-weight:650; background:#f0eff8; padding:3px 8px; border-radius:6px}
+.skipped {background:#fff4d9; color:#694605; padding:12px 16px; border-radius:10px; overflow-wrap:anywhere}
 .file {font-weight:600}
 .number {color:#6a6980; white-space:nowrap}
 .score {margin-left:auto; padding:4px 12px; background:#eeebff; color:#563bb1; font-weight:650;

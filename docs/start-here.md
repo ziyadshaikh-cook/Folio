@@ -45,12 +45,13 @@ The 30 final cases are a separate exam for comparing future search methods. The 
 
 ## Which files matter?
 
-There are **32 tracked files**. The ZIP counts as one file. Start with the three Python files in this order.
+Start with these four Python files. For a book, select **My notes**. With multiple documents, **Search in** lets you pick one book before ranking the results. The PDF page number counts from the first page of the file.
 
 | File | What it does |
 | --- | --- |
 | [app.py](../app.py) | Builds the Streamlit page, reads the question and displays highlighted passages. |
 | [retrieval.py](../retrieval.py) | Opens files with `pathlib`, splits paragraphs, builds the index and counts points with `Counter`. |
+| [document_readers.py](../document_readers.py) | Turns PDF pages and Word paragraphs or table rows into searchable passages. It keeps page numbers for PDFs. |
 | [evaluate.py](../evaluate.py) | Runs only the practice questions and compares the returned IDs with the answer key. |
 
 | Other files | Purpose |
@@ -60,6 +61,7 @@ There are **32 tracked files**. The ZIP counts as one file. Start with the three
 | `private_notes/.gitkeep` | Empty marker so Git creates your personal notes folder. |
 | `evaluation/practice.json`, `evaluation/final.json` | Practice questions for development and the reserved final exam. |
 | `tests/test_retrieval.py`, `tests/test_app.py`, `tests/test_evaluate.py` | Check search rules, page interactions and evaluation calculations respectively. |
+| `tests/test_documents.py` | Builds temporary PDF and Word examples to check extraction, source details, errors and filtering. |
 | `style.css`, `.streamlit/config.toml` | Page design and local server settings respectively. |
 | `assets/logo.svg`, `assets/lock.svg`, `assets/file.svg`, `assets/illustration.svg` | Folio logo, privacy symbol, source icon and folder illustration. |
 | `requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt` | App dependency, development tools and the exact tested package versions. |

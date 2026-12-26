@@ -11,5 +11,7 @@ AGENTS.md
 *.pem
 *.key
 .streamlit/secrets.toml
+*.pdf
+*.docx
 private_notes/*
 !private_notes/.gitkeep

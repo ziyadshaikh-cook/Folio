@@ -20,6 +20,7 @@ class Paragraph:
     number: int
     heading: str
     text: str
+    page: int | None = None
 
     @property
     def id(self) -> str:
@@ -54,17 +55,50 @@ def parse(filename: str, text: str) -> Iterator[Paragraph]:
             heading = re.sub(r"\s+#+\s*$", "", match[1] or "").strip()
 
 
-def load_notes(folder: Path) -> list[Paragraph]:
-    """Read only regular UTF-8 text files directly inside a local collection."""
+def note_files(folder: Path) -> Iterator[Path]:
+    """List supported files without following links or indexing Word lock files."""
     if folder.is_symlink() or folder.is_junction():
         raise ValueError("Choose a local folder without links.")
-    paragraphs = []
+    extensions = {".txt", ".md"}
+    if folder != DEMO:
+        extensions.update({".pdf", ".docx"})
     for file in sorted(folder.iterdir(), key=lambda path: path.name):
-        if file.suffix.lower() not in {".txt", ".md"}:
+        if file.suffix.lower() not in extensions or file.name.startswith("~$"):
             continue
         if file.is_symlink() or file.is_junction() or not file.is_file():
             continue
-        paragraphs.extend(parse(file.name, file.read_text(encoding="utf-8-sig")))
+        yield file
+
+
+def read_note(file: Path) -> list[Paragraph]:
+    if file.suffix.lower() in {".md", ".txt"}:
+        return list(parse(file.name, file.read_text(encoding="utf-8-sig")))
+
+    # Keep the text-only demo and evaluator independent of document libraries.
+    from document_readers import read_book
+
+    return [
+        Paragraph(file.name, number, heading, text, page)
+        for number, (heading, text, page) in enumerate(read_book(file), start=1)
+    ]
+
+
+def load_notes(folder: Path, *, warnings: list[str] | None = None) -> list[Paragraph]:
+    """Fail strictly for evaluation. The app can collect per-file warnings instead."""
+    paragraphs = []
+    for file in note_files(folder):
+        try:
+            paragraphs.extend(read_note(file))
+        except (OSError, ValueError) as exc:
+            if warnings is None:
+                raise
+            if isinstance(exc, UnicodeDecodeError):
+                reason = "Save the file as UTF-8."
+            elif isinstance(exc, OSError):
+                reason = "Check file access."
+            else:
+                reason = str(exc)
+            warnings.append(f"Skipped {file.name}. {reason}")
     return paragraphs
 
 
@@ -76,7 +110,9 @@ class Index:
             for word in words(paragraph.heading) | words(paragraph.text):
                 self.postings[word].add(pid)
 
-    def search(self, query: str, method: str = "keyword") -> list[Hit]:
+    def search(
+        self, query: str, method: str = "keyword", *, filename: str | None = None
+    ) -> list[Hit]:
         terms = words(query)
         if not terms:
             return []
@@ -96,5 +132,10 @@ class Index:
         else:
             raise ValueError("Unknown search method")
 
-        ranked = sorted(scores, key=lambda pid: (-scores[pid], pid))
+        candidates = (
+            pid
+            for pid in scores
+            if filename is None or self.paragraphs[pid].filename == filename
+        )
+        ranked = sorted(candidates, key=lambda pid: (-scores[pid], pid))
         return [Hit(self.paragraphs[pid], scores[pid]) for pid in ranked[:TOP_K]]
