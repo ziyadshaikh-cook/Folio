@@ -28,7 +28,9 @@ def measure(rows: Iterable[tuple[set[str], list[str]]]) -> dict[str, int]:
 
 
 def displayed(hit: Hit) -> dict:
-    return {"id": hit.paragraph.id, **asdict(hit.paragraph), "score": hit.score}
+    # Preserve the original text-only report format.
+    fields = {k: v for k, v in asdict(hit.paragraph).items() if v is not None}
+    return {"id": hit.paragraph.id, **fields, "score": hit.score}
 
 
 def practice_report() -> dict:
