@@ -170,3 +170,27 @@ def test_missing_private_folder_has_helpful_error(tmp_path, monkeypatch):
     app.selectbox[0].select("My notes").run()
     assert not app.exception
     assert "Check folder access" in " ".join(e.proto.body for e in app.get("html"))
+
+
+def test_same_book_in_both_folders_is_searchable_only_in_my_notes(tmp_path, monkeypatch):
+    demo = tmp_path / "notes"
+    private = tmp_path / "private_notes"
+    demo.mkdir()
+    private.mkdir()
+    monkeypatch.setattr(retrieval, "DEMO", demo)
+    monkeypatch.setattr(retrieval, "PRIVATE", private)
+    (demo / "schedule.md").write_text("Radio show")
+    make_pdf(private / "Trees.pdf")
+    (demo / "Trees.pdf").write_bytes((private / "Trees.pdf").read_bytes())
+
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    for collection in ["Harborlight Radio", "My notes", "Harborlight Radio"]:
+        app.selectbox[0].select(collection).run()
+        app.text_input[0].set_value("maples")
+        app.button[0].click().run()
+        assert not app.exception
+        html = " ".join(e.proto.body for e in app.get("html"))
+        if collection == "My notes":
+            assert "Trees.pdf" in html and "Page 2" in html
+        else:
+            assert "No matches found" in html and "Trees.pdf" not in html
