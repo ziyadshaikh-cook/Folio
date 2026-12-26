@@ -6,6 +6,50 @@ def page(app):
     return " ".join(element.proto.body for element in app.get("html"))
 
 
+def test_bm25_private_session_and_refresh(tmp_path, monkeypatch):
+    import retrieval
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    note = tmp_path / "loan.md"
+    note.write_text("## OR-17\n\nReturn the scope.", encoding="utf-8")
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    app.selectbox[0].select("My notes").run()
+    assert app.segmented_control[0].value == "Keywords"
+    assert "BM25" in app.segmented_control[0].options
+    app.segmented_control[0].set_value("BM25").run()
+    app.text_input[0].set_value("OR-17")
+    app.button[0].click().run()
+    assert "BM25 score" in page(app) and "<mark>17</mark>" in page(app)
+    cache = app.session_state["private_bm25"]
+    app.run()
+    assert app.session_state["private_bm25"] is cache
+    note.write_text("## Camera\n\nNew instructions.", encoding="utf-8")
+    app.run()
+    assert "No matches" in page(app)
+    app.selectbox[0].select("Harborlight Radio").run()
+    assert "private_bm25" not in app.session_state
+    assert "BM25 score" in page(app)
+    app.segmented_control[0].set_value("Keywords").run()
+    assert "One point per distinct" in page(app)
+
+
+def test_missing_fts5_keeps_keywords_available(monkeypatch):
+    import sqlite3
+
+    import bm25
+
+    def unavailable(*args, **kwargs):
+        raise sqlite3.OperationalError("private error detail")
+
+    monkeypatch.setattr(bm25.BM25Index, "__init__", unavailable)
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    assert "BM25" in app.segmented_control[0].options
+    app.segmented_control[0].set_value("BM25").run()
+    assert "FTS5" in page(app) and "private error" not in page(app)
+    app.segmented_control[0].set_value("Keywords").run()
+    assert "Top passages" in page(app)
+
+
 def test_search_flow():
     app = AppTest.from_file("../app.py", default_timeout=12).run()
     assert 'src="data:image/svg+xml;base64,' in page(app)

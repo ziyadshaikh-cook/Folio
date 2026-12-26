@@ -94,7 +94,8 @@ def test_skip_unreadable_documents_with_clear_warnings(tmp_path):
     assert all(str(tmp_path) not in warning for warning in warnings)
 
 
-def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch):
+@pytest.mark.parametrize("method", ["Keywords", "BM25"])
+def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch, method):
     monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
     make_pdf(tmp_path / "Trees.pdf")
     (tmp_path / "other.txt").write_text("maples\n\nmaples\n\nmaples")
@@ -111,6 +112,7 @@ def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch):
     app.selectbox[0].select("My notes").run()
     assert not app.exception
     app.selectbox[1].select("Trees.pdf").run()
+    app.segmented_control[0].set_value(method).run()
     app.text_input[0].set_value("maples")
     app.button[0].click().run()
     assert not app.exception

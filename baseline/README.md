@@ -21,7 +21,7 @@ For each answerable question, take the set of required paragraph IDs. Count one 
 
 Keyword search missed P05–P08. It returned misleading results on P12 and P13 and correctly returned nothing on P14. Literal search returned nothing for all 14 questions. Its zero false positives come with zero evidence hits because none of the full questions occur verbatim. Both methods produced identical results for 14/14 questions. The sample is small and several practice questions share evidence. These rates do not estimate performance on the final set.
 
-## Interview demo
+## Worked examples
 
 Keep [field.md](../notes/field.md#microphone-returns) open beside Folio. The original evidence in **Microphone returns** is
 
@@ -37,8 +37,6 @@ Keep [field.md](../notes/field.md#microphone-returns) open beside Folio. The ori
 
 The [machine-readable report](practice-results.json) includes every question, answer, source reference, ranked original passage and score for both methods.
 
-## Carry forward
+## Reproduce the baseline
 
-Keep [the Folio baseline archive](folio-baseline.zip) as a frozen copy of the search code, demo notes, practice data, tests, UI, environment pins and practice results. It deliberately excludes the final key, private notes and virtual environment. Extract it to a separate directory to restore the reference implementation. Keep the original final key separate.
-
-Use only the practice questions to develop a new retrieval method. Before opening the final questions, freeze the alternative, check that both methods use the same paragraphs and IDs, and check that Folio still reproduces the saved practice results. Then run the joint comparison on the final set once, preserving raw ranked passages for both systems. Keep new output separate from this directory.
+Run `python -B evaluate.py` from the repository root to reproduce the keyword and literal results. The `v1.0` tag preserves the earlier release. For a comparison with BM25 on these same paragraphs, run `python -B compare.py --split practice` and see the [benchmark report](../benchmarks/bm25.md).

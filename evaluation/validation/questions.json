@@ -1,0 +1,587 @@
+[
+  {
+    "id": "V01",
+    "kind": "direct",
+    "question": "When do OR-71 camera requests close?",
+    "answer": "At noon on Tuesday.",
+    "evidence": [
+      {
+        "id": "requests.md:002",
+        "file": "requests.md",
+        "heading": "Camera requests",
+        "quote": "Under OR-71, camera requests close at noon on Tuesday."
+      }
+    ]
+  },
+  {
+    "id": "V02",
+    "kind": "direct",
+    "question": "Which form do I use for a telescope extension?",
+    "answer": "EX-17.",
+    "evidence": [
+      {
+        "id": "requests.md:005",
+        "file": "requests.md",
+        "heading": "Telescope extensions",
+        "quote": "Use form EX-17 to keep a telescope for a second night. Submit it before 10 am on the morning after pickup."
+      }
+    ]
+  },
+  {
+    "id": "V03",
+    "kind": "direct",
+    "question": "Where do I collect approved binocular loans?",
+    "answer": "At the north gate.",
+    "evidence": [
+      {
+        "id": "loans.md:004",
+        "file": "loans.md",
+        "heading": "Binocular pickup",
+        "quote": "Collect approved binocular loans at the north gate."
+      }
+    ]
+  },
+  {
+    "id": "V04",
+    "kind": "direct",
+    "question": "Where do I return a borrowed tripod?",
+    "answer": "To the tall rack beside the north gate.",
+    "evidence": [
+      {
+        "id": "loans.md:007",
+        "file": "loans.md",
+        "heading": "Tripod returns",
+        "quote": "Return a borrowed tripod to the tall rack beside the north gate."
+      }
+    ]
+  },
+  {
+    "id": "V05",
+    "kind": "direct",
+    "question": "When does the Birch Ridge shuttle leave the library steps?",
+    "answer": "At 6:45 pm.",
+    "evidence": [
+      {
+        "id": "fieldwork.md:002",
+        "file": "fieldwork.md",
+        "heading": "Birch departure",
+        "quote": "The Birch Ridge shuttle leaves the library steps at 6:45 pm."
+      }
+    ]
+  },
+  {
+    "id": "V06",
+    "kind": "direct",
+    "question": "Where do I board the return shuttle at Cedar Ridge?",
+    "answer": "The upper car park.",
+    "evidence": [
+      {
+        "id": "fieldwork.md:003",
+        "file": "fieldwork.md",
+        "heading": "Cedar return",
+        "quote": "The shuttle back from Cedar Ridge leaves the upper car park at 10:15 pm."
+      }
+    ]
+  },
+  {
+    "id": "V07",
+    "kind": "direct",
+    "question": "What exposure does the IM-24 lunar drill use?",
+    "answer": "8 milliseconds.",
+    "evidence": [
+      {
+        "id": "imaging.md:001",
+        "file": "imaging.md",
+        "heading": "Lunar exposure",
+        "quote": "For the lunar drill IM-24, set the practice camera exposure to 8 milliseconds."
+      }
+    ]
+  },
+  {
+    "id": "V08",
+    "kind": "direct",
+    "question": "How should a planet stack filename start?",
+    "answer": "With ORB, a hyphen and the team number.",
+    "evidence": [
+      {
+        "id": "imaging.md:006",
+        "file": "imaging.md",
+        "heading": "Planet file prefix",
+        "quote": "Start each planet stack filename with ORB followed by a hyphen and the team number."
+      }
+    ]
+  },
+  {
+    "id": "V09",
+    "kind": "direct",
+    "question": "How often do I start a new row in the satellite count exercise?",
+    "answer": "Every 5 minutes.",
+    "evidence": [
+      {
+        "id": "logs.md:002",
+        "file": "logs.md",
+        "heading": "Satellite intervals",
+        "quote": "In the satellite count exercise, start a new row every 5 minutes."
+      }
+    ]
+  },
+  {
+    "id": "V10",
+    "kind": "direct",
+    "question": "Which binder and shelf hold the printed lunar log?",
+    "answer": "The green binder on shelf 3.",
+    "evidence": [
+      {
+        "id": "logs.md:007",
+        "file": "logs.md",
+        "heading": "Lunar log destination",
+        "quote": "Place the printed lunar log in the green binder on shelf 3."
+      }
+    ]
+  },
+  {
+    "id": "V11",
+    "kind": "direct",
+    "question": "When is the lunar report due?",
+    "answer": "At 5 pm on the first Friday after the imaging lab.",
+    "evidence": [
+      {
+        "id": "coursework.md:001",
+        "file": "coursework.md",
+        "heading": "Lunar report deadline",
+        "quote": "The lunar report is due at 5 pm on the first Friday after the imaging lab."
+      }
+    ]
+  },
+  {
+    "id": "V12",
+    "kind": "direct",
+    "question": "Which room hosts the meteor presentations?",
+    "answer": "Room A16 in the science building.",
+    "evidence": [
+      {
+        "id": "coursework.md:009",
+        "file": "coursework.md",
+        "heading": "Meteor talk venue",
+        "quote": "The meteor presentations take place in room A16 of the science building."
+      }
+    ]
+  },
+  {
+    "id": "V13",
+    "kind": "paraphrase",
+    "question": "I no longer need my reserved scope. What should I do with my receipt?",
+    "shared_words": [
+      "receipt"
+    ],
+    "answer": "Write VOID across it and slide it into the brass slot.",
+    "evidence": [
+      {
+        "id": "requests.md:008",
+        "file": "requests.md",
+        "heading": "Telescope cancellations",
+        "quote": "To cancel a telescope booking, write VOID across the paper receipt and slide it into the brass slot."
+      }
+    ]
+  },
+  {
+    "id": "V14",
+    "kind": "paraphrase",
+    "question": "Which way should the ID code face when I drop off my damaged eyepiece?",
+    "shared_words": [
+      "eyepiece",
+      "the"
+    ],
+    "answer": "It should face up.",
+    "evidence": [
+      {
+        "id": "loans.md:011",
+        "file": "loans.md",
+        "heading": "Cracked eyepiece",
+        "quote": "If an eyepiece has a crack, leave it in the orange inspection box with its serial number facing up."
+      }
+    ]
+  },
+  {
+    "id": "V15",
+    "kind": "paraphrase",
+    "question": "Cedar Ridge is completely overcast. Where do we go indoors, and what do we work on?",
+    "shared_words": [
+      "cedar",
+      "ridge"
+    ],
+    "answer": "A crater exercise in the map room.",
+    "evidence": [
+      {
+        "id": "fieldwork.md:005",
+        "file": "fieldwork.md",
+        "heading": "Cedar cloud plan",
+        "quote": "If clouds hide the sky at Cedar Ridge, the class moves to the map room for a crater exercise."
+      }
+    ]
+  },
+  {
+    "id": "V16",
+    "kind": "paraphrase",
+    "question": "I’m driving myself to Cedar Ridge. Which landmark should I wait by?",
+    "shared_words": [
+      "cedar",
+      "ridge"
+    ],
+    "answer": "The wooden owl.",
+    "evidence": [
+      {
+        "id": "fieldwork.md:009",
+        "file": "fieldwork.md",
+        "heading": "Cedar meeting point",
+        "quote": "Students arriving independently at Cedar Ridge meet beside the wooden owl."
+      }
+    ]
+  },
+  {
+    "id": "V17",
+    "kind": "paraphrase",
+    "question": "My practice photo shows a dark band. What should I fix before trying again?",
+    "shared_words": [
+      "a",
+      "dark"
+    ],
+    "answer": "Clip the loose paper mask in place.",
+    "evidence": [
+      {
+        "id": "imaging.md:012",
+        "file": "imaging.md",
+        "heading": "Dark stripe",
+        "quote": "A dark stripe across the training image means the paper mask is loose. Clip the mask in place and repeat the exposure."
+      }
+    ]
+  },
+  {
+    "id": "V18",
+    "kind": "paraphrase",
+    "question": "Which symbol should I use to check sharpness before photographing the Moon?",
+    "shared_words": [
+      "the"
+    ],
+    "answer": "The white cross on the practice board.",
+    "evidence": [
+      {
+        "id": "imaging.md:009",
+        "file": "imaging.md",
+        "heading": "Lunar focus marker",
+        "quote": "For the lunar focus test, aim at the white cross on the practice board."
+      }
+    ]
+  },
+  {
+    "id": "V19",
+    "kind": "paraphrase",
+    "question": "I didn’t see any shooting stars this round. What should I enter on my tally sheet?",
+    "shared_words": [],
+    "answer": "The digit 0.",
+    "evidence": [
+      {
+        "id": "logs.md:003",
+        "file": "logs.md",
+        "heading": "Meteor blanks",
+        "quote": "For a meteor interval with no sightings, write the digit 0 in the count column."
+      }
+    ]
+  },
+  {
+    "id": "V20",
+    "kind": "paraphrase",
+    "question": "How do I mark an incorrect satellite total? Where should I put its replacement?",
+    "shared_words": [
+      "satellite"
+    ],
+    "answer": "Circle the old number and write the new one in the margin.",
+    "evidence": [
+      {
+        "id": "logs.md:012",
+        "file": "logs.md",
+        "heading": "Satellite corrections",
+        "quote": "Correct a satellite count by circling the old number and writing the new number in the margin."
+      }
+    ]
+  },
+  {
+    "id": "V21",
+    "kind": "paraphrase",
+    "question": "Does the text under my illustrations use up any of my word allowance for the planet assignment?",
+    "shared_words": [
+      "planet",
+      "the"
+    ],
+    "answer": "Yes. Figure captions count toward the 800 words.",
+    "evidence": [
+      {
+        "id": "coursework.md:004",
+        "file": "coursework.md",
+        "heading": "Planet report limit",
+        "quote": "Keep the planet report to 800 words. Figure captions count toward the limit."
+      }
+    ]
+  },
+  {
+    "id": "V22",
+    "kind": "paraphrase",
+    "question": "How long is the Q&A after the satellite presentation?",
+    "shared_words": [
+      "satellite"
+    ],
+    "answer": "Three minutes.",
+    "evidence": [
+      {
+        "id": "coursework.md:008",
+        "file": "coursework.md",
+        "heading": "Satellite talk",
+        "quote": "Each satellite team has eight minutes to present and three minutes for questions."
+      }
+    ]
+  },
+  {
+    "id": "V23",
+    "kind": "two_passage",
+    "question": "Under OR-17, what is the cutoff for borrowing a scope and where do I pick it up?",
+    "answer": "Apply by 4 pm on Thursday and collect it at the east dome.",
+    "evidence": [
+      {
+        "id": "requests.md:001",
+        "file": "requests.md",
+        "heading": "Telescope requests",
+        "quote": "Under OR-17, telescope requests must reach the desk by 4 pm on Thursday."
+      },
+      {
+        "id": "loans.md:001",
+        "file": "loans.md",
+        "heading": "Telescope pickup",
+        "quote": "Collect approved telescope loans at the east dome."
+      }
+    ]
+  },
+  {
+    "id": "V24",
+    "kind": "two_passage",
+    "question": "When do OR-11 tripod requests close, and at which desk do I collect the tripod?",
+    "answer": "At 4 pm on Tuesday. Collect it at the west desk in the east dome.",
+    "evidence": [
+      {
+        "id": "requests.md:003",
+        "file": "requests.md",
+        "heading": "Tripod requests",
+        "quote": "Under OR-11, tripod requests close at 4 pm on Tuesday."
+      },
+      {
+        "id": "loans.md:003",
+        "file": "loans.md",
+        "heading": "Tripod pickup",
+        "quote": "Collect approved tripod loans at the west desk in the east dome."
+      }
+    ]
+  },
+  {
+    "id": "V25",
+    "kind": "two_passage",
+    "question": "What comes in the survey kit, and which locker holds it?",
+    "answer": "A pocket compass and a folding ruler. Pick them up in locker 62.",
+    "evidence": [
+      {
+        "id": "requests.md:012",
+        "file": "requests.md",
+        "heading": "Survey kit contents",
+        "quote": "A survey kit includes a pocket compass and a folding ruler. The two items travel in one pouch."
+      },
+      {
+        "id": "loans.md:010",
+        "file": "loans.md",
+        "heading": "Survey kit pickup",
+        "quote": "The survey kit pouch is ready for pickup in locker 62."
+      }
+    ]
+  },
+  {
+    "id": "V26",
+    "kind": "two_passage",
+    "question": "Which map should I take to Cedar Ridge, and what distance does one square on it represent?",
+    "answer": "Take C-14. One square represents 25 metres.",
+    "evidence": [
+      {
+        "id": "fieldwork.md:011",
+        "file": "fieldwork.md",
+        "heading": "Cedar field map",
+        "quote": "For the Cedar Ridge trip, bring the map marked C-14. It shows the path past the quarry."
+      },
+      {
+        "id": "logs.md:009",
+        "file": "logs.md",
+        "heading": "Cedar map scale",
+        "quote": "On field map C-14, one printed square represents 25 metres on the ground."
+      }
+    ]
+  },
+  {
+    "id": "V27",
+    "kind": "two_passage",
+    "question": "For the Birch Ridge trip, what is the map code and how many metres does each square cover?",
+    "answer": "B-41. One square represents 50 metres.",
+    "evidence": [
+      {
+        "id": "fieldwork.md:012",
+        "file": "fieldwork.md",
+        "heading": "Birch field map",
+        "quote": "For the Birch Ridge trip, bring the map marked B-41. It shows the path past the pond."
+      },
+      {
+        "id": "logs.md:010",
+        "file": "logs.md",
+        "heading": "Birch map scale",
+        "quote": "On field map B-41, one printed square represents 50 metres on the ground."
+      }
+    ]
+  },
+  {
+    "id": "V28",
+    "kind": "two_passage",
+    "question": "How many frames go into a planet stack, and what file format should I export it in?",
+    "answer": "Use 42 frames and export as PNG.",
+    "evidence": [
+      {
+        "id": "imaging.md:004",
+        "file": "imaging.md",
+        "heading": "Planet frame count",
+        "quote": "Capture 42 frames for one planet stack. Discard the separate focus test before counting."
+      },
+      {
+        "id": "imaging.md:008",
+        "file": "imaging.md",
+        "heading": "Planet export",
+        "quote": "Export the finished planet stack as a PNG file. Crop it to a square."
+      }
+    ]
+  },
+  {
+    "id": "V29",
+    "kind": "two_passage",
+    "question": "For meteor counts, how long does each row cover and which time system should I use?",
+    "answer": "Each row covers 15 minutes. Use local time.",
+    "evidence": [
+      {
+        "id": "logs.md:001",
+        "file": "logs.md",
+        "heading": "Meteor intervals",
+        "quote": "In the meteor count exercise, start a new row every 15 minutes."
+      },
+      {
+        "id": "logs.md:005",
+        "file": "logs.md",
+        "heading": "Meteor times",
+        "quote": "Record meteor sightings in local time. Put the time zone at the top of the sheet."
+      }
+    ]
+  },
+  {
+    "id": "V30",
+    "kind": "two_passage",
+    "question": "When is the planet report due and what should I attach to it?",
+    "answer": "It is due at 5 pm on the second Friday after the imaging lab. Attach a printout of the finished planet stack.",
+    "evidence": [
+      {
+        "id": "coursework.md:002",
+        "file": "coursework.md",
+        "heading": "Planet report deadline",
+        "quote": "The planet report is due at 5 pm on the second Friday after the imaging lab."
+      },
+      {
+        "id": "coursework.md:006",
+        "file": "coursework.md",
+        "heading": "Planet report attachment",
+        "quote": "Attach a printout of the finished planet stack to the planet report."
+      }
+    ]
+  },
+  {
+    "id": "V31",
+    "kind": "unanswerable",
+    "question": "How much is the deposit for an OR-17 telescope loan?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V32",
+    "kind": "unanswerable",
+    "question": "What is the combination for locker 26 where I collect the starter kit?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V33",
+    "kind": "unanswerable",
+    "question": "What does a return ticket on the Birch Ridge shuttle cost?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V34",
+    "kind": "unanswerable",
+    "question": "Which camera brand is used in the IM-42 planet drill?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V35",
+    "kind": "unanswerable",
+    "question": "Which colour of ink should I use for the meteor count sheet?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V36",
+    "kind": "unanswerable",
+    "question": "How many marks do I lose for submitting the lunar report one day late?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V37",
+    "kind": "unanswerable",
+    "question": "What’s the earliest date I can submit an OR-77 binocular request?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V38",
+    "kind": "unanswerable",
+    "question": "How many spare batteries come with a camera loan?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V39",
+    "kind": "unanswerable",
+    "question": "How long is the shuttle ride from the library to Cedar Ridge?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V40",
+    "kind": "unanswerable",
+    "question": "What resolution should I use when exporting the lunar stack as a TIFF?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V41",
+    "kind": "unanswerable",
+    "question": "How many satellite observation intervals fit on one count sheet?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V42",
+    "kind": "unanswerable",
+    "question": "What percentage of my course grade is the planet report worth?",
+    "answer": "not in the notes",
+    "evidence": []
+  }
+]

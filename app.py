@@ -1,10 +1,13 @@
 """Folio — single-page local search."""
 
+import sqlite3
 from base64 import b64encode
+from contextlib import closing
 from html import escape
 
 import streamlit as st
 
+from bm25 import BM25Hit, BM25Index
 from retrieval import (
     DEMO,
     PRIVATE,
@@ -20,7 +23,11 @@ from retrieval import (
 EXAMPLE = (
     "When does the archive backup run and where should I return borrowed microphones?"
 )
-METHODS = {"Keywords": "keyword", "Literal phrase": "phrase"}
+METHODS = {
+    "Keywords": ("keyword", "One point per distinct matching word."),
+    "BM25": ("bm25", "Rare words carry more weight. Higher scores rank first."),
+    "Literal phrase": ("phrase", "The full phrase must appear exactly, ignoring case."),
+}
 
 
 def icon(name: str) -> str:
@@ -42,8 +49,13 @@ def highlight(text: str, terms: set[str]) -> str:
     return "".join(fragments) + escape(text[start:])
 
 
-def result_card(hit: Hit, terms: set[str]) -> str:
+def result_card(hit: Hit | BM25Hit, terms: set[str]) -> str:
     p = hit.paragraph
+    score = (
+        f"BM25 score {hit.score:.5g}"
+        if isinstance(hit, BM25Hit)
+        else f"Score {hit.score}"
+    )
     title = highlight(p.heading, terms) or ("PDF passage" if p.page else "No heading")
     page = f'<span class="page">Page {p.page}</span>' if p.page else ""
     return f"""
@@ -53,7 +65,7 @@ def result_card(hit: Hit, terms: set[str]) -> str:
         <span class="file">{escape(p.filename)}</span>
         {page}
         <span class="number">· &nbsp; ¶ {p.number:03d}</span>
-        <span class="score">Score {hit.score}</span>
+        <span class="score">{score}</span>
       </div>
       <h3>{title}</h3>
       <p>{highlight(p.text, terms)}</p>
@@ -87,18 +99,32 @@ def search_controls(demo: bool) -> tuple[str, str]:
             required=True,
             label_visibility="collapsed",
         )
-        hint = (
-            "One point per distinct matching word."
-            if mode == "Keywords"
-            else "The full phrase must appear exactly, ignoring case."
-        )
+        method, hint = METHODS[mode]
         st.html(f'<div class="hint">{hint}</div>', width="content")
-    return query.strip(), METHODS[mode]
+    return query.strip(), method
+
+
+def clear_private_bm25() -> None:
+    cached = st.session_state.pop("private_bm25", None)
+    if cached is not None:
+        cached.close()
+
+
+def bm25_search(
+    index: Index, demo: bool, query: str, filename: str | None
+) -> list[BM25Hit]:
+    if demo:
+        with closing(BM25Index(index.paragraphs.values())) as search:
+            return search.search(query, filename=filename)
+    if "private_bm25" not in st.session_state:
+        st.session_state.private_bm25 = BM25Index(index.paragraphs.values())
+    return st.session_state.private_bm25.search(query, filename=filename)
 
 
 def collection_index(demo: bool) -> tuple[Index, list[str]]:
     """Keep private documents only in this session, until files or collection change."""
     if demo:
+        clear_private_bm25()
         st.session_state.pop("private_index", None)
         return Index(load_notes(DEMO)), []
 
@@ -108,6 +134,7 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
         signature.append((file.name, stat.st_size, stat.st_mtime_ns))
     cached = st.session_state.get("private_index")
     if cached is None or cached[0] != signature:
+        clear_private_bm25()
         warnings: list[str] = []
         with st.spinner("Reading your notes on this computer…"):
             index = Index(load_notes(PRIVATE, warnings=warnings))
@@ -183,7 +210,17 @@ def main() -> None:
         )
         return
 
-    results = index.search(query, method, filename=filename)
+    if method == "bm25":
+        try:
+            results = bm25_search(index, demo, query, filename)
+        except sqlite3.Error:
+            st.html(
+                '<p class="empty">BM25 is unavailable. Try Keywords or check '
+                "that your Python installation includes SQLite FTS5.</p>"
+            )
+            return
+    else:
+        results = index.search(query, method, filename=filename)
     if not results:
         st.html(
             '<p class="empty"><b>No matches found.</b> Try fewer words or switch search methods.</p>'
@@ -195,7 +232,7 @@ def main() -> None:
         <h2>Top passages <span>{len(results)}</span></h2>
         <div>Check the source before relying on a match.</div>
       </div>""")
-    terms = words(query) if method == "keyword" else set()
+    terms = words(query) if method != "phrase" else set()
     for hit in results:
         st.html(result_card(hit, terms))
 

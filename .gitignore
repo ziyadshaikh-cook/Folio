@@ -5,9 +5,6 @@ __pycache__/
 .coverage
 htmlcov/
 .env*
-AGENTS.md
-.codex/
-.agents/
 *.pem
 *.key
 .streamlit/secrets.toml
