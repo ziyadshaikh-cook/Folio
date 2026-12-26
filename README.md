@@ -4,6 +4,8 @@ Folio searches local PDFs, Word documents, Markdown and text notes. Each result 
 
 **[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
 
+**Looking for a book?** Put it directly in [`private_notes/`](private_notes/), then choose **My notes** from the top-right menu. **All files** searches only the selected collection.
+
 ![A question and the word index lead to three matching words and the original microphone return rule. If no words match, Folio shows no results.](docs/how-folio-works.png)
 
 ## Run on Windows
@@ -25,7 +27,16 @@ Open [Folio on this computer](http://127.0.0.1:8501). Press **Ctrl+C** in the la
 
 For a smaller app-only installation, use `requirements.txt`. For development with fresh transitive dependencies, use `requirements-dev.txt`. Python 3.12 is required for the directory junction checks. If upgrading an existing environment, rerun the install command and restart Streamlit.
 
-## Try it
+## Choose a collection
+
+| Top-right selection | Folder | What gets searched |
+| --- | --- | --- |
+| **Harborlight Radio** (default) | [`notes/`](notes/) | The fictional radio demo. Only Markdown and plain text files are indexed here. |
+| **My notes** | [`private_notes/`](private_notes/) | Personal PDFs with searchable text, Word `.docx`, Markdown and plain text files. |
+
+If you see **Fictional demo · 5 files · 40 paragraphs**, you are searching the sample collection. A result like `archive.md` can score a point for a common word such as “can” even if your question is about a book. Switch to **My notes**, verify the file count, and try a distinctive phrase from a known page. Refresh after adding files.
+
+## Try the demo
 
 1. **Harborlight Radio** opens with a two-part practice question. The first passage gives the microphone return location. The second gives the backup schedule. The third matches only “the” and “and”.
 2. Enter **When should I return borrowed microphones?** and press **Search** or Enter. Read the highlighted words and check the heading and source.
