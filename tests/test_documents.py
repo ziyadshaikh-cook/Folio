@@ -1,0 +1,172 @@
+"""Generated fixtures only. Never use personal documents in automated tests."""
+
+import pymupdf
+import pytest
+from docx import Document
+from streamlit.testing.v1 import AppTest
+
+import retrieval
+from retrieval import Index, load_notes
+
+
+def make_pdf(path, *, locked=False, blank=False):
+    with pymupdf.open() as book:
+        book.new_page()
+        page = book.new_page()
+        if not blank:
+            page.insert_text((60, 70), "Silver maples\nturn orange in autumn.")
+            page.insert_text((60, 170), "Keep a journal.")
+            book.set_toc([[1, "Tree guide", 2]])
+            book.new_page().insert_text((60, 70), "New leaves emerge.")
+        options = {}
+        if locked:
+            options = {"encryption": pymupdf.PDF_ENCRYPT_AES_256, "user_pw": "fixture"}
+        book.save(path, **options)
+
+
+def test_pdf_pages_and_sections(tmp_path):
+    path = tmp_path / "Trees.PDF"
+    make_pdf(path)
+    data = path.read_bytes()
+    notes = load_notes(tmp_path)
+    assert [note.page for note in notes] == [2, 2, 3]
+    assert [note.id for note in notes] == [
+        "Trees.PDF:001",
+        "Trees.PDF:002",
+        "Trees.PDF:003",
+    ]
+    assert notes[2].heading == "Tree guide"
+    assert notes[0].text == "Silver maples turn orange in autumn."
+    index = Index(notes)
+    assert index.search("maples maples guide")[0].score == 2
+    assert index.search("maples turn", "phrase")[0].paragraph.page == 2
+    assert not index.search("journal. new leaves", "phrase")
+    assert notes == load_notes(tmp_path) and path.read_bytes() == data
+
+
+def test_pdf_continuation_and_separate_columns(tmp_path):
+    with pymupdf.open() as book:
+        page = book.new_page()
+        page.insert_text((60, 70), "The traveler crossed")
+        page.insert_text((60, 87), "the old bridge.")
+        page.insert_text((330, 105), "Independent column")
+        book.save(tmp_path / "columns.pdf")
+    rows = load_notes(tmp_path)
+    assert [p.text for p in rows] == [
+        "The traveler crossed the old bridge.",
+        "Independent column",
+    ]
+    assert rows[0].heading == ""
+
+
+def test_docx_headings_tables_and_mixed_notes(tmp_path):
+    book = Document()
+    book.add_heading("Habitats", 1)
+    book.add_paragraph("Lakes freeze.")
+    table = book.add_table(rows=1, cols=2)
+    table.cell(0, 0).text = "Trout"
+    table.cell(0, 1).text = "Cold water"
+    book.add_heading("Seasons", 2)
+    book.add_paragraph("Spring thaw.")
+    book.save(tmp_path / "notes.docx")
+    (tmp_path / "plain.txt").write_text("Snow")
+    (tmp_path / "~$notes.docx").write_text("temporary Word file")
+    notes = load_notes(tmp_path)
+    assert [p.heading for p in notes] == ["Habitats", "Habitats", "Seasons", ""]
+    assert all(p.page is None for p in notes)
+    assert Index(notes).search("trout water")[0].score == 2
+    assert notes[-1].text == "Snow"
+
+
+def test_skip_unreadable_documents_with_clear_warnings(tmp_path):
+    make_pdf(tmp_path / "locked.pdf", locked=True)
+    make_pdf(tmp_path / "scan.pdf", blank=True)
+    (tmp_path / "bad.pdf").write_bytes(b"Not a book")
+    (tmp_path / "bad.docx").write_bytes(b"Not a book")
+    (tmp_path / "bad.txt").write_bytes(b"\xff")
+    (tmp_path / "valid.md").write_text("Keep this note.")
+    warnings = []
+    notes = load_notes(tmp_path, warnings=warnings)
+    assert [p.filename for p in notes] == ["valid.md"]
+    assert len(warnings) == 5
+    for reason in ("password", "OCR", "bad.pdf", "bad.docx", "UTF-8"):
+        assert any(reason in warning for warning in warnings)
+    assert all(str(tmp_path) not in warning for warning in warnings)
+
+
+def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    make_pdf(tmp_path / "Trees.pdf")
+    (tmp_path / "other.txt").write_text("maples\n\nmaples\n\nmaples")
+    original = retrieval.read_note
+    reads = []
+
+    def observed(file):
+        if file.parent == tmp_path:
+            reads.append(file.name)
+        return original(file)
+
+    monkeypatch.setattr(retrieval, "read_note", observed)
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    app.selectbox[0].select("My notes").run()
+    assert not app.exception
+    app.selectbox[1].select("Trees.pdf").run()
+    app.text_input[0].set_value("maples")
+    app.button[0].click().run()
+    assert not app.exception
+    html = " ".join(e.proto.body for e in app.get("html"))
+    assert "Page 2" in html and "Silver" in html and "other.txt" not in html
+    assert len(reads) == 2
+    (tmp_path / "Trees.pdf").unlink()
+    app.run()
+    assert not app.exception
+    assert "Silver" not in " ".join(e.proto.body for e in app.get("html"))
+    assert len(reads) > 2
+
+
+def test_reject_renamed_non_pdf(tmp_path):
+    (tmp_path / "pretend.pdf").write_text("untrusted data")
+    with pytest.raises(ValueError):
+        load_notes(tmp_path)
+
+
+def test_empty_and_oversize_word_packages(tmp_path, monkeypatch):
+    import document_readers
+
+    Document().save(tmp_path / "empty.docx")
+    with pytest.raises(ValueError, match="No readable paragraphs"):
+        load_notes(tmp_path)
+    monkeypatch.setattr(document_readers, "MAX_DOCX_EXPANDED", 10)
+    with pytest.raises(ValueError, match="exceeds"):
+        load_notes(tmp_path)
+
+
+@pytest.mark.parametrize("mode", ["keyword", "phrase"])
+def test_scope_before_top_three(tmp_path, mode):
+    (tmp_path / "first.md").write_text("maples\n\nmaples\n\nmaples")
+    make_pdf(tmp_path / "second.pdf")
+    index = Index(load_notes(tmp_path))
+    assert all(
+        hit.paragraph.filename == "first.md" for hit in index.search("maples", mode)
+    )
+    hits = index.search("maples", mode, filename="second.pdf")
+    assert len(hits) == 1 and hits[0].paragraph.page == 2
+
+
+def test_private_cache_dropped_on_switch_to_demo(tmp_path, monkeypatch):
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    make_pdf(tmp_path / "private.pdf")
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    app.selectbox[0].select("My notes").run()
+    assert "private_index" in app.session_state
+    app.selectbox[0].select("Harborlight Radio").run()
+    assert "private_index" not in app.session_state
+    assert not app.exception
+
+
+def test_missing_private_folder_has_helpful_error(tmp_path, monkeypatch):
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path / "missing")
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    app.selectbox[0].select("My notes").run()
+    assert not app.exception
+    assert "Check folder access" in " ".join(e.proto.body for e in app.get("html"))
