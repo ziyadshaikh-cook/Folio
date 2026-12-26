@@ -16,7 +16,13 @@ Tests were written first. The initial `python -m pytest -q --continue-on-collect
 
 The live browser exposed a difference from the test harness. Inline SVG was stripped, and default heading margins left large gaps. Local artwork is now embedded as image data and heading margins are explicit. The browser was checked again after both fixes.
 
-## Local checks
+## PDF and Word feature checks
+
+The document tests generate their own fixtures in temporary folders. They exercise PDF page numbers, bookmarks, wrapped lines, empty pages, password protection, invalid files, Word headings and tables, and the expanded-size limit. Streamlit tests cover filtering, cache reuse, file removal, collection switching and access errors. The filter applies before the top-three cutoff in both search modes.
+
+The feature suite passed 32 tests with 301 of 304 measured statements executed. The saved practice rankings are unchanged. Separate local browser checks covered two multi-hundred-page PDFs, including a search restricted to one file and another across both files. The books and their contents are excluded from the repository.
+
+## Original text-only checks
 
 The [README](../README.md#verify-locally) has the exact commands. Windows, Python 3.12.10, Streamlit 1.69.0.
 
