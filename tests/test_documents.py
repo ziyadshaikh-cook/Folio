@@ -172,7 +172,9 @@ def test_missing_private_folder_has_helpful_error(tmp_path, monkeypatch):
     assert "Check folder access" in " ".join(e.proto.body for e in app.get("html"))
 
 
-def test_same_book_in_both_folders_is_searchable_only_in_my_notes(tmp_path, monkeypatch):
+def test_same_book_in_both_folders_is_searchable_only_in_my_notes(
+    tmp_path, monkeypatch
+):
     demo = tmp_path / "notes"
     private = tmp_path / "private_notes"
     demo.mkdir()
@@ -194,3 +196,43 @@ def test_same_book_in_both_folders_is_searchable_only_in_my_notes(tmp_path, monk
             assert "Trees.pdf" in html and "Page 2" in html
         else:
             assert "No matches found" in html and "Trees.pdf" not in html
+
+
+def test_whitespace_blocks_do_not_shift_pdf_citations(tmp_path):
+    with pymupdf.open() as book:
+        page = book.new_page()
+        page.insert_text((60, 60), "    ")
+        page.insert_text((60, 120), "Fox")
+        book.save(tmp_path / "forest.pdf")
+
+    assert load_notes(tmp_path) == [
+        retrieval.Paragraph("forest.pdf", 1, "", "Fox", page=1)
+    ]
+
+
+def test_image_with_pdf_extension_is_skipped(tmp_path):
+    image = pymupdf.Pixmap(pymupdf.csRGB, (0, 0, 2, 2), False)
+    image.clear_with(255)
+    (tmp_path / "image.pdf").write_bytes(image.tobytes("png"))
+    warnings = []
+    assert load_notes(tmp_path, warnings=warnings) == []
+    assert warnings == ["Skipped image.pdf. Expected a PDF document."]
+
+
+def test_unreadable_file_does_not_disclose_path_or_hide_valid_notes(
+    tmp_path, monkeypatch
+):
+    (tmp_path / "locked.txt").write_text("Private")
+    (tmp_path / "valid.txt").write_text("Readable")
+    original = retrieval.read_note
+
+    def simulate_access_error(path):
+        if path.name == "locked.txt":
+            raise PermissionError(str(path))
+        return original(path)
+
+    monkeypatch.setattr(retrieval, "read_note", simulate_access_error)
+    warnings = []
+    notes = load_notes(tmp_path, warnings=warnings)
+    assert [p.text for p in notes] == ["Readable"]
+    assert warnings == ["Skipped locked.txt. Check file access."]
