@@ -1,10 +1,10 @@
 # Northbank Astronomy Club · Draft answer sheet
 
-**For your review** · 36 questions about a fictional student course. These are proposed answers. No retrieval method has been scored on them.
+**For your review** · 42 questions about a fictional student course. These are proposed answers. No retrieval method has been scored on them.
 
 Read the question first. Check the expected answer against the quoted paragraph. Each source link opens its heading in the [course notes](notes/). For corrections, give the question ID and the change you want. For example, “V01 looks right” or “V02 should also ask for the deadline”.
 
-[Direct · V01–V12](#direct-questions) · [Paraphrased · V13–V22](#paraphrased-questions) · [Two passages · V23–V30](#two-passage-questions) · [Unanswerable · V31–V36](#unanswerable-questions)
+[Direct · V01–V12](#direct-questions) · [Paraphrased · V13–V22](#paraphrased-questions) · [Two passages · V23–V30](#two-passage-questions) · [Unanswerable · V31–V42](#unanswerable-questions)
 
 ## Direct questions
 
@@ -108,9 +108,11 @@ Look for the exact fact. Watch for similar codes and times.
 
 ## Paraphrased questions
 
-The question uses different words for the same idea. Check that the wording still points to one answer.
+Check that each question still points to one answer. **Shared words** lists every distinct word the question and its source heading or paragraph have in common. It includes common words such as “the” and ignores capitalization and punctuation.
 
-### V13 · I no longer need the scope I booked. What should I do with my receipt?
+### V13 · I no longer need my reserved scope. What should I do with my receipt?
+
+**Shared words** — receipt
 
 **Expected answer** — Write VOID across it and slide it into the brass slot.
 
@@ -118,7 +120,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > To cancel a telescope booking, write VOID across the paper receipt and slide it into the brass slot.
 
-### V14 · I noticed a split in the eyepiece. When I set it aside, should its identification number face up or down?
+### V14 · Which way should the ID code face when I drop off my damaged eyepiece?
+
+**Shared words** — eyepiece, the
 
 **Expected answer** — It should face up.
 
@@ -126,7 +130,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > If an eyepiece has a crack, leave it in the orange inspection box with its serial number facing up.
 
-### V15 · The sky is overcast at Cedar Ridge. What indoor activity replaces watching the sky, and where?
+### V15 · Cedar Ridge is completely overcast. Where do we go indoors, and what do we work on?
+
+**Shared words** — cedar, ridge
 
 **Expected answer** — A crater exercise in the map room.
 
@@ -134,7 +140,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > If clouds hide the sky at Cedar Ridge, the class moves to the map room for a crater exercise.
 
-### V16 · I’m making my own way to Cedar Ridge. What landmark should I look for to find the group?
+### V16 · I’m driving myself to Cedar Ridge. Which landmark should I wait by?
+
+**Shared words** — cedar, ridge
 
 **Expected answer** — The wooden owl.
 
@@ -142,7 +150,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > Students arriving independently at Cedar Ridge meet beside the wooden owl.
 
-### V17 · A dark band runs across my training picture. What should I fix before trying again?
+### V17 · My practice photo shows a dark band. What should I fix before trying again?
+
+**Shared words** — a, dark
 
 **Expected answer** — Clip the loose paper mask in place.
 
@@ -150,7 +160,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > A dark stripe across the training image means the paper mask is loose. Clip the mask in place and repeat the exposure.
 
-### V18 · Which shape should I point the camera at to check sharpness for the Moon exercise?
+### V18 · Which symbol should I use to check sharpness before photographing the Moon?
+
+**Shared words** — the
 
 **Expected answer** — The white cross on the practice board.
 
@@ -158,7 +170,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > For the lunar focus test, aim at the white cross on the practice board.
 
-### V19 · I watched for shooting stars for a whole time slot and saw none. What goes in the tally box?
+### V19 · I didn’t see any shooting stars this round. What should I enter on my tally sheet?
+
+**Shared words** — none
 
 **Expected answer** — The digit 0.
 
@@ -166,7 +180,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > For a meteor interval with no sightings, write the digit 0 in the count column.
 
-### V20 · I wrote the wrong satellite total. How do I show the old figure and where do I put its replacement?
+### V20 · How do I mark an incorrect satellite total? Where should I put its replacement?
+
+**Shared words** — satellite
 
 **Expected answer** — Circle the old number and write the new one in the margin.
 
@@ -174,7 +190,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > Correct a satellite count by circling the old number and writing the new number in the margin.
 
-### V21 · Do the words under my figures use up any of the allowance for the planet write-up?
+### V21 · Does the text under my illustrations use up any of my word allowance for the planet assignment?
+
+**Shared words** — planet, the
 
 **Expected answer** — Yes. Figure captions count toward the 800 words.
 
@@ -182,7 +200,9 @@ The question uses different words for the same idea. Check that the wording stil
 
 > Keep the planet report to 800 words. Figure captions count toward the limit.
 
-### V22 · How long can the satellite group spend taking questions from the audience?
+### V22 · How long is the Q&A after the satellite presentation?
+
+**Shared words** — satellite
 
 **Expected answer** — Three minutes.
 
@@ -341,3 +361,51 @@ The topic appears in the notes, but the requested fact is missing. The nearby pa
 **Source** — not in the notes
 
 *Why this might fool a search engine* — coursework.md:001 gives a deadline, but no late penalty.
+
+### V37 · What’s the earliest date I can submit an OR-77 binocular request?
+
+**Expected answer** — not in the notes
+
+**Source** — not in the notes
+
+*Why this might fool a search engine* — requests.md:004 gives the closing time, but no earliest submission date.
+
+### V38 · How many spare batteries come with a camera loan?
+
+**Expected answer** — not in the notes
+
+**Source** — not in the notes
+
+*Why this might fool a search engine* — loans.md:002 gives the pickup location, but no list of camera accessories.
+
+### V39 · How long is the shuttle ride from the library to Cedar Ridge?
+
+**Expected answer** — not in the notes
+
+**Source** — not in the notes
+
+*Why this might fool a search engine* — fieldwork.md:001 gives the departure time, but no arrival time or journey length.
+
+### V40 · What resolution should I use when exporting the lunar stack as a TIFF?
+
+**Expected answer** — not in the notes
+
+**Source** — not in the notes
+
+*Why this might fool a search engine* — imaging.md:007 specifies the format and border, but no resolution.
+
+### V41 · How many satellite observation intervals fit on one count sheet?
+
+**Expected answer** — not in the notes
+
+**Source** — not in the notes
+
+*Why this might fool a search engine* — logs.md:002 gives the length of each interval, but no number of rows per sheet.
+
+### V42 · What percentage of my course grade is the planet report worth?
+
+**Expected answer** — not in the notes
+
+**Source** — not in the notes
+
+*Why this might fool a search engine* — coursework.md:002 gives the deadline, but no grading weight.

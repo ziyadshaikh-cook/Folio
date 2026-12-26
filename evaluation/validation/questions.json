@@ -170,7 +170,10 @@
   {
     "id": "V13",
     "kind": "paraphrase",
-    "question": "I no longer need the scope I booked. What should I do with my receipt?",
+    "question": "I no longer need my reserved scope. What should I do with my receipt?",
+    "shared_words": [
+      "receipt"
+    ],
     "answer": "Write VOID across it and slide it into the brass slot.",
     "evidence": [
       {
@@ -184,7 +187,11 @@
   {
     "id": "V14",
     "kind": "paraphrase",
-    "question": "I noticed a split in the eyepiece. When I set it aside, should its identification number face up or down?",
+    "question": "Which way should the ID code face when I drop off my damaged eyepiece?",
+    "shared_words": [
+      "eyepiece",
+      "the"
+    ],
     "answer": "It should face up.",
     "evidence": [
       {
@@ -198,7 +205,11 @@
   {
     "id": "V15",
     "kind": "paraphrase",
-    "question": "The sky is overcast at Cedar Ridge. What indoor activity replaces watching the sky, and where?",
+    "question": "Cedar Ridge is completely overcast. Where do we go indoors, and what do we work on?",
+    "shared_words": [
+      "cedar",
+      "ridge"
+    ],
     "answer": "A crater exercise in the map room.",
     "evidence": [
       {
@@ -212,7 +223,11 @@
   {
     "id": "V16",
     "kind": "paraphrase",
-    "question": "I’m making my own way to Cedar Ridge. What landmark should I look for to find the group?",
+    "question": "I’m driving myself to Cedar Ridge. Which landmark should I wait by?",
+    "shared_words": [
+      "cedar",
+      "ridge"
+    ],
     "answer": "The wooden owl.",
     "evidence": [
       {
@@ -226,7 +241,11 @@
   {
     "id": "V17",
     "kind": "paraphrase",
-    "question": "A dark band runs across my training picture. What should I fix before trying again?",
+    "question": "My practice photo shows a dark band. What should I fix before trying again?",
+    "shared_words": [
+      "a",
+      "dark"
+    ],
     "answer": "Clip the loose paper mask in place.",
     "evidence": [
       {
@@ -240,7 +259,10 @@
   {
     "id": "V18",
     "kind": "paraphrase",
-    "question": "Which shape should I point the camera at to check sharpness for the Moon exercise?",
+    "question": "Which symbol should I use to check sharpness before photographing the Moon?",
+    "shared_words": [
+      "the"
+    ],
     "answer": "The white cross on the practice board.",
     "evidence": [
       {
@@ -254,7 +276,8 @@
   {
     "id": "V19",
     "kind": "paraphrase",
-    "question": "I watched for shooting stars for a whole time slot and saw none. What goes in the tally box?",
+    "question": "I didn’t see any shooting stars this round. What should I enter on my tally sheet?",
+    "shared_words": [],
     "answer": "The digit 0.",
     "evidence": [
       {
@@ -268,7 +291,10 @@
   {
     "id": "V20",
     "kind": "paraphrase",
-    "question": "I wrote the wrong satellite total. How do I show the old figure and where do I put its replacement?",
+    "question": "How do I mark an incorrect satellite total? Where should I put its replacement?",
+    "shared_words": [
+      "satellite"
+    ],
     "answer": "Circle the old number and write the new one in the margin.",
     "evidence": [
       {
@@ -282,7 +308,11 @@
   {
     "id": "V21",
     "kind": "paraphrase",
-    "question": "Do the words under my figures use up any of the allowance for the planet write-up?",
+    "question": "Does the text under my illustrations use up any of my word allowance for the planet assignment?",
+    "shared_words": [
+      "planet",
+      "the"
+    ],
     "answer": "Yes. Figure captions count toward the 800 words.",
     "evidence": [
       {
@@ -296,7 +326,10 @@
   {
     "id": "V22",
     "kind": "paraphrase",
-    "question": "How long can the satellite group spend taking questions from the audience?",
+    "question": "How long is the Q&A after the satellite presentation?",
+    "shared_words": [
+      "satellite"
+    ],
     "answer": "Three minutes.",
     "evidence": [
       {
@@ -506,6 +539,48 @@
     "id": "V36",
     "kind": "unanswerable",
     "question": "How many marks do I lose for submitting the lunar report one day late?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V37",
+    "kind": "unanswerable",
+    "question": "What’s the earliest date I can submit an OR-77 binocular request?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V38",
+    "kind": "unanswerable",
+    "question": "How many spare batteries come with a camera loan?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V39",
+    "kind": "unanswerable",
+    "question": "How long is the shuttle ride from the library to Cedar Ridge?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V40",
+    "kind": "unanswerable",
+    "question": "What resolution should I use when exporting the lunar stack as a TIFF?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V41",
+    "kind": "unanswerable",
+    "question": "How many satellite observation intervals fit on one count sheet?",
+    "answer": "not in the notes",
+    "evidence": []
+  },
+  {
+    "id": "V42",
+    "kind": "unanswerable",
+    "question": "What percentage of my course grade is the planet report worth?",
     "answer": "not in the notes",
     "evidence": []
   }
