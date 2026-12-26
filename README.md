@@ -42,6 +42,7 @@ If you see **Fictional demo · 5 files · 40 paragraphs**, you are searching the
 2. Enter **When should I return borrowed microphones?** and press **Search** or Enter. Read the highlighted words and check the heading and source.
 3. Try **When must rented mics come back?** and compare it with the [actual return rule](notes/field.md#microphone-returns). Both questions ask about the same fact.
 4. Select **Literal phrase** to compare the last submitted query. Try **borrowed microphones** without quotes. A full question usually fails this stricter check.
+5. Select **Keywords** and search for **Where can I park my bike?** Switch to **BM25**. The Bike parking paragraph moves into first place. BM25 uses Python's built-in SQLite with FTS5. It needs no model or separate server.
 
 ## Use your own notes
 
@@ -73,9 +74,15 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 4. Sort positive scores descending, then sort ties by ascending ID string. Return at most three and never pad with zeroes. A number is a count of matching terms, never a probability.
 5. Literal mode trims the query ends and compares the entire lowercased string as a substring of either heading or body separately. Internal spacing, punctuation and word order matter. Each match scores one, with the same tie rule. The app prompts for input if there are no words and caps input at 500 characters.
 
-**My notes** keeps one in-memory index per Streamlit session. A change to a filename, size or modification time triggers a rebuild on the next rerun. Switching to the demo clears that session's private index. Very large files can consume significant memory. The demo and practice evaluator remain text-only.
+**BM25** is an optional ranking method. [bm25.py](bm25.py) uses SQLite FTS5 to give uncommon terms more weight while accounting for passage length and repeated words. It looks for any distinct query word, searches the same headings and text, and breaks ties by paragraph ID. Higher displayed BM25 scores rank first. They are neither word counts nor confidence percentages. If FTS5 is unavailable, choose Keywords or Literal phrase.
+
+**My notes** keeps its keyword index in memory per Streamlit session and builds an additional in-memory BM25 index on first use. A change to a filename, size or modification time invalidates both on the next rerun. Switching to the demo clears that session's private indexes. Very large files can consume significant memory. The demo and practice evaluator remain text-only.
 
 ## Retrieval evaluation
+
+**[BM25 comparison and case review](benchmarks/bm25.md)** · On the 30 answerable validation questions, BM25 found every required passage in the top three for 20/30 (66.7%), compared with 17/30 (56.7%) for Keywords. Both returned results for all 12 absent facts. On practice, BM25 found 8/11 (72.7%) and Keywords found 7/11 (63.6%). See [all ranks and scores](benchmarks/bm25-results.json).
+
+### Original practice baseline
 
 **Keyword search retrieved every required passage in the top three for 7 of 11 answerable questions (63.6%).** It found all four direct lookups and both two-passage answers. All four misses were paraphrases.
 
@@ -102,21 +109,22 @@ These results describe a small practice set with some shared evidence. They do n
 
 ## Verify locally
 
-The full suite passed **36/36 tests (100%)** with **304/304 executable statements covered (100%)** across `app.py`, `retrieval.py`, `document_readers.py` and `evaluate.py`. The tests check parsing, search rules, document handling, Streamlit interactions and evaluation logic. Statement coverage counts lines of code exercised. It cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
+The BM25 suite passed **56/56 tests** with **430/430 executable statements covered** across the six modules below. The tests check parsing, ranking, document handling, Streamlit interactions and evaluation logic. Statement coverage counts lines of code exercised. It cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
 
 Run these from the project root with the development dependencies installed.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py tests
+& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py
-& $python -m pytest -q --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py compare.py
+& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
+& $python -B compare.py
 ```
 
-The last command prints fresh JSON to the terminal and leaves the snapshot untouched. A failing comparison test means something changed. Inspect the difference before drawing conclusions. See the [verification record](docs/verification.md).
+The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. See the [original verification record](docs/verification.md) for the earlier baseline.
 
 For the underlying Streamlit behavior, see the official [basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts), [text input](https://docs.streamlit.io/develop/api-reference/widgets/st.text_input) and [configuration reference](https://docs.streamlit.io/develop/api-reference/configuration/config.toml).

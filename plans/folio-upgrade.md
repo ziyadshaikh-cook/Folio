@@ -2,7 +2,7 @@
 
 Folio helps one student search their own notes offline. It should find the right passage, show where it came from and say when the evidence is missing. Keep the working Streamlit app and original search available throughout. This branch plan supersedes the earlier planning draft.
 
-**Current checkpoint** — Draft the [validation collection](../evaluation/validation/README.md) and wait for review. No implementation, model downloads or validation scoring until approved.
+**Current checkpoint** — The [validation collection](../evaluation/validation/README.md) is approved. [BM25 results](../benchmarks/bm25.md) are ready for review. Keywords remains the default. Stop here until the next step is explicitly approved.
 
 ## Baseline to protect
 
