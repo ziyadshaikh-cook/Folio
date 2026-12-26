@@ -1,3 +1,4 @@
+import sqlite3
 from contextlib import closing
 
 import pytest
@@ -61,3 +62,13 @@ def test_repeat_occurrences_and_unicode():
         assert index.search("cafe") == []
     with closing(BM25Index([])) as empty:
         assert empty.search("sky") == []
+
+
+def test_failed_build_closes_private_database(monkeypatch):
+    db = sqlite3.connect(":memory:")
+    db.execute("PRAGMA query_only = ON")
+    monkeypatch.setattr(sqlite3, "connect", lambda *args, **kwargs: db)
+    with pytest.raises(sqlite3.OperationalError):
+        BM25Index([])
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        db.execute("SELECT 1")
