@@ -75,14 +75,30 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 
 **My notes** keeps one in-memory index per Streamlit session. A change to a filename, size or modification time triggers a rebuild on the next rerun. Switching to the demo clears that session's private index. Very large files can consume significant memory. The demo and practice evaluator remain text-only.
 
-## Practice results
+## Retrieval evaluation
 
-| Method | All evidence in top 3 | Answerable misses | Absent questions with results | Identical repeat rankings |
-| --- | ---: | ---: | ---: | ---: |
-| Keywords | 7/11 (63.6%) | 4 | 2/3 (66.7%) | 14/14 |
-| Literal phrase | 0/11 (0%) | 11 | 0/3 (0%) | 14/14 |
+**Keyword search retrieved every required passage in the top three for 7 of 11 answerable questions (63.6%).** It found all four direct lookups and both two-passage answers. All four misses were paraphrases.
 
-These are descriptive results for the 14 practice questions only. See the [worked examples and handoff](baseline/README.md) and [saved passages and scores](baseline/practice-results.json). The 30 final questions remain reserved for a future comparison of retrieval methods.
+The benchmark uses [14 practice questions](evaluation/practice.json) against the same 40 paragraphs in five fictional notes. Each method receives the full question unchanged. The answer key specifies the exact paragraph IDs required for each question. Three questions deliberately have no supporting evidence.
+
+| Metric | Keyword search | Literal phrase search |
+| --- | ---: | ---: |
+| Complete evidence in the top 3, all answerable questions | 7/11 (63.6%) | 0/11 (0%) |
+| Direct lookups | 4/4 (100%) | 0/4 (0%) |
+| Paraphrases | 1/5 (20%) | 0/5 (0%) |
+| Two-passage questions | 2/2 (100%) | 0/2 (0%) |
+| False positive rate on unanswerable questions | 2/3 (66.7%) | 0/3 (0%) |
+| Identical results after rebuilding the index | 14/14 (100%) | 14/14 (100%) |
+
+### How to interpret the metrics
+
+- **Complete evidence rate at 3** counts an answerable question as a hit only if every required paragraph ID appears in the first three results. For a two-passage question, finding one source counts as a miss. The first row combines the next three groups.
+- **False positive rate** divides the number of unanswerable questions that returned at least one passage by the number of unanswerable questions. Lower is better. A question about late fees returned the microphone return rule, which gives a deadline but says nothing about fees.
+- **Repeatability** compares ordered passages, source details and scores across two independent index builds. Repeating the same mistake still counts as consistent.
+
+Literal search returned nothing for all 14 questions because none occurred verbatim in a heading or passage. This explains both its zero false positives and its zero evidence hits. Keyword search handled exact vocabulary well but missed “rented mics” when the note said “borrowed microphones”.
+
+These results describe a small practice set with some shared evidence. They do not estimate performance on personal books or the 30 reserved final questions. PDF and Word support is tested separately. See the [worked examples](baseline/README.md) and [ranked passages and scores](baseline/practice-results.json).
 
 ## Verify locally
 
