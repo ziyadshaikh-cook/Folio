@@ -16,6 +16,7 @@ from retrieval import (
     TOKEN,
     Hit,
     Index,
+    Paragraph,
     load_notes,
     note_files,
     words,
@@ -76,6 +77,23 @@ def result_card(hit: Hit | BM25Hit | EmbeddingHit, terms: set[str]) -> str:
       <h3>{title}</h3>
       <p>{highlight(p.text, terms)}</p>
     </article>"""
+
+
+def show_context(index: Index, passage: Paragraph, rank: int) -> None:
+    """Look up adjacent paragraph numbers only after the results are ranked."""
+    neighbors = []
+    for offset, label in ((-1, "Previous paragraph"), (1, "Next paragraph")):
+        pid = f"{passage.filename}:{passage.number + offset:03d}"
+        neighbor = index.paragraphs.get(pid)
+        if neighbor is not None and neighbor.page == passage.page:
+            neighbors.append((label, neighbor))
+    if not neighbors:
+        return
+    title = "Surrounding paragraphs" if len(neighbors) == 2 else neighbors[0][0]
+    with st.expander(f"{title} · Result {rank}", type="compact"):
+        for label, neighbor in neighbors:
+            st.caption(f"{label} · ¶ {neighbor.number:03d}")
+            st.text(neighbor.text)
 
 
 def search_controls(demo: bool) -> tuple[str, str]:
@@ -279,8 +297,9 @@ def main() -> None:
         <div>Check the source before relying on a match.</div>
       </div>""")
     terms = words(query) if method in {"keyword", "bm25"} else set()
-    for hit in results:
+    for rank, hit in enumerate(results, start=1):
         st.html(result_card(hit, terms))
+        show_context(index, hit.paragraph, rank)
 
 
 if __name__ == "__main__":

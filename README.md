@@ -62,6 +62,8 @@ Copy local files you have permission to use directly into [private_notes/](priva
 
 When two or more files have searchable passages, use **Search in** to restrict the top three results to one book or leave **All files** selected. Try a short phrase from a page you know, then check the page number beside the result.
 
+Open **Surrounding paragraphs** under a result to read the paragraph before and after it. For PDFs, both must be on the result's page. For Word, Markdown and text, Folio uses adjacent paragraphs in the same file. At a boundary, the control shows only **Previous paragraph** or **Next paragraph**. It disappears when neither exists. This extra text is for reading and never changes scores or ranks.
+
 | File | How Folio reads it |
 | --- | --- |
 | PDF | [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/recipes-text.html) extracts embedded text in blocks and joins likely line continuations within a page. Page 1 means the first page of the file, including covers. Printed book numbering may differ. The latest PDF bookmark supplies a heading when available. |
