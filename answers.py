@@ -32,6 +32,32 @@ def source_heading(p: Paragraph) -> str:
     return evidence_text(p.heading[:100])
 
 
+def contains_answer(quote: str, answer: str) -> bool:
+    """Match whole words, so a room number like 21 cannot match 210."""
+    return bool(
+        re.search(
+            r"(?<!\w)" + re.escape(answer.casefold()) + r"(?!\w)", quote.casefold()
+        )
+    )
+
+
+def bind_claim(
+    answer: str, source: int, refs: list[tuple[Paragraph, str]]
+) -> Claim | None:
+    """Correct a sentence number only within the paragraph the model cited."""
+    paragraph, quote = refs[source - 1]
+    if not contains_answer(quote, answer):
+        matches = [
+            sentence
+            for p, sentence in refs
+            if p == paragraph and contains_answer(sentence, answer)
+        ]
+        if len(matches) != 1:
+            return None
+        quote = matches[0]
+    return Claim(answer, paragraph, quote)
+
+
 def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, str]]:
     """Keep the full source locally and bound the text sent to the small model."""
     # On validation the small model confused similar distractors. Give it a
@@ -131,6 +157,8 @@ def draft(question: str, passages: list[Paragraph]) -> list[Claim]:
             return []
         if not isinstance(answer, str) or not answer.strip():
             return []
-        p, text = refs[number - 1]
-        result.append(Claim(answer.strip(), p, text))
+        claim = bind_claim(answer.strip(), number, refs)
+        if claim is None:
+            return []
+        result.append(claim)
     return result

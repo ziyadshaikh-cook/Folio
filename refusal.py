@@ -2,7 +2,7 @@
 
 import re
 
-from answers import Claim, source_heading, sources
+from answers import Claim, contains_answer, source_heading, sources
 from retrieval import Paragraph, words
 
 REFUSAL = "not in the notes"
@@ -28,9 +28,7 @@ def verify(
         answer = claim.answer.strip().casefold()
         if not words(answer) or answer == REFUSAL:
             return []
-        if not re.search(
-            r"(?<!\w)" + re.escape(answer) + r"(?!\w)", claim.quote.casefold()
-        ):
+        if not contains_answer(claim.quote, answer):
             return []
         context = source_heading(claim.paragraph) + "\n" + claim.quote
         terms = words(context)
