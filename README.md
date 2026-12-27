@@ -61,6 +61,8 @@ Keep Ollama running locally. Search as usual, then select **Draft answer locally
 
 Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the question, headings and numbered sentences from the first result, adding a second result for questions with “and” or multiple question marks. All three results remain visible. This simple rule reduced confusion on validation. It can miss a second fact when the question uses other wording. Folio uses up to 1,000 characters of each passage and looks up quotes, filenames and pages locally. Keep the local service and computer private.
 
+Folio checks each source against the supplied passages and verifies the quote and the copied answer text. It looks for up to two shared topic words, requires explicit policy codes and blocks some conflicting numbers. If any claim fails, Folio says **not in the notes**. This means the selected text did not pass these checks. A paraphrase or an answer further down the page can still be valid. A phrase that passes can also refer to the wrong person or time. Check the original passage before using it.
+
 ## Choose a collection
 
 | Top-right selection | Folder | What gets searched |
@@ -162,18 +164,18 @@ These results describe a small practice set with some shared evidence. They do n
 
 ## Verify locally
 
-With the optional CPU model installed, **65/65 tests passed** and exercised **539/539 executable statements** across the seven modules below. Without the model, the real inference test skips. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
+Tests use local fixtures for Ollama. Real inference tests for optional search models can skip if their weights are missing. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
 
 Run these from the project root with the development dependencies installed.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py answers.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
+& $python -m compileall -q app.py answers.py refusal.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py answers.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
-& $python -m pytest -q tests --cov=app --cov=answers --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py answers.py refusal.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
+& $python -m pytest -q tests --cov=app --cov=answers --cov=refusal --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
