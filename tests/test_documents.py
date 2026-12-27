@@ -44,6 +44,54 @@ def test_pdf_pages_and_sections(tmp_path):
     assert notes == load_notes(tmp_path) and path.read_bytes() == data
 
 
+@pytest.mark.parametrize("method", ["Keywords", "BM25", "Embeddings", "Literal phrase"])
+def test_result_context_stays_on_page_and_in_file(
+    tmp_path, monkeypatch, tied_embeddings, method
+):
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    with pymupdf.open() as book:
+        page = book.new_page()
+        for y, text in [(70, "Oak start"), (170, "Oak middle"), (270, "Oak end")]:
+            page.insert_text((60, y), text)
+        book.new_page().insert_text((60, 70), "Different page")
+        book.save(tmp_path / "Trees.pdf")
+    (tmp_path / "other.md").write_text("Different file\n\nPrivate", encoding="utf8")
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    app.selectbox[0].select("My notes").run()
+    app.selectbox[1].select("Trees.pdf").run()
+    app.segmented_control[0].set_value(method)
+    app.text_input[0].set_value("Oak")
+    app.button[0].click().run()
+    assert not app.exception
+    assert len(app.expander) == 3
+    assert [e.label for e in app.expander] == [
+        "Next paragraph · Result 1",
+        "Surrounding paragraphs · Result 2",
+        "Previous paragraph · Result 3",
+    ]
+    assert [[item.value for item in box.text] for box in app.expander] == [
+        ["Oak middle"],
+        ["Oak start", "Oak end"],
+        ["Oak middle"],
+    ]
+    assert [item.value for item in app.expander[1].caption] == [
+        "Previous paragraph · ¶ 001",
+        "Next paragraph · ¶ 003",
+    ]
+    assert all(not box.proto.expanded for box in app.expander)
+
+
+def test_no_context_control_for_single_paragraph_page(tmp_path, monkeypatch):
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    make_pdf(tmp_path / "Trees.pdf")
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    app.selectbox[0].select("My notes").run()
+    app.text_input[0].set_value("emerge")
+    app.button[0].click().run()
+    assert not app.exception and not app.expander
+    assert any("Page 3" in item.proto.body for item in app.get("html"))
+
+
 def test_pdf_continuation_and_separate_columns(tmp_path):
     with pymupdf.open() as book:
         page = book.new_page()

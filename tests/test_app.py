@@ -149,3 +149,19 @@ def test_private_collection_is_separate(tmp_path, monkeypatch):
     (tmp_path / "bad.txt").write_bytes(b"\xff")
     app.run()
     assert "UTF-8" in page(app)
+
+
+def test_unpaged_context_is_plain_text_without_extra_results(tmp_path, monkeypatch):
+    import retrieval
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    before = "<img src=x> ![image](https://invalid)"
+    (tmp_path / "doc.md").write_text(f"{before}\n\nneedle\n\nfinish", encoding="utf8")
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    app.selectbox[0].select("My notes").run()
+    app.text_input[0].set_value("needle")
+    app.button[0].click().run()
+    html = page(app)
+    assert html.count('<article class="passage">') == 1 and "Score 1" in html
+    assert before not in html
+    assert [item.value for item in app.expander[0].text] == [before, "finish"]
