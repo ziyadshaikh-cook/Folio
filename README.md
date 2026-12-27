@@ -1,6 +1,6 @@
 # Folio · Private document retrieval
 
-Folio searches local PDFs, Word documents, Markdown and text notes. Each result shows the source, paragraph number, score and any available section heading. PDF results include the page number. The reader decides whether the passage answers the question. There is no answer generator, external search service or persistent index.
+Folio searches local PDFs, Word documents, Markdown and text notes. Each result shows the source, paragraph number, score and any available section heading. PDF results include the page number. The reader decides whether the passage answers the question. Search runs locally without an answer generator or external search service.
 
 **[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
 
@@ -37,7 +37,7 @@ $python = ".\.venv\Scripts\python.exe"
 & $python -c "from huggingface_hub import snapshot_download; from embeddings import MODEL_DIR, REVISION; snapshot_download('sentence-transformers/all-MiniLM-L6-v2', revision=REVISION, local_dir=MODEL_DIR, allow_patterns=['model.safetensors','config.json','tokenizer.json'])"
 ```
 
-Restart Streamlit, choose **Embeddings** and search as usual. Try “When must rented mics come back?” in the demo. The first search loads the local model and encodes the collection. Later queries reuse those vectors until the collection changes or the session ends. The app never downloads a missing model. If setup is incomplete, the other methods remain available.
+Restart Streamlit, choose **Embeddings** and search as usual. Try “When must rented mics come back?” in the demo. The first search loads MiniLM and saves the passage vectors locally. After a restart Folio still reads the source text for display and loads MiniLM for your question. It reuses saved vectors for unchanged files. The app never downloads a missing model. If setup is incomplete, the other methods remain available.
 
 ## Choose a collection
 
@@ -71,7 +71,7 @@ When two or more files have searchable passages, use **Search in** to restrict t
 - Use trusted files. Folio skips password-protected PDFs, unreadable files and Word packages over 128 MiB unpacked, and shows a warning while keeping readable files searchable. Subfolders, symbolic links, junctions, Word lock files and legacy `.doc` files are excluded.
 - Scans and figures need a searchable text layer. Folio does no OCR. Blank and image-only pages are skipped. Complex layouts, columns and unusual fonts can affect extraction. Phrases cannot span separate passages or pages.
 - Keep the demo [notes/](notes/) separate. The evaluator prints demo passages to standard output. Never copy private documents into the demo or a synced folder. The private directory is Git-ignored apart from its empty placeholder.
-- Start from this directory so Streamlit reads [.streamlit/config.toml](.streamlit/config.toml). The server binds to loopback, static file serving is off and usage reporting is disabled. No query history or index is written by the app. Private text is escaped before display, including HTML, links and image syntax.
+- Start from this directory so Streamlit reads [.streamlit/config.toml](.streamlit/config.toml). The server binds to loopback, static file serving is off and usage reporting is disabled. Folio saves no query history. Private text is escaped before display, including HTML, links and image syntax.
 - Use a trusted computer and browser. There is no login or encryption layer. Other users or processes on this computer with access to the port may be able to read the notes. Keep the server off public interfaces and avoid port forwarding. Use a browser without cloud spell-check or extensions that transmit typed text.
 
 ## How ranking works
@@ -92,7 +92,9 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 
 The encoder uses the first 256 tokens, including special tokens, for each passage or question. Long passages keep their original IDs and full displayed text. The page reports how many passages were shortened for encoding. For a phrase near the end of a long passage, try Keywords or Literal phrase.
 
-**My notes** keeps the keyword index in memory per Streamlit session and builds BM25 and embedding indexes only when selected. A filename, size or modification time change invalidates the indexes on the next rerun. Switching to the demo clears private indexes. Model weights can stay in memory. Queries and passage vectors are never written to disk. The demo and practice evaluator remain text-only.
+**My notes** keeps the keyword and BM25 indexes in session memory. Switching to the demo clears the private session indexes. On a file change, Folio rereads the collection and checks each file's ordered headings and passage text before reusing its vectors. For example, editing one of two books rebuilds only that book's vectors. A change to the MiniLM weights, tokenizer, configuration or encoding settings invalidates saved vectors. Evaluation runs bypass the cache.
+
+**Local storage.** Embeddings uses one file per source in the Git-ignored `.folio-cache/` folder. The demo and personal notes use separate entries. Files contain vectors, a truncation count and an integrity check, with hashed filenames. Treat them as sensitive, unencrypted data. Keep the folder out of backups you share. Removing a note excludes it from search but its cache file may remain. To clear all saved vectors, close Folio and remove only `.folio-cache/`. The next Embeddings search will rebuild it. Damaged entries rebuild automatically. If saving fails, search continues in memory.
 
 ## Retrieval evaluation
 

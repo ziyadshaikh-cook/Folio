@@ -7,6 +7,7 @@ def page(app):
 
 
 def test_embedding_scope_and_session(tmp_path, monkeypatch, tied_embeddings):
+    import embeddings
     import retrieval
 
     monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
@@ -30,10 +31,23 @@ def test_embedding_scope_and_session(tmp_path, monkeypatch, tied_embeddings):
     selected.write_text("updated contents", encoding="utf8")
     app.run()
     assert "updated contents" in page(app)
+    assert app.session_state["private_embeddings"].reused_files == 1
     app.selectbox[0].select("Harborlight Radio").run()
     assert "private_embeddings" not in app.session_state
     assert "updated contents" not in page(app)
     assert "Cosine" in page(app)
+
+    app.selectbox[0].select("My notes").run()
+    app.selectbox[1].select("b.md").run()
+    app.text_input[0].set_value("example")
+    app.button[0].click().run()
+    assert "updated contents" in page(app)
+    assert app.session_state["private_embeddings"].reused_files == 2
+
+    monkeypatch.setattr(embeddings, "model_key", lambda: b"replacement")
+    app.run()
+    refreshed = app.session_state["private_embeddings"]
+    assert refreshed.model_key == b"replacement" and refreshed.reused_files == 0
 
 
 def test_embeddings_failure_keeps_original_methods(monkeypatch):

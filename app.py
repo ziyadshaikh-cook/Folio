@@ -8,7 +8,7 @@ from html import escape
 import streamlit as st
 
 from bm25 import BM25Hit, BM25Index
-from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex
+from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
 from retrieval import (
     DEMO,
     PRIVATE,
@@ -134,15 +134,22 @@ def embedding_search(
 ) -> list[EmbeddingHit]:
     key = "demo_embeddings" if demo else "private_embeddings"
     cached = st.session_state.get(key)
-    if cached is None or (
-        demo
-        and cached.paragraphs != sorted(index.paragraphs.values(), key=lambda p: p.id)
+    if (
+        cached is None
+        or cached.model_key != model_key()
+        or (
+            demo
+            and cached.paragraphs
+            != sorted(index.paragraphs.values(), key=lambda p: p.id)
+        )
     ):
-        with st.spinner(
-            "Encoding passages on this computer. Large books may take a while…"
-        ):
-            cached = EmbeddingIndex(index.paragraphs.values())
+        with st.spinner("Loading saved embeddings and encoding new or changed files…"):
+            cached = EmbeddingIndex(
+                index.paragraphs.values(), cache_scope="demo" if demo else "private"
+            )
         st.session_state[key] = cached
+    if cached.cache_error:
+        st.caption("Some embeddings could not be saved locally. Search still works.")
     if cached.truncated:
         st.caption(
             f"Passages longer than {MAX_TOKENS} tokens: {cached.truncated}. "

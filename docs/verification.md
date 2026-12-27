@@ -8,7 +8,7 @@ Run the [verification commands](../README.md#verify-locally) from the repository
 | --- | --- |
 | [test_retrieval.py](../tests/test_retrieval.py) | Paragraph boundaries, heading inheritance, file selection, distinct words, ties and literal matches |
 | [test_bm25.py](../tests/test_bm25.py) | Ranking, code-like queries, accented words, SQLite operators, empty results and file scope |
-| [test_embeddings.py](../tests/test_embeddings.py) | Stable cosine ranks, file scope, missing models and optional CPU inference with network connections blocked |
+| [test_embeddings.py](../tests/test_embeddings.py) | Stable cosine ranks, file scope, cache reuse and recovery, model changes, missing models and optional CPU inference with network connections blocked |
 | [test_documents.py](../tests/test_documents.py) | PDF pages and bookmarks, Word headings and tables, skipped files, session caching and collection isolation |
 | [test_app.py](../tests/test_app.py) | Switching methods, private file updates, escaped text, missing FTS5 support and empty collections |
 | [test_evaluate.py](../tests/test_evaluate.py) | Complete evidence, false positives, practice isolation and baseline reproduction |

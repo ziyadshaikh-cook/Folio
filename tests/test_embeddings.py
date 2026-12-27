@@ -100,7 +100,8 @@ def local_encoder(tmp_path, monkeypatch):
     monkeypatch.setattr(embeddings, "DIMENSIONS", 2)
     monkeypatch.setattr(embeddings, "MiniLM", TrackingEncoder)
     monkeypatch.setattr(embeddings, "CACHE_DIR", tmp_path / "cache")
-    return calls
+    yield calls
+    embeddings._encoder_for.cache_clear()
 
 
 def test_reuse_by_file_keeps_order_scores_and_truncation(local_encoder):
@@ -125,7 +126,9 @@ def test_reuse_by_file_keeps_order_scores_and_truncation(local_encoder):
         assert "private.pdf" not in file.name and b"scope" not in file.read_bytes()
 
 
-@pytest.mark.parametrize("asset", ["model.safetensors", "tokenizer.json", "config.json"])
+@pytest.mark.parametrize(
+    "asset", ["model.safetensors", "tokenizer.json", "config.json"]
+)
 def test_model_change_refreshes_weights_and_vectors(local_encoder, asset):
     docs = [Paragraph("a.md", 1, "", "alpha")]
     before = embeddings.EmbeddingIndex(docs, cache_scope="private")
@@ -138,7 +141,7 @@ def test_model_change_refreshes_weights_and_vectors(local_encoder, asset):
 def test_damaged_cache_is_rebuilt(local_encoder):
     docs = [Paragraph("a.md", 1, "", "alpha")]
     embeddings.EmbeddingIndex(docs, cache_scope="private")
-    file, = embeddings.CACHE_DIR.iterdir()
+    (file,) = embeddings.CACHE_DIR.iterdir()
     original = file.read_bytes()
     for damaged in (b"partial write", original[:-1] + b"!"):
         file.write_bytes(damaged)
