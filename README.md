@@ -55,6 +55,7 @@ If you see **Fictional demo · 5 files · 40 paragraphs**, you are searching the
 3. Try **When must rented mics come back?** and compare it with the [actual return rule](notes/field.md#microphone-returns). Both questions ask about the same fact.
 4. Select **Literal phrase** to compare the last submitted query. Try **borrowed microphones** without quotes. A full question usually fails this stricter check.
 5. Select **Keywords** and search for **Where can I park my bike?** Switch to **BM25**. The Bike parking paragraph moves into first place. BM25 uses Python's built-in SQLite with FTS5. It needs no model or separate server.
+6. With MiniLM installed, select **Combined** and ask **How can I ask for a song to be played?** The music requests rule ranks seventh in BM25, first in Embeddings and first in Combined.
 
 ## Use your own notes
 
@@ -98,7 +99,11 @@ The encoder uses the first 256 tokens, including special tokens, for each passag
 
 **Local storage.** Embeddings uses one file per source in the Git-ignored `.folio-cache/` folder. The demo and personal notes use separate entries. Files contain vectors, a truncation count and an integrity check, with hashed filenames. Treat them as sensitive, unencrypted data. Keep the folder out of backups you share. Removing a note excludes it from search but its cache file may remain. To clear all saved vectors, close Folio and remove only `.folio-cache/`. The next Embeddings search will rebuild it. Damaged entries rebuild automatically. If saving fails, search continues in memory.
 
+**Combined** uses [reciprocal rank fusion](combined.py). Each search contributes up to 20 passages from the selected files. A passage earns `1 / (60 + rank)` from each list it appears in. Folio adds those points, breaks ties by paragraph ID and shows the top three. Each result shows the two original ranks and the total RRF score. The score measures agreement and position, not confidence in an answer. This option needs both SQLite FTS5 and the same local MiniLM setup as Embeddings.
+
 ## Retrieval evaluation
+
+**[Combined search comparison](benchmarks/combined.md)** · On validation, BM25 found complete evidence for **20/30**, Embeddings **29/30** and Combined **25/30**. Combining the lists can push down a good match found by just one method. See the [rankings, individual ranks and timings](benchmarks/combined-results.json).
 
 **[Three-method comparison](benchmarks/embeddings.md)** · On the same validation collection, Embeddings retrieved complete evidence for **29/30 (96.7%)** answerable questions. It found 9/10 paraphrases and both passages in 8/8 two-part questions. All three methods returned results for all 12 absent facts. Read the source before relying on a match. [Full rankings and scores](benchmarks/embeddings-results.json) include timing and memory measurements.
 
@@ -138,15 +143,15 @@ Run these from the project root with the development dependencies installed.
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py compare.py tests
+& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py compare.py
-& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py compare.py
+& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
 
-The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With the model installed, use `& $python -B compare.py --method all` to include embeddings. See the [verification guide](docs/verification.md) for test coverage and limitations.
+The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With the model installed, use `& $python -B compare.py --method all` to include Embeddings and Combined, or `--method combined` for fusion alone. See the [verification guide](docs/verification.md) for test coverage and limitations.
 
 For the underlying Streamlit behavior, see the official [basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts), [text input](https://docs.streamlit.io/develop/api-reference/widgets/st.text_input) and [configuration reference](https://docs.streamlit.io/develop/api-reference/configuration/config.toml).

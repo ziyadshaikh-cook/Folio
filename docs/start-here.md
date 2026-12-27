@@ -25,6 +25,7 @@ Now you know the deadline is **noon on Monday**. You found it by reading the sou
 - **Keywords** gives one point per distinct matching word. Try this when you remember some of the wording.
 - **BM25** gives uncommon words more weight. Try “Where can I park my bike?” in the demo. The Bike parking section rises to first place because “bike” is a useful clue.
 - **Embeddings** compares the meaning of the question with each paragraph. After [local setup](../README.md#optional-offline-embeddings), try “When must rented mics come back?” MiniLM finds the microphone return rule despite the different wording.
+- **Combined** gives points for a passage's position in each search. A passage ranked highly by both can beat a passage ranked first by only one. [See when that helps and when it hurts](../benchmarks/combined.md).
 - **Literal phrase** looks for an exact sequence of characters, ignoring case. Try `borrowed microphones` when you remember the phrase.
 
 Folio displays the original text. Always read the passage before using it. Two common pitfalls are worth checking in the demo.
@@ -51,6 +52,7 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | [document_readers.py](../document_readers.py) | Turns PDF pages and Word paragraphs or table rows into searchable passages. It keeps page numbers for PDFs. |
 | [bm25.py](../bm25.py) | Builds an in-memory SQLite index and ranks paragraphs using BM25. |
 | [embeddings.py](../embeddings.py) | Encodes passages with local MiniLM and ranks them using NumPy cosine similarity. |
+| [combined.py](../combined.py) | Combines the two ranked lists and keeps each passage's original positions. |
 | [compare.py](../compare.py) | Compares search methods against the practice and validation keys. |
 | [evaluate.py](../evaluate.py) | Runs only the practice questions and compares the returned IDs with the answer key. |
 
@@ -62,7 +64,7 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | `evaluation/practice.json`, `evaluation/final.json` | Practice questions for development and the reserved final exam. |
 | `tests/test_retrieval.py`, `tests/test_app.py`, `tests/test_evaluate.py` | Check search rules, page interactions and evaluation calculations respectively. |
 | `tests/test_documents.py` | Builds temporary PDF and Word examples to check extraction, source details, errors and filtering. |
-| `tests/test_bm25.py`, `tests/test_compare.py` | Check SQLite ranking, file filters and benchmark metrics. |
+| `tests/test_bm25.py`, `tests/test_combined.py`, `tests/test_compare.py` | Check SQLite ranking, combined ranks, file filters and benchmark metrics. |
 | `style.css`, `.streamlit/config.toml` | Page design and local server settings respectively. |
 | `assets/logo.svg`, `assets/lock.svg`, `assets/file.svg`, `assets/illustration.svg` | Folio logo, privacy symbol, source icon and folder illustration. |
 | `requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt` | App dependency, development tools and the exact tested package versions. |
