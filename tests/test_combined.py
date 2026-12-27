@@ -40,7 +40,9 @@ def test_shortlists_go_beyond_three_and_apply_file_scope_first(tied_embeddings):
         hit = index.search("target")[0]
         assert hit.paragraph == twentieth
         assert (hit.bm25_rank, hit.embedding_rank) == (1, 20)
-        assert index.search("other")[0].embedding_rank is None
+        # Rank 21 is outside the dense shortlist. Each list's #1 gets one
+        # vote, so a.md wins the tie by ID.
+        assert index.search("other")[0].paragraph == docs[0]
         scoped = index.search("other", filename="b.pdf")
         assert [h.paragraph for h in scoped] == [last, twentieth]
         assert scoped[0].embedding_rank == 2
@@ -61,3 +63,6 @@ def test_bm25_can_also_promote_a_deeper_candidate(tied_embeddings):
         assert not sparse.search("course", limit=0)
         hits = CombinedIndex(sparse, dense).search("course")
         assert [h.paragraph.number for h in hits] == [1, 2, 3]
+        dense.vectors[:19] = 0
+        best = CombinedIndex(sparse, dense).search("course")[0]
+        assert (best.bm25_rank, best.embedding_rank) == (20, 1)

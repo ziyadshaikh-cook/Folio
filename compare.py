@@ -3,12 +3,13 @@
 import argparse
 import json
 from collections import defaultdict
-from contextlib import closing, nullcontext
+from contextlib import closing, contextmanager
 from math import ceil
 from statistics import median
 from time import perf_counter_ns
 
 from bm25 import BM25Index
+from combined import DEPTH, RRF_K, CombinedIndex
 from embeddings import EmbeddingError, EmbeddingIndex
 from evaluate import PRACTICE, measure
 from retrieval import DEMO, ROOT, TOP_K, Index, Paragraph, load_notes, note_files
@@ -18,7 +19,7 @@ SPLITS = {
     "practice": (DEMO, PRACTICE),
     "validation": (VALIDATION / "notes", VALIDATION / "questions.json"),
 }
-METHODS = {"keyword": Index, "bm25": BM25Index, "embeddings": EmbeddingIndex}
+METHODS = ("keyword", "bm25", "embeddings", "combined")
 REPETITIONS = 5
 VALIDATION_FILES = {
     "coursework.md",
@@ -66,9 +67,20 @@ def summarize(rows: list[dict]) -> dict:
     return {**totals, "mrr_at_3": reciprocal / n if n else None}
 
 
+@contextmanager
 def open_index(method: str, paragraphs: list[Paragraph]):
-    index = METHODS[method](paragraphs)
-    return closing(index) if isinstance(index, BM25Index) else nullcontext(index)
+    if method == "keyword":
+        yield Index(paragraphs)
+    elif method == "embeddings":
+        yield EmbeddingIndex(paragraphs)
+    elif method in {"bm25", "combined"}:
+        with closing(BM25Index(paragraphs)) as bm25:
+            if method == "combined":
+                yield CombinedIndex(bm25, EmbeddingIndex(paragraphs))
+            else:
+                yield bm25
+    else:
+        raise ValueError("Unknown search method")
 
 
 def latency(samples: list[int]) -> dict:
@@ -131,9 +143,14 @@ def benchmark(split: str, method: str) -> dict:
         },
         "rows": rows,
     }
-    if isinstance(index, EmbeddingIndex):
-        report["vector_bytes"] = index.vector_bytes
-        report["truncated_passages"] = index.truncated
+    if isinstance(index, CombinedIndex):
+        report["fusion"] = {"k": RRF_K, "depth": DEPTH}
+        for row, hits in zip(rows, expected, strict=True):
+            row["source_ranks"] = [[h.bm25_rank, h.embedding_rank] for h in hits]
+    dense = index.embeddings if isinstance(index, CombinedIndex) else index
+    if isinstance(dense, EmbeddingIndex):
+        report["vector_bytes"] = dense.vector_bytes
+        report["truncated_passages"] = dense.truncated
     return report
 
 
@@ -143,7 +160,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--method",
         choices=[*METHODS, "all"],
-        help="Default: keyword and bm25. Use all to include optional MiniLM.",
+        help="Defaults to keyword and bm25. Use all to include embeddings and combined.",
     )
     args = parser.parse_args()
     splits = [args.split] if args.split else SPLITS

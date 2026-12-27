@@ -202,8 +202,10 @@ class EmbeddingIndex:
             self.cache_error = True
         return vectors, truncated
 
-    def search(self, query: str, *, filename: str | None = None) -> list[EmbeddingHit]:
-        if not self.paragraphs or not words(query):
+    def search(
+        self, query: str, *, filename: str | None = None, limit: int = TOP_K
+    ) -> list[EmbeddingHit]:
+        if not self.paragraphs or not words(query) or limit <= 0:
             return []
         import numpy as np
 
@@ -214,7 +216,7 @@ class EmbeddingIndex:
                 if p.filename != filename:
                     scores[i] = -np.inf
         # Stable ordering preserves ascending paragraph IDs for equal scores.
-        ranked = np.argsort(-scores, kind="stable")[:TOP_K]
+        ranked = np.argsort(-scores, kind="stable")[:limit]
         return [
             EmbeddingHit(self.paragraphs[i], float(scores[i]))
             for i in ranked

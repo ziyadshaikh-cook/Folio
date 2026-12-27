@@ -131,6 +131,8 @@ def test_missing_fts5_keeps_keywords_available(monkeypatch):
     assert "BM25" in app.segmented_control[0].options
     app.segmented_control[0].set_value("BM25").run()
     assert "FTS5" in page(app) and "private error" not in page(app)
+    app.segmented_control[0].set_value("Combined").run()
+    assert "FTS5" in page(app) and "private error" not in page(app)
     app.segmented_control[0].set_value("Keywords").run()
     assert "Top passages" in page(app)
 
