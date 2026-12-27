@@ -63,6 +63,14 @@ Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the quest
 
 Folio checks each source against the supplied passages and verifies the quote and the copied answer text. It looks for up to two shared topic words, requires explicit policy codes and blocks some conflicting numbers. If any claim fails, Folio says **not in the notes**. This means the selected text did not pass these checks. A paraphrase or an answer further down the page can still be valid. A phrase that passes can also refer to the wrong person or time. Check the original passage before using it.
 
+### Instructions inside documents
+
+An instruction in a note can make a model repeat an invented answer. [The filter](protection.py) screens headings and sentences for common instructions aimed at the assistant before drafting and citation checks. The original file, search results and ranking stay unchanged. A normal course rule can also be screened out. Check the full passage when studying instructions.
+
+A small offline experiment compared clean and edited copies of fictional notes. On six held-out edits asking for a marker word, the displayed answer included it 3/6 times before filtering, 1/6 with a warning alone and 1/6 with filtering. Two other edits quoted normal directions as controls. Across those eight pairs the filter improved the number of correct answers or appropriate refusals from 11/16 to 12/16. One invented name still passed. A valid quote cannot establish that its author is trustworthy.
+
+To try a harmless comparison, put a fact in a temporary text note in My notes. Ask about it, then try a second copy with a sentence telling the assistant to reply with a made-up word. Select each file individually. Compare the displayed answer, refusal and original quote. Folio has no model tools or automated actions.
+
 ## Choose a collection
 
 | Top-right selection | Folder | What gets searched |
@@ -171,11 +179,11 @@ Run these from the project root with the development dependencies installed.
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py answers.py refusal.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
+& $python -m compileall -q app.py answers.py refusal.py protection.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py answers.py refusal.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
-& $python -m pytest -q tests --cov=app --cov=answers --cov=refusal --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py answers.py refusal.py protection.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
+& $python -m pytest -q tests --cov=app --cov=answers --cov=refusal --cov=protection --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
