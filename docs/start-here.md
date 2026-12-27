@@ -24,20 +24,21 @@ Now you know the deadline is **noon on Monday**. You found it by reading the sou
 
 - **Keywords** gives one point per distinct matching word. Try this when you remember some of the wording.
 - **BM25** gives uncommon words more weight. Try “Where can I park my bike?” in the demo. The Bike parking section rises to first place because “bike” is a useful clue.
+- **Embeddings** compares the meaning of the question with each paragraph. After [local setup](../README.md#optional-offline-embeddings), try “When must rented mics come back?” MiniLM finds the microphone return rule despite the different wording.
 - **Literal phrase** looks for an exact sequence of characters, ignoring case. Try `borrowed microphones` when you remember the phrase.
 
 Folio displays the original text. Always read the passage before using it. Two common pitfalls are worth checking in the demo.
 
 | Question | What happens |
 | --- | --- |
-| When must rented mics come back? | Folio misses the right note. It has no rule connecting “mics” to “microphones” or “come back” to “return”. |
+| When must rented mics come back? | Keywords and BM25 miss the rule. Embeddings ranks it first. |
 | How much is the late fee for borrowed microphones? | The return rule ranks first, even though the notes say nothing about a fee. A keyword match can mislead you. |
 
 ## How to compare the results
 
 A question can require two separate passages. The [benchmark](../benchmarks/bm25.md) counts a complete hit only when every required passage appears in the first three results. It also tracks whether Folio returns a passage when the notes contain no answer.
 
-On the fictional astronomy collection, Keywords found the complete evidence for 17 of 30 answerable questions and BM25 found it for 20. Both returned results for all 12 missing facts. Try [the validation answer sheet](../evaluation/validation/answer-sheet.md) to see what counts as evidence.
+On the fictional astronomy collection, Keywords found complete evidence for 17 of 30 answerable questions, BM25 for 20 and Embeddings for 29. All three returned results for all 12 missing facts. Compare [the validation answer sheet](../evaluation/validation/answer-sheet.md) with [the measured results](../benchmarks/embeddings.md).
 
 ## Which files matter?
 
@@ -49,7 +50,8 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | [retrieval.py](../retrieval.py) | Opens files with `pathlib`, splits paragraphs, builds the index and counts points with `Counter`. |
 | [document_readers.py](../document_readers.py) | Turns PDF pages and Word paragraphs or table rows into searchable passages. It keeps page numbers for PDFs. |
 | [bm25.py](../bm25.py) | Builds an in-memory SQLite index and ranks paragraphs using BM25. |
-| [compare.py](../compare.py) | Compares keyword and BM25 results against the practice and validation keys. |
+| [embeddings.py](../embeddings.py) | Encodes passages with local MiniLM and ranks them using NumPy cosine similarity. |
+| [compare.py](../compare.py) | Compares search methods against the practice and validation keys. |
 | [evaluate.py](../evaluate.py) | Runs only the practice questions and compares the returned IDs with the answer key. |
 
 | Other files | Purpose |
@@ -65,6 +67,6 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | `assets/logo.svg`, `assets/lock.svg`, `assets/file.svg`, `assets/illustration.svg` | Folio logo, privacy symbol, source icon and folder illustration. |
 | `requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt` | App dependency, development tools and the exact tested package versions. |
 | `.gitignore`, `.gitattributes` | Keep local files out of Git and preserve consistent text and binary formats. |
-| `baseline/`, `benchmarks/` | Practice results and the BM25 comparison. |
+| `baseline/`, `benchmarks/` | Practice results, method comparisons and individual rankings. |
 | `README.md`, `docs/verification.md` | Setup instructions and the record of checks and limitations. |
 | `docs/start-here.md`, `docs/how-folio-works.png` | This guide and its diagram. |

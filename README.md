@@ -10,7 +10,7 @@ Folio searches local PDFs, Word documents, Markdown and text notes. Each result 
 
 ## Run on Windows
 
-For a new checkout, install Python 3.12 and run these commands from the project root in PowerShell. The lock includes the tested Windows development environment. Only package installation needs access to a package index.
+For a new checkout, install Python 3.12 and run these commands from the project root in PowerShell. The lock includes the tested Windows development environment. Keywords, BM25 and Literal phrase work without a model.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -26,6 +26,18 @@ Once the environment is installed, start the app with
 Open [Folio on this computer](http://127.0.0.1:8501). Press **Ctrl+C** in the launching terminal to stop it. If the page is already running, use the open page. If another program owns that port, append `--server.port=8502` and use that port instead.
 
 For a smaller app-only installation, use `requirements.txt`. For development with fresh transitive dependencies, use `requirements-dev.txt`. Python 3.12 is required for the directory junction checks. If upgrading an existing environment, rerun the install command and restart Streamlit.
+
+### Optional offline embeddings
+
+Install the base environment above first. The following one-time setup uses Windows x64, Python 3.12 and the CPU build of PyTorch. It needs internet access for the packages and the pinned MiniLM files. On the tested base environment these total about 263 MB. The unpacked installation takes more disk space.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip install -r requirements-embeddings.txt
+& $python -c "from huggingface_hub import snapshot_download; from embeddings import MODEL_DIR, REVISION; snapshot_download('sentence-transformers/all-MiniLM-L6-v2', revision=REVISION, local_dir=MODEL_DIR, allow_patterns=['model.safetensors','config.json','tokenizer.json'])"
+```
+
+Restart Streamlit, choose **Embeddings** and search as usual. Try “When must rented mics come back?” in the demo. The first search loads the local model and encodes the collection. Later queries reuse those vectors until the collection changes or the session ends. The app never downloads a missing model. If setup is incomplete, the other methods remain available.
 
 ## Choose a collection
 
@@ -76,9 +88,15 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 
 **BM25** is an optional ranking method. [bm25.py](bm25.py) uses SQLite FTS5 to give uncommon terms more weight while accounting for passage length and repeated words. It looks for any distinct query word, searches the same headings and text, and breaks ties by paragraph ID. Higher displayed BM25 scores rank first. They are neither word counts nor confidence percentages. If FTS5 is unavailable, choose Keywords or Literal phrase.
 
-**My notes** keeps its keyword index in memory per Streamlit session and builds an additional in-memory BM25 index on first use. A change to a filename, size or modification time invalidates both on the next rerun. Switching to the demo clears that session's private indexes. Very large files can consume significant memory. The demo and practice evaluator remain text-only.
+**Embeddings** uses [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) (Apache 2.0). [embeddings.py](embeddings.py) turns each heading and paragraph into a normalized 384-number vector. NumPy compares the query vector with each row using cosine similarity. It keeps up to three positive scores in the chosen file scope and breaks ties by ID. Similarity is not a probability. A highly ranked passage can still be unrelated to the answer.
+
+The encoder uses the first 256 tokens, including special tokens, for each passage or question. Long passages keep their original IDs and full displayed text. The page reports how many passages were shortened for encoding. For a phrase near the end of a long passage, try Keywords or Literal phrase.
+
+**My notes** keeps the keyword index in memory per Streamlit session and builds BM25 and embedding indexes only when selected. A filename, size or modification time change invalidates the indexes on the next rerun. Switching to the demo clears private indexes. Model weights can stay in memory. Queries and passage vectors are never written to disk. The demo and practice evaluator remain text-only.
 
 ## Retrieval evaluation
+
+**[Three-method comparison](benchmarks/embeddings.md)** · On the same validation collection, Embeddings retrieved complete evidence for **29/30 (96.7%)** answerable questions. It found 9/10 paraphrases and both passages in 8/8 two-part questions. All three methods returned results for all 12 absent facts. Read the source before relying on a match. [Full rankings and scores](benchmarks/embeddings-results.json) include timing and memory measurements.
 
 **[BM25 comparison and case review](benchmarks/bm25.md)** · On the 30 answerable validation questions, BM25 found every required passage in the top three for 20/30 (66.7%), compared with 17/30 (56.7%) for Keywords. Both returned results for all 12 absent facts. On practice, BM25 found 8/11 (72.7%) and Keywords found 7/11 (63.6%). See [all ranks and scores](benchmarks/bm25-results.json).
 
@@ -109,22 +127,22 @@ These results describe a small practice set with some shared evidence. They do n
 
 ## Verify locally
 
-The BM25 suite passed **56/56 tests** with **430/430 executable statements covered** across the six modules below. The tests check parsing, ranking, document handling, Streamlit interactions and evaluation logic. Statement coverage counts lines of code exercised. It cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
+With the optional CPU model installed, **65/65 tests passed** and exercised **539/539 executable statements** across the seven modules below. Without the model, the real inference test skips. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
 
 Run these from the project root with the development dependencies installed.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py compare.py tests
+& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py compare.py
-& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py compare.py
+& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
 
-The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. See the [verification guide](docs/verification.md) for test coverage and limitations.
+The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With the model installed, use `& $python -B compare.py --method all` to include embeddings. See the [verification guide](docs/verification.md) for test coverage and limitations.
 
 For the underlying Streamlit behavior, see the official [basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts), [text input](https://docs.streamlit.io/develop/api-reference/widgets/st.text_input) and [configuration reference](https://docs.streamlit.io/develop/api-reference/configuration/config.toml).

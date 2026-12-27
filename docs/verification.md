@@ -8,6 +8,7 @@ Run the [verification commands](../README.md#verify-locally) from the repository
 | --- | --- |
 | [test_retrieval.py](../tests/test_retrieval.py) | Paragraph boundaries, heading inheritance, file selection, distinct words, ties and literal matches |
 | [test_bm25.py](../tests/test_bm25.py) | Ranking, code-like queries, accented words, SQLite operators, empty results and file scope |
+| [test_embeddings.py](../tests/test_embeddings.py) | Stable cosine ranks, file scope, missing models and optional CPU inference with network connections blocked |
 | [test_documents.py](../tests/test_documents.py) | PDF pages and bookmarks, Word headings and tables, skipped files, session caching and collection isolation |
 | [test_app.py](../tests/test_app.py) | Switching methods, private file updates, escaped text, missing FTS5 support and empty collections |
 | [test_evaluate.py](../tests/test_evaluate.py) | Complete evidence, false positives, practice isolation and baseline reproduction |
@@ -19,6 +20,7 @@ Run the [verification commands](../README.md#verify-locally) from the repository
 2. Switch to **Literal phrase**. The full question should return no matches. Search for “borrowed microphones” to find the rule.
 3. Switch to **BM25** and search for “Where can I park my bike?” The first passage should mention the silver rail in the courtyard.
 4. For a PDF with selectable text, choose **My notes** and try a phrase you know. Check the filename and physical page. Switch back to the fictional collection and confirm that the PDF is absent.
+5. With MiniLM installed, switch to **Embeddings** in the demo and try “When must rented mics come back?” Check that the first result is the original Monday return rule. See the [three-method comparison](../benchmarks/embeddings.md).
 
 ## Interpreting a run
 
