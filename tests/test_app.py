@@ -6,6 +6,91 @@ def page(app):
     return " ".join(element.proto.body for element in app.get("html"))
 
 
+def test_embedding_scope_and_session(tmp_path, monkeypatch, tied_embeddings):
+    import embeddings
+    import retrieval
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    (tmp_path / "a.md").write_text("first\n\nsecond\n\nthird", encoding="utf8")
+    selected = tmp_path / "b.md"
+    selected.write_text("private example", encoding="utf8")
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    assert "Embeddings" in app.segmented_control[0].options
+    app.selectbox[0].select("My notes").run()
+    app.selectbox[1].select("b.md").run()
+    app.segmented_control[0].set_value("Embeddings").run()
+    app.text_input[0].set_value("example")
+    app.button[0].click().run()
+    assert "Cosine" in page(app) and "private example" in page(app)
+    assert "first</p>" not in page(app)
+    cached = app.session_state["private_embeddings"]
+    cached.truncated = 1
+    app.run()
+    assert app.session_state["private_embeddings"] is cached
+    assert "256 tokens" in app.caption[0].value
+    selected.write_text("updated contents", encoding="utf8")
+    app.run()
+    assert "updated contents" in page(app)
+    assert app.session_state["private_embeddings"].reused_files == 1
+    app.selectbox[0].select("Harborlight Radio").run()
+    assert "private_embeddings" not in app.session_state
+    assert "updated contents" not in page(app)
+    assert "Cosine" in page(app)
+
+    app.selectbox[0].select("My notes").run()
+    app.selectbox[1].select("b.md").run()
+    app.text_input[0].set_value("example")
+    app.button[0].click().run()
+    assert "updated contents" in page(app)
+    assert app.session_state["private_embeddings"].reused_files == 2
+
+    monkeypatch.setattr(embeddings, "model_key", lambda: b"replacement")
+    app.run()
+    refreshed = app.session_state["private_embeddings"]
+    assert refreshed.model_key == b"replacement" and refreshed.reused_files == 0
+
+
+def test_combined_shares_indexes_and_explains_ranks(
+    tmp_path, monkeypatch, tied_embeddings
+):
+    import retrieval
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    (tmp_path / "notes.txt").write_text("first\n\nsecond", encoding="utf8")
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    app.selectbox[0].select("My notes").run()
+    app.segmented_control[0].set_value("Combined")
+    app.text_input[0].set_value("second")
+    app.button[0].click().run()
+    html = page(app)
+    assert "RRF 0.03252" in html
+    assert "BM25 #1" in html and "Embeddings #2" in html
+    assert "BM25 outside top 20" in html
+    dense = app.session_state["private_embeddings"]
+    sparse = app.session_state["private_bm25"]
+    app.segmented_control[0].set_value("Embeddings").run()
+    app.segmented_control[0].set_value("BM25").run()
+    assert app.session_state["private_embeddings"] is dense
+    assert app.session_state["private_bm25"] is sparse
+
+
+def test_embeddings_failure_keeps_original_methods(monkeypatch):
+    import embeddings
+
+    def unavailable():
+        raise embeddings.EmbeddingError("private error detail")
+
+    monkeypatch.setattr(embeddings, "load_encoder", unavailable)
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    assert "Embeddings" in app.segmented_control[0].options
+    app.segmented_control[0].set_value("Embeddings").run()
+    assert "MiniLM" in page(app) and "private error" not in page(app)
+    app.segmented_control[0].set_value("Combined").run()
+    assert "MiniLM" in page(app) and "private error" not in page(app)
+    app.segmented_control[0].set_value("Keywords").run()
+    assert "Top passages" in page(app)
+
+
 def test_bm25_private_session_and_refresh(tmp_path, monkeypatch):
     import retrieval
 
@@ -45,6 +130,8 @@ def test_missing_fts5_keeps_keywords_available(monkeypatch):
     app = AppTest.from_file("../app.py", default_timeout=12).run()
     assert "BM25" in app.segmented_control[0].options
     app.segmented_control[0].set_value("BM25").run()
+    assert "FTS5" in page(app) and "private error" not in page(app)
+    app.segmented_control[0].set_value("Combined").run()
     assert "FTS5" in page(app) and "private error" not in page(app)
     app.segmented_control[0].set_value("Keywords").run()
     assert "Top passages" in page(app)
@@ -90,3 +177,19 @@ def test_private_collection_is_separate(tmp_path, monkeypatch):
     (tmp_path / "bad.txt").write_bytes(b"\xff")
     app.run()
     assert "UTF-8" in page(app)
+
+
+def test_unpaged_context_is_plain_text_without_extra_results(tmp_path, monkeypatch):
+    import retrieval
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    before = "<img src=x> ![image](https://invalid)"
+    (tmp_path / "doc.md").write_text(f"{before}\n\nneedle\n\nfinish", encoding="utf8")
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    app.selectbox[0].select("My notes").run()
+    app.text_input[0].set_value("needle")
+    app.button[0].click().run()
+    html = page(app)
+    assert html.count('<article class="passage">') == 1 and "Score 1" in html
+    assert before not in html
+    assert [item.value for item in app.expander[0].text] == [before, "finish"]

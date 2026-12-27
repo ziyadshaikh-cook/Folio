@@ -8,6 +8,39 @@ from compare import SPLITS, benchmark, latency, load_split, summarize
 from retrieval import ROOT
 
 
+def test_combined_comparison_records_the_rule_and_both_source_ranks(tied_embeddings):
+    report = benchmark("practice", "combined")
+    assert report["fusion"] == {"k": 60, "depth": 20}
+    assert report["identical"] == 14
+    assert report["timing_ms"]["samples"] == 70
+    for row in report["rows"]:
+        assert len(row["ranked"]) == len(row["source_ranks"]) == 3
+        for score, ranks in zip(row["scores"], row["source_ranks"], strict=True):
+            assert score == pytest.approx(sum(1 / (60 + x) for x in ranks if x))
+
+
+def test_embeddings_comparison_uses_all_approved_cases(tied_embeddings):
+    report = benchmark("validation", "embeddings")
+    assert report["identical"] == 42
+    assert report["vector_bytes"] == 72 * 4
+    assert report["truncated_passages"] == 0
+    assert report["timing_ms"]["samples"] == 210
+
+
+def test_cli_explains_missing_embeddings(monkeypatch, capsys):
+    import embeddings
+
+    def unavailable():
+        raise embeddings.EmbeddingError("Missing local model")
+
+    monkeypatch.setattr(embeddings, "load_encoder", unavailable)
+    monkeypatch.setattr(sys, "argv", ["compare.py", "--method", "embeddings"])
+    with pytest.raises(SystemExit) as error:
+        runpy.run_module("compare", run_name="__main__")
+    assert error.value.code == 2
+    assert "Missing local model" in capsys.readouterr().err
+
+
 def test_complete_evidence_and_reciprocal_rank_are_different():
     rows = [
         {"required": ["a", "b"], "ranked": ["other", "b"]},

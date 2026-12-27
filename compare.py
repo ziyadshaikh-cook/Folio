@@ -1,15 +1,18 @@
-"""Compare the frozen keyword index and BM25 on the two approved fictional sets."""
+"""Compare local retrieval methods on the practice and validation sets."""
 
 import argparse
 import json
 from collections import defaultdict
-from contextlib import closing, nullcontext
+from contextlib import closing, contextmanager
 from math import ceil
 from statistics import median
 from time import perf_counter_ns
 
 from bm25 import BM25Index
+from combined import DEPTH, RRF_K, CombinedIndex
+from embeddings import EmbeddingError, EmbeddingIndex
 from evaluate import PRACTICE, measure
+from rerank import REVISION, SHORTLIST, RerankedIndex, RerankError
 from retrieval import DEMO, ROOT, TOP_K, Index, Paragraph, load_notes, note_files
 
 VALIDATION = ROOT / "evaluation" / "validation"
@@ -17,7 +20,7 @@ SPLITS = {
     "practice": (DEMO, PRACTICE),
     "validation": (VALIDATION / "notes", VALIDATION / "questions.json"),
 }
-METHODS = {"keyword": Index, "bm25": BM25Index}
+METHODS = ("keyword", "bm25", "embeddings", "combined", "reranked")
 REPETITIONS = 5
 VALIDATION_FILES = {
     "coursework.md",
@@ -65,9 +68,21 @@ def summarize(rows: list[dict]) -> dict:
     return {**totals, "mrr_at_3": reciprocal / n if n else None}
 
 
+@contextmanager
 def open_index(method: str, paragraphs: list[Paragraph]):
-    index = METHODS[method](paragraphs)
-    return closing(index) if isinstance(index, BM25Index) else nullcontext(index)
+    if method == "keyword":
+        yield Index(paragraphs)
+    elif method == "embeddings":
+        yield EmbeddingIndex(paragraphs)
+    elif method in {"bm25", "combined", "reranked"}:
+        with closing(BM25Index(paragraphs)) as bm25:
+            if method == "bm25":
+                yield bm25
+            else:
+                combined = CombinedIndex(bm25, EmbeddingIndex(paragraphs))
+                yield RerankedIndex(combined) if method == "reranked" else combined
+    else:
+        raise ValueError("Unknown search method")
 
 
 def latency(samples: list[int]) -> dict:
@@ -112,7 +127,7 @@ def benchmark(split: str, method: str) -> dict:
         }
         for case, hits in zip(cases, expected, strict=True)
     ]
-    return {
+    report = {
         "paragraphs": len(paragraphs),
         "identical": identical,
         "overall": summarize(rows),
@@ -130,17 +145,41 @@ def benchmark(split: str, method: str) -> dict:
         },
         "rows": rows,
     }
+    if isinstance(index, (CombinedIndex, RerankedIndex)):
+        report["fusion"] = {"k": RRF_K, "depth": DEPTH}
+    if isinstance(index, RerankedIndex):
+        report["reranker"] = {"revision": REVISION, "shortlist": SHORTLIST}
+        for row, hits in zip(rows, expected, strict=True):
+            row["combined_ranks"] = [h.combined_rank for h in hits]
+    elif isinstance(index, CombinedIndex):
+        for row, hits in zip(rows, expected, strict=True):
+            row["source_ranks"] = [[h.bm25_rank, h.embedding_rank] for h in hits]
+    base = index.combined if isinstance(index, RerankedIndex) else index
+    dense = base.embeddings if isinstance(base, CombinedIndex) else base
+    if isinstance(dense, EmbeddingIndex):
+        report["vector_bytes"] = dense.vector_bytes
+        report["truncated_passages"] = dense.truncated
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=SPLITS)
-    parser.add_argument("--method", choices=METHODS)
+    parser.add_argument(
+        "--method",
+        choices=[*METHODS, "all"],
+        help="Defaults to keyword and bm25. Use all to include every local model.",
+    )
     args = parser.parse_args()
     splits = [args.split] if args.split else SPLITS
-    methods = [args.method] if args.method else METHODS
-    report = {
-        split: {method: benchmark(split, method) for method in methods}
-        for split in splits
-    }
+    methods = ["keyword", "bm25"]
+    if args.method:
+        methods = list(METHODS) if args.method == "all" else [args.method]
+    try:
+        report = {
+            split: {method: benchmark(split, method) for method in methods}
+            for split in splits
+        }
+    except (EmbeddingError, RerankError) as exc:
+        parser.error(str(exc))
     print(json.dumps(report, indent=2))

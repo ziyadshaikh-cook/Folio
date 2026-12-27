@@ -43,10 +43,12 @@ class BM25Index:
     def close(self) -> None:
         self._db.close()
 
-    def search(self, query: str, *, filename: str | None = None) -> list[BM25Hit]:
+    def search(
+        self, query: str, *, filename: str | None = None, limit: int = TOP_K
+    ) -> list[BM25Hit]:
         # Only letter/number tokens enter MATCH. Quote even words like OR and NOT.
         expression = " OR ".join(f'"{term}"' for term in sorted(words(query)))
-        if not expression:
+        if not expression or limit <= 0:
             return []
         rows = self._db.execute(
             """
@@ -56,7 +58,7 @@ class BM25Index:
             ORDER BY cost, pid
             LIMIT ?
             """,
-            (expression, filename, filename, TOP_K),
+            (expression, filename, filename, limit),
         )
         # SQLite ranks smaller values first. Show higher scores for better matches.
         return [BM25Hit(self.paragraphs[pid], -cost) for pid, cost in rows]

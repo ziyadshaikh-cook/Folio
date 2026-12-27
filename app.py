@@ -2,12 +2,15 @@
 
 import sqlite3
 from base64 import b64encode
-from contextlib import closing
+from contextlib import closing, nullcontext
 from html import escape
 
 import streamlit as st
 
 from bm25 import BM25Hit, BM25Index
+from combined import DEPTH, CombinedHit, CombinedIndex
+from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
+from rerank import RerankedHit, RerankedIndex, RerankError
 from retrieval import (
     DEMO,
     PRIVATE,
@@ -15,6 +18,7 @@ from retrieval import (
     TOKEN,
     Hit,
     Index,
+    Paragraph,
     load_notes,
     note_files,
     words,
@@ -26,6 +30,15 @@ EXAMPLE = (
 METHODS = {
     "Keywords": ("keyword", "One point per distinct matching word."),
     "BM25": ("bm25", "Rare words carry more weight. Higher scores rank first."),
+    "Embeddings": (
+        "embeddings",
+        "Similar wording or meaning can match. Check the source.",
+    ),
+    "Combined": ("combined", "Combines BM25 and Embeddings by rank."),
+    "Reranked": (
+        "reranked",
+        "Reads the question with each of the top 20 Combined passages.",
+    ),
     "Literal phrase": ("phrase", "The full phrase must appear exactly, ignoring case."),
 }
 
@@ -49,13 +62,30 @@ def highlight(text: str, terms: set[str]) -> str:
     return "".join(fragments) + escape(text[start:])
 
 
-def result_card(hit: Hit | BM25Hit, terms: set[str]) -> str:
+def rank_label(rank: int | None) -> str:
+    return f"#{rank}" if rank is not None else f"outside top {DEPTH}"
+
+
+def result_card(
+    hit: Hit | BM25Hit | EmbeddingHit | CombinedHit | RerankedHit, terms: set[str]
+) -> str:
     p = hit.paragraph
-    score = (
-        f"BM25 score {hit.score:.5g}"
-        if isinstance(hit, BM25Hit)
-        else f"Score {hit.score}"
-    )
+    ranks = ""
+    if isinstance(hit, BM25Hit):
+        score = f"BM25 score {hit.score:.5g}"
+    elif isinstance(hit, EmbeddingHit):
+        score = f"Cosine {hit.score:.3f}"
+    elif isinstance(hit, RerankedHit):
+        score = f"Rerank {hit.score:.5g}"
+        ranks = f'<div class="hint">Combined #{hit.combined_rank}</div>'
+    elif isinstance(hit, CombinedHit):
+        score = f"RRF {hit.score:.5f}"
+        ranks = (
+            f'<div class="hint">BM25 {rank_label(hit.bm25_rank)} · '
+            f"Embeddings {rank_label(hit.embedding_rank)}</div>"
+        )
+    else:
+        score = f"Score {hit.score}"
     title = highlight(p.heading, terms) or ("PDF passage" if p.page else "No heading")
     page = f'<span class="page">Page {p.page}</span>' if p.page else ""
     return f"""
@@ -67,9 +97,27 @@ def result_card(hit: Hit | BM25Hit, terms: set[str]) -> str:
         <span class="number">· &nbsp; ¶ {p.number:03d}</span>
         <span class="score">{score}</span>
       </div>
+      {ranks}
       <h3>{title}</h3>
       <p>{highlight(p.text, terms)}</p>
     </article>"""
+
+
+def show_context(index: Index, passage: Paragraph, rank: int) -> None:
+    """Look up adjacent paragraph numbers only after the results are ranked."""
+    neighbors = []
+    for offset, label in ((-1, "Previous paragraph"), (1, "Next paragraph")):
+        pid = f"{passage.filename}:{passage.number + offset:03d}"
+        neighbor = index.paragraphs.get(pid)
+        if neighbor is not None and neighbor.page == passage.page:
+            neighbors.append((label, neighbor))
+    if not neighbors:
+        return
+    title = "Surrounding paragraphs" if len(neighbors) == 2 else neighbors[0][0]
+    with st.expander(f"{title} · Result {rank}", type="compact"):
+        for label, neighbor in neighbors:
+            st.caption(f"{label} · ¶ {neighbor.number:03d}")
+            st.text(neighbor.text)
 
 
 def search_controls(demo: bool) -> tuple[str, str]:
@@ -104,28 +152,53 @@ def search_controls(demo: bool) -> tuple[str, str]:
     return query.strip(), method
 
 
-def clear_private_bm25() -> None:
+def clear_private_indexes() -> None:
+    st.session_state.pop("private_embeddings", None)
+    st.session_state.pop("private_index", None)
     cached = st.session_state.pop("private_bm25", None)
     if cached is not None:
         cached.close()
 
 
-def bm25_search(
-    index: Index, demo: bool, query: str, filename: str | None
-) -> list[BM25Hit]:
+def bm25_index(index: Index, demo: bool):
     if demo:
-        with closing(BM25Index(index.paragraphs.values())) as search:
-            return search.search(query, filename=filename)
+        return closing(BM25Index(index.paragraphs.values()))
     if "private_bm25" not in st.session_state:
         st.session_state.private_bm25 = BM25Index(index.paragraphs.values())
-    return st.session_state.private_bm25.search(query, filename=filename)
+    return nullcontext(st.session_state.private_bm25)
+
+
+def embedding_index(index: Index, demo: bool) -> EmbeddingIndex:
+    key = "demo_embeddings" if demo else "private_embeddings"
+    cached = st.session_state.get(key)
+    if (
+        cached is None
+        or cached.model_key != model_key()
+        or (
+            demo
+            and cached.paragraphs
+            != sorted(index.paragraphs.values(), key=lambda p: p.id)
+        )
+    ):
+        with st.spinner("Loading saved embeddings and encoding new or changed files…"):
+            cached = EmbeddingIndex(
+                index.paragraphs.values(), cache_scope="demo" if demo else "private"
+            )
+        st.session_state[key] = cached
+    if cached.cache_error:
+        st.caption("Some embeddings could not be saved locally. Search still works.")
+    if cached.truncated:
+        st.caption(
+            f"Passages longer than {MAX_TOKENS} tokens: {cached.truncated}. "
+            "MiniLM searched the beginning of each. Results show the full text."
+        )
+    return cached
 
 
 def collection_index(demo: bool) -> tuple[Index, list[str]]:
     """Keep private documents only in this session, until files or collection change."""
     if demo:
-        clear_private_bm25()
-        st.session_state.pop("private_index", None)
+        clear_private_indexes()
         return Index(load_notes(DEMO)), []
 
     signature = []
@@ -134,7 +207,7 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
         signature.append((file.name, stat.st_size, stat.st_mtime_ns))
     cached = st.session_state.get("private_index")
     if cached is None or cached[0] != signature:
-        clear_private_bm25()
+        clear_private_indexes()
         warnings: list[str] = []
         with st.spinner("Reading your notes on this computer…"):
             index = Index(load_notes(PRIVATE, warnings=warnings))
@@ -167,6 +240,7 @@ def main() -> None:
     try:
         index, warnings = collection_index(demo)
     except (OSError, ValueError):
+        clear_private_indexes()
         st.html(
             '<p class="empty">Could not open this collection. Check folder access, links and UTF-8 encoding.</p>'
         )
@@ -210,17 +284,40 @@ def main() -> None:
         )
         return
 
-    if method == "bm25":
-        try:
-            results = bm25_search(index, demo, query, filename)
-        except sqlite3.Error:
-            st.html(
-                '<p class="empty">BM25 is unavailable. Try Keywords or check '
-                "that your Python installation includes SQLite FTS5.</p>"
-            )
-            return
-    else:
-        results = index.search(query, method, filename=filename)
+    try:
+        if method in {"bm25", "combined", "reranked"}:
+            with bm25_index(index, demo) as bm25:
+                search = bm25
+                if method != "bm25":
+                    combined = CombinedIndex(bm25, embedding_index(index, demo))
+                    search = (
+                        RerankedIndex(combined) if method == "reranked" else combined
+                    )
+                results = search.search(query, filename=filename)
+        elif method == "embeddings":
+            results = embedding_index(index, demo).search(query, filename=filename)
+        else:
+            results = index.search(query, method, filename=filename)
+    except RerankError:
+        st.html(
+            '<p class="empty">Reranking is unavailable. Check the local cross-encoder '
+            "setup or switch to Combined.</p>"
+        )
+        return
+    except (OSError, RuntimeError, MemoryError):
+        if method not in {"embeddings", "combined", "reranked"}:
+            raise
+        st.html(
+            '<p class="empty">Embeddings are unavailable. Check the local MiniLM '
+            "setup and available memory, or switch to Keywords.</p>"
+        )
+        return
+    except sqlite3.Error:
+        st.html(
+            '<p class="empty">BM25 is unavailable. Try Keywords or check '
+            "that your Python installation includes SQLite FTS5.</p>"
+        )
+        return
     if not results:
         st.html(
             '<p class="empty"><b>No matches found.</b> Try fewer words or switch search methods.</p>'
@@ -232,9 +329,12 @@ def main() -> None:
         <h2>Top passages <span>{len(results)}</span></h2>
         <div>Check the source before relying on a match.</div>
       </div>""")
-    terms = words(query) if method != "phrase" else set()
-    for hit in results:
+    terms = (
+        words(query) if method in {"keyword", "bm25", "combined", "reranked"} else set()
+    )
+    for rank, hit in enumerate(results, start=1):
         st.html(result_card(hit, terms))
+        show_context(index, hit.paragraph, rank)
 
 
 if __name__ == "__main__":

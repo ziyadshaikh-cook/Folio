@@ -1,6 +1,6 @@
 # Folio · Private document retrieval
 
-Folio searches local PDFs, Word documents, Markdown and text notes. Each result shows the source, paragraph number, score and any available section heading. PDF results include the page number. The reader decides whether the passage answers the question. There is no answer generator, external search service or persistent index.
+Folio searches local PDFs, Word documents, Markdown and text notes. Each result shows the source, paragraph number, score and any available section heading. PDF results include the page number. The reader decides whether the passage answers the question. Search runs locally without an answer generator or external search service.
 
 **[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
 
@@ -10,7 +10,7 @@ Folio searches local PDFs, Word documents, Markdown and text notes. Each result 
 
 ## Run on Windows
 
-For a new checkout, install Python 3.12 and run these commands from the project root in PowerShell. The lock includes the tested Windows development environment. Only package installation needs access to a package index.
+For a new checkout, install Python 3.12 and run these commands from the project root in PowerShell. The lock includes the tested Windows development environment. Keywords, BM25 and Literal phrase work without a model.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -26,6 +26,28 @@ Once the environment is installed, start the app with
 Open [Folio on this computer](http://127.0.0.1:8501). Press **Ctrl+C** in the launching terminal to stop it. If the page is already running, use the open page. If another program owns that port, append `--server.port=8502` and use that port instead.
 
 For a smaller app-only installation, use `requirements.txt`. For development with fresh transitive dependencies, use `requirements-dev.txt`. Python 3.12 is required for the directory junction checks. If upgrading an existing environment, rerun the install command and restart Streamlit.
+
+### Optional offline embeddings
+
+Install the base environment above first. The following one-time setup uses Windows x64, Python 3.12 and the CPU build of PyTorch. It needs internet access for the packages and the pinned MiniLM files. On the tested base environment these total about 263 MB. The unpacked installation takes more disk space.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip install -r requirements-embeddings.txt
+& $python -c "from huggingface_hub import snapshot_download; from embeddings import MODEL_DIR, REVISION; snapshot_download('sentence-transformers/all-MiniLM-L6-v2', revision=REVISION, local_dir=MODEL_DIR, allow_patterns=['model.safetensors','config.json','tokenizer.json'])"
+```
+
+Restart Streamlit, choose **Embeddings** and search as usual. Try “When must rented mics come back?” in the demo. The first search loads MiniLM and saves the passage vectors locally. After a restart Folio still reads the source text for display and loads MiniLM for your question. It reuses saved vectors for unchanged files. The app never downloads a missing model. If setup is incomplete, the other methods remain available.
+
+### Optional offline reranking
+
+Complete the Embeddings setup first. Reranking reuses those packages. The [MS MARCO MiniLM cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a) is a separate Apache 2.0 model. The three pinned files add 91.58 MB. Run this once while online.
+
+~~~powershell
+.\.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; from rerank import MODEL_DIR, REVISION; snapshot_download('cross-encoder/ms-marco-MiniLM-L6-v2', revision=REVISION, local_dir=MODEL_DIR, allow_patterns=['model.safetensors','config.json','tokenizer.json'])"
+~~~
+
+Restart Streamlit and select **Reranked**. Each result shows its score and its earlier position in Combined. Search runs locally on CPU. Keywords remains the default. If the cross-encoder is missing, choose Combined to keep searching without it.
 
 ## Choose a collection
 
@@ -43,12 +65,15 @@ If you see **Fictional demo · 5 files · 40 paragraphs**, you are searching the
 3. Try **When must rented mics come back?** and compare it with the [actual return rule](notes/field.md#microphone-returns). Both questions ask about the same fact.
 4. Select **Literal phrase** to compare the last submitted query. Try **borrowed microphones** without quotes. A full question usually fails this stricter check.
 5. Select **Keywords** and search for **Where can I park my bike?** Switch to **BM25**. The Bike parking paragraph moves into first place. BM25 uses Python's built-in SQLite with FTS5. It needs no model or separate server.
+6. With MiniLM installed, select **Combined** and ask **How can I ask for a song to be played?** The music requests rule ranks seventh in BM25, first in Embeddings and first in Combined.
 
 ## Use your own notes
 
 Copy local files you have permission to use directly into [private_notes/](private_notes/). Choose **My notes** in the collection menu and refresh after changing files. To use a read-only collection, mark the copied files read-only in Windows Properties. The app only reads them. Git does not preserve the Windows read-only flag on the demonstration files.
 
 When two or more files have searchable passages, use **Search in** to restrict the top three results to one book or leave **All files** selected. Try a short phrase from a page you know, then check the page number beside the result.
+
+Open **Surrounding paragraphs** under a result to read the paragraph before and after it. For PDFs, both must be on the result's page. For Word, Markdown and text, Folio uses adjacent paragraphs in the same file. At a boundary, the control shows only **Previous paragraph** or **Next paragraph**. It disappears when neither exists. This extra text is for reading and never changes scores or ranks.
 
 | File | How Folio reads it |
 | --- | --- |
@@ -59,7 +84,7 @@ When two or more files have searchable passages, use **Search in** to restrict t
 - Use trusted files. Folio skips password-protected PDFs, unreadable files and Word packages over 128 MiB unpacked, and shows a warning while keeping readable files searchable. Subfolders, symbolic links, junctions, Word lock files and legacy `.doc` files are excluded.
 - Scans and figures need a searchable text layer. Folio does no OCR. Blank and image-only pages are skipped. Complex layouts, columns and unusual fonts can affect extraction. Phrases cannot span separate passages or pages.
 - Keep the demo [notes/](notes/) separate. The evaluator prints demo passages to standard output. Never copy private documents into the demo or a synced folder. The private directory is Git-ignored apart from its empty placeholder.
-- Start from this directory so Streamlit reads [.streamlit/config.toml](.streamlit/config.toml). The server binds to loopback, static file serving is off and usage reporting is disabled. No query history or index is written by the app. Private text is escaped before display, including HTML, links and image syntax.
+- Start from this directory so Streamlit reads [.streamlit/config.toml](.streamlit/config.toml). The server binds to loopback, static file serving is off and usage reporting is disabled. Folio saves no query history. Private text is escaped before display, including HTML, links and image syntax.
 - Use a trusted computer and browser. There is no login or encryption layer. Other users or processes on this computer with access to the port may be able to read the notes. Keep the server off public interfaces and avoid port forwarding. Use a browser without cloud spell-check or extensions that transmit typed text.
 
 ## How ranking works
@@ -76,9 +101,25 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 
 **BM25** is an optional ranking method. [bm25.py](bm25.py) uses SQLite FTS5 to give uncommon terms more weight while accounting for passage length and repeated words. It looks for any distinct query word, searches the same headings and text, and breaks ties by paragraph ID. Higher displayed BM25 scores rank first. They are neither word counts nor confidence percentages. If FTS5 is unavailable, choose Keywords or Literal phrase.
 
-**My notes** keeps its keyword index in memory per Streamlit session and builds an additional in-memory BM25 index on first use. A change to a filename, size or modification time invalidates both on the next rerun. Switching to the demo clears that session's private indexes. Very large files can consume significant memory. The demo and practice evaluator remain text-only.
+**Embeddings** uses [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) (Apache 2.0). [embeddings.py](embeddings.py) turns each heading and paragraph into a normalized 384-number vector. NumPy compares the query vector with each row using cosine similarity. It keeps up to three positive scores in the chosen file scope and breaks ties by ID. Similarity is not a probability. A highly ranked passage can still be unrelated to the answer.
+
+The encoder uses the first 256 tokens, including special tokens, for each passage or question. Long passages keep their original IDs and full displayed text. The page reports how many passages were shortened for encoding. For a phrase near the end of a long passage, try Keywords or Literal phrase.
+
+**My notes** keeps the keyword and BM25 indexes in session memory. Switching to the demo clears the private session indexes. On a file change, Folio rereads the collection and checks each file's ordered headings and passage text before reusing its vectors. For example, editing one of two books rebuilds only that book's vectors. A change to the MiniLM weights, tokenizer, configuration or encoding settings invalidates saved vectors. Evaluation runs bypass the cache.
+
+**Local storage.** Embeddings uses one file per source in the Git-ignored `.folio-cache/` folder. The demo and personal notes use separate entries. Files contain vectors, a truncation count and an integrity check, with hashed filenames. Treat them as sensitive, unencrypted data. Keep the folder out of backups you share. Removing a note excludes it from search but its cache file may remain. To clear all saved vectors, close Folio and remove only `.folio-cache/`. The next Embeddings search will rebuild it. Damaged entries rebuild automatically. If saving fails, search continues in memory.
+
+**Combined** uses [reciprocal rank fusion](combined.py). Each search contributes up to 20 passages from the selected files. A passage earns `1 / (60 + rank)` from each list it appears in. Folio adds those points, breaks ties by paragraph ID and shows the top three. Each result shows the two original ranks and the total RRF score. The score measures agreement and position, not confidence in an answer. This option needs both SQLite FTS5 and the same local MiniLM setup as Embeddings.
+
+**Reranked** takes the first 20 passages from Combined in the selected file scope. The [cross-encoder](rerank.py) reads the question alongside each heading and passage. It sorts by its own score and keeps the Combined order for ties. Scores can be negative and are not probabilities. The model reads up to 512 tokens for each pair. Results still show the full original passage. Reranking cannot recover evidence outside that shortlist.
 
 ## Retrieval evaluation
+
+**[Reranking comparison](benchmarks/reranked.md)** · See where the second pass gained or lost evidence, how long searches took and how much memory each method used.
+
+**[Combined search comparison](benchmarks/combined.md)** · On validation, BM25 found complete evidence for **20/30**, Embeddings **29/30** and Combined **25/30**. Combining the lists can push down a good match found by just one method. See the [rankings, individual ranks and timings](benchmarks/combined-results.json).
+
+**[Three-method comparison](benchmarks/embeddings.md)** · On the same validation collection, Embeddings retrieved complete evidence for **29/30 (96.7%)** answerable questions. It found 9/10 paraphrases and both passages in 8/8 two-part questions. All three methods returned results for all 12 absent facts. Read the source before relying on a match. [Full rankings and scores](benchmarks/embeddings-results.json) include timing and memory measurements.
 
 **[BM25 comparison and case review](benchmarks/bm25.md)** · On the 30 answerable validation questions, BM25 found every required passage in the top three for 20/30 (66.7%), compared with 17/30 (56.7%) for Keywords. Both returned results for all 12 absent facts. On practice, BM25 found 8/11 (72.7%) and Keywords found 7/11 (63.6%). See [all ranks and scores](benchmarks/bm25-results.json).
 
@@ -109,22 +150,22 @@ These results describe a small practice set with some shared evidence. They do n
 
 ## Verify locally
 
-The BM25 suite passed **56/56 tests** with **430/430 executable statements covered** across the six modules below. The tests check parsing, ranking, document handling, Streamlit interactions and evaluation logic. Statement coverage counts lines of code exercised. It cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
+With the optional CPU model installed, **65/65 tests passed** and exercised **539/539 executable statements** across the seven modules below. Without the model, the real inference test skips. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
 
 Run these from the project root with the development dependencies installed.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py compare.py tests
+& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py compare.py
-& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
+& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
 
-The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. See the [verification guide](docs/verification.md) for test coverage and limitations.
+The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With both models installed, use `& $python -B compare.py --method all` to include Embeddings, Combined and Reranked. To test just one, use `--method embeddings`, `--method combined` or `--method reranked`. See the [verification guide](docs/verification.md) for test coverage and limitations.
 
 For the underlying Streamlit behavior, see the official [basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts), [text input](https://docs.streamlit.io/develop/api-reference/widgets/st.text_input) and [configuration reference](https://docs.streamlit.io/develop/api-reference/configuration/config.toml).
