@@ -80,3 +80,76 @@ def test_real_cpu_model_offline(monkeypatch):
     ]
     index = embeddings.EmbeddingIndex(docs)
     assert index.search("When do I bring back the mic?")[0].paragraph == docs[0]
+
+
+@pytest.fixture
+def local_encoder(tmp_path, monkeypatch):
+    model = tmp_path / "model"
+    model.mkdir()
+    for name in ("model.safetensors", "tokenizer.json", "config.json"):
+        (model / name).write_bytes(b"fixture")
+    calls = []
+
+    class TrackingEncoder(Encoder):
+        def encode(self, texts):
+            calls.append(texts)
+            vectors, _ = super().encode(texts)
+            return vectors, texts.count("beta")
+
+    monkeypatch.setattr(embeddings, "MODEL_DIR", model)
+    monkeypatch.setattr(embeddings, "DIMENSIONS", 2)
+    monkeypatch.setattr(embeddings, "MiniLM", TrackingEncoder)
+    monkeypatch.setattr(embeddings, "CACHE_DIR", tmp_path / "cache")
+    return calls
+
+
+def test_reuse_by_file_keeps_order_scores_and_truncation(local_encoder):
+    a = Paragraph("private.pdf", 1, "", "alpha", 2)
+    b = Paragraph("other.txt", 1, "", "beta")
+    first = embeddings.EmbeddingIndex([a, b], cache_scope="private")
+    expected = first.search("x")
+    local_encoder.clear()
+    again = embeddings.EmbeddingIndex([b, a], cache_scope="private")
+    assert again.reused_files == 2 and again.truncated == 1
+    assert again.search("x") == expected
+    assert local_encoder == [["x"]]
+    changed = Paragraph("private.pdf", 1, "Astronomy", "scope", 2)
+    updated = embeddings.EmbeddingIndex([changed, b], cache_scope="private")
+    assert updated.reused_files == 1
+    assert local_encoder[-1] == ["Astronomy\nscope"]
+    assert updated.search("x")[0].paragraph == changed
+    assert not embeddings.EmbeddingIndex([b], cache_scope="private").search("x")
+    assert embeddings.EmbeddingIndex([b], cache_scope="demo").reused_files == 0
+    assert len(list(embeddings.CACHE_DIR.iterdir())) == 3
+    for file in embeddings.CACHE_DIR.iterdir():
+        assert "private.pdf" not in file.name and b"scope" not in file.read_bytes()
+
+
+@pytest.mark.parametrize("asset", ["model.safetensors", "tokenizer.json", "config.json"])
+def test_model_change_refreshes_weights_and_vectors(local_encoder, asset):
+    docs = [Paragraph("a.md", 1, "", "alpha")]
+    before = embeddings.EmbeddingIndex(docs, cache_scope="private")
+    (embeddings.MODEL_DIR / asset).write_bytes(b"updated model")
+    after = embeddings.EmbeddingIndex(docs, cache_scope="private")
+    assert after.encoder is not before.encoder
+    assert local_encoder == [["alpha"], ["alpha"]]
+
+
+def test_damaged_cache_is_rebuilt(local_encoder):
+    docs = [Paragraph("a.md", 1, "", "alpha")]
+    embeddings.EmbeddingIndex(docs, cache_scope="private")
+    file, = embeddings.CACHE_DIR.iterdir()
+    original = file.read_bytes()
+    for damaged in (b"partial write", original[:-1] + b"!"):
+        file.write_bytes(damaged)
+        index = embeddings.EmbeddingIndex(docs, cache_scope="private")
+        assert index.reused_files == 0
+        assert file.read_bytes() == original
+
+
+def test_unwritable_cache_keeps_search_available(local_encoder):
+    embeddings.CACHE_DIR.write_bytes(b"unrelated")
+    docs = [Paragraph("a.md", 1, "", "alpha")]
+    index = embeddings.EmbeddingIndex(docs, cache_scope="private")
+    assert index.cache_error and index.search("x")[0].paragraph == docs[0]
+    assert embeddings.CACHE_DIR.read_bytes() == b"unrelated"
