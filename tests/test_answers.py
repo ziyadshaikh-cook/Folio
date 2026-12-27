@@ -15,7 +15,9 @@ def local_chat(monkeypatch):
     class Connection:
         status = 200
         closed = False
-        reply = [{"source": 1, "answer": "Friday"}]
+
+        def __init__(self):
+            self.reply = [{"source": 1, "answer": "Friday"}]
 
         def request(self, method, path, body, headers):
             assert (method, path) == ("POST", "/api/chat")
@@ -73,12 +75,35 @@ def test_service_failure_is_separate_from_absence(local_chat):
     assert local_chat.closed
 
 
+@pytest.mark.parametrize("malformed", [None, [42], "text"])
+def test_invalid_json_shape_is_a_service_error(local_chat, malformed):
+    from answers import AnswerError, draft
+
+    local_chat.reply = malformed
+    with pytest.raises(AnswerError):
+        draft("query", [Paragraph("a", 1, "", "text")])
+
+
+def test_limited_context_and_no_invented_sources(local_chat):
+    from answers import draft
+
+    docs = [Paragraph("a", n, "", f"passage {n}") for n in range(1, 5)]
+    local_chat.reply = [{"source": 4, "answer": "passage 4"}]
+    assert not draft("number?", docs)
+    assert "passage 2" not in str(local_chat.payload)
+    assert not draft("Where and when?", docs)
+    assert "passage 2" in str(local_chat.payload)
+    assert "passage 3" not in str(local_chat.payload)
+
+
 def test_answers_are_opt_in_and_leave_passages_visible(local_chat):
     app = AppTest.from_file("../app.py", default_timeout=15).run()
-    assert not hasattr(local_chat,"payload")
+    assert not hasattr(local_chat, "payload")
     app.button[1].click().run()
     assert not app.exception and local_chat.closed
-    assert sum('<article class="passage">' in v.proto.body for v in app.get("html")) == 3
+    assert (
+        sum('<article class="passage">' in v.proto.body for v in app.get("html")) == 3
+    )
     local_chat.status = 500
     app.button[1].click().run()
     assert not app.exception and "Ollama" in app.warning[0].value

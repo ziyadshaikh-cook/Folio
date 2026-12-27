@@ -7,6 +7,7 @@ from html import escape
 
 import streamlit as st
 
+from answers import AnswerError, draft
 from bm25 import BM25Hit, BM25Index
 from combined import DEPTH, CombinedHit, CombinedIndex
 from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
@@ -216,6 +217,30 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
     return cached[1], cached[2]
 
 
+def show_answer(query: str, passages: list[Paragraph]) -> None:
+    if not st.button("Draft answer locally", key="local_answer"):
+        return
+    try:
+        with st.spinner("Reading these passages with local Qwen…"):
+            claims = draft(query, passages)
+    except AnswerError:
+        st.warning(
+            "Check that Ollama is running with qwen2.5:0.5b installed. Your search results are still available."
+        )
+        return
+    if not claims:
+        st.info("No answer drafted. Check the passages below.")
+        return
+    st.subheader("Draft answer")
+    st.caption("Check each answer against the quoted source.")
+    for claim in claims:
+        p = claim.paragraph
+        st.text(claim.answer)
+        location = f" · Page {p.page}" if p.page else ""
+        st.text(f"{p.filename}{location} · ¶ {p.number:03d}")
+        st.text(f"“{claim.quote}”")
+
+
 def main() -> None:
     st.set_page_config(page_title="Folio · Local note search", layout="wide")
     st.html(ROOT / "style.css")
@@ -324,6 +349,7 @@ def main() -> None:
         )
         return
 
+    show_answer(query, [hit.paragraph for hit in results])
     st.html(f"""
       <div class="results">
         <h2>Top passages <span>{len(results)}</span></h2>

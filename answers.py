@@ -1,0 +1,131 @@
+"""Optional local extractive answers. Only Folio assigns document citations."""
+
+import json
+import re
+from dataclasses import dataclass
+from http.client import HTTPConnection, HTTPException
+
+from retrieval import Paragraph
+
+MODEL = "qwen2.5:0.5b"
+SYSTEM = (
+    "Answer the question using the numbered sentences. "
+    "Return the shortest exact phrase that answers it, copied from one sentence. "
+    "Use its source number. For a two-part question give one claim per part. "
+    "If the answer is missing return an empty claims list."
+)
+
+
+class AnswerError(RuntimeError):
+    """The local server is unavailable or produced malformed output."""
+
+
+@dataclass(frozen=True)
+class Claim:
+    answer: str
+    paragraph: Paragraph
+    quote: str
+
+
+def sources(passages: list[Paragraph]) -> list[tuple[Paragraph, str]]:
+    """Keep the full source locally and bound the text sent to the small model."""
+    return [
+        (p, sentence)
+        for p in passages
+        for sentence in re.split(r"(?<=[.!?])\s+", p.text[:1000].strip())
+        if sentence
+    ]
+
+
+def chat(payload: dict) -> list:
+    """Fixed loopback endpoint, no proxy, redirects, tools or model downloads."""
+    conn = HTTPConnection("127.0.0.1", 11434, timeout=90)
+    try:
+        conn.request(
+            "POST",
+            "/api/chat",
+            json.dumps(payload).encode(),
+            {"Content-Type": "application/json"},
+        )
+        response = conn.getresponse()
+        if response.status != 200:
+            raise AnswerError("Local model unavailable.")
+        envelope = json.loads(response.read(65536))
+        claims = json.loads(envelope["message"]["content"])["claims"]
+        if not isinstance(claims, list) or not all(isinstance(c, dict) for c in claims):
+            raise AnswerError("Invalid claims.")
+        return claims
+    except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
+        raise AnswerError("Local answer request failed.") from exc
+    finally:
+        conn.close()
+
+
+def draft(question: str, passages: list[Paragraph]) -> list[Claim]:
+    # On validation the small model confused similar distractors. Give it a
+    # second result only for questions with a multipart cue.
+    multipart = " and " in question.lower() or question.count("?") > 1
+    refs = sources(passages[: 2 if multipart else 1])
+    if not refs:
+        return []
+    notes = [
+        {"source": i, "heading": p.heading[:100], "text": text}
+        for i, (p, text) in enumerate(refs, 1)
+    ]
+    schema = {
+        "type": "object",
+        "required": ["claims"],
+        "properties": {
+            "claims": {
+                "type": "array",
+                "maxItems": 2,
+                "items": {
+                    "type": "object",
+                    "required": ["source", "answer"],
+                    "properties": {
+                        "source": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": len(refs),
+                        },
+                        "answer": {"type": "string", "maxLength": 120},
+                    },
+                },
+            }
+        },
+    }
+    raw = chat(
+        {
+            "model": MODEL,
+            "stream": False,
+            "format": schema,
+            "messages": [
+                {"role": "system", "content": SYSTEM},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {"notes": notes, "question": question}, ensure_ascii=False
+                    ),
+                },
+            ],
+            "options": {
+                "num_gpu": 0,
+                "num_ctx": 2048,
+                "num_predict": 160,
+                "temperature": 0,
+                "seed": 42,
+                "num_thread": 4,
+                "repeat_penalty": 1.1,
+            },
+        }
+    )
+    result = []
+    for item in raw[:2]:
+        number, answer = item.get("source"), item.get("answer")
+        if type(number) is not int or not 1 <= number <= len(refs):
+            return []
+        if not isinstance(answer, str) or not answer.strip():
+            return []
+        p, text = refs[number - 1]
+        result.append(Claim(answer.strip(), p, text))
+    return result
