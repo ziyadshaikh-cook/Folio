@@ -12,6 +12,7 @@ from bm25 import BM25Index
 from combined import DEPTH, RRF_K, CombinedIndex
 from embeddings import EmbeddingError, EmbeddingIndex
 from evaluate import PRACTICE, measure
+from rerank import REVISION, SHORTLIST, RerankedIndex, RerankError
 from retrieval import DEMO, ROOT, TOP_K, Index, Paragraph, load_notes, note_files
 
 VALIDATION = ROOT / "evaluation" / "validation"
@@ -19,7 +20,7 @@ SPLITS = {
     "practice": (DEMO, PRACTICE),
     "validation": (VALIDATION / "notes", VALIDATION / "questions.json"),
 }
-METHODS = ("keyword", "bm25", "embeddings", "combined")
+METHODS = ("keyword", "bm25", "embeddings", "combined", "reranked")
 REPETITIONS = 5
 VALIDATION_FILES = {
     "coursework.md",
@@ -73,12 +74,13 @@ def open_index(method: str, paragraphs: list[Paragraph]):
         yield Index(paragraphs)
     elif method == "embeddings":
         yield EmbeddingIndex(paragraphs)
-    elif method in {"bm25", "combined"}:
+    elif method in {"bm25", "combined", "reranked"}:
         with closing(BM25Index(paragraphs)) as bm25:
-            if method == "combined":
-                yield CombinedIndex(bm25, EmbeddingIndex(paragraphs))
-            else:
+            if method == "bm25":
                 yield bm25
+            else:
+                combined = CombinedIndex(bm25, EmbeddingIndex(paragraphs))
+                yield RerankedIndex(combined) if method == "reranked" else combined
     else:
         raise ValueError("Unknown search method")
 
@@ -143,11 +145,17 @@ def benchmark(split: str, method: str) -> dict:
         },
         "rows": rows,
     }
-    if isinstance(index, CombinedIndex):
+    if isinstance(index, (CombinedIndex, RerankedIndex)):
         report["fusion"] = {"k": RRF_K, "depth": DEPTH}
+    if isinstance(index, RerankedIndex):
+        report["reranker"] = {"revision": REVISION, "shortlist": SHORTLIST}
+        for row, hits in zip(rows, expected, strict=True):
+            row["combined_ranks"] = [h.combined_rank for h in hits]
+    elif isinstance(index, CombinedIndex):
         for row, hits in zip(rows, expected, strict=True):
             row["source_ranks"] = [[h.bm25_rank, h.embedding_rank] for h in hits]
-    dense = index.embeddings if isinstance(index, CombinedIndex) else index
+    base = index.combined if isinstance(index, RerankedIndex) else index
+    dense = base.embeddings if isinstance(base, CombinedIndex) else base
     if isinstance(dense, EmbeddingIndex):
         report["vector_bytes"] = dense.vector_bytes
         report["truncated_passages"] = dense.truncated
@@ -160,7 +168,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--method",
         choices=[*METHODS, "all"],
-        help="Defaults to keyword and bm25. Use all to include embeddings and combined.",
+        help="Defaults to keyword and bm25. Use all to include every local model.",
     )
     args = parser.parse_args()
     splits = [args.split] if args.split else SPLITS
@@ -172,6 +180,6 @@ if __name__ == "__main__":
             split: {method: benchmark(split, method) for method in methods}
             for split in splits
         }
-    except EmbeddingError as exc:
+    except (EmbeddingError, RerankError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2))

@@ -29,20 +29,26 @@ class EmbeddingHit:
     score: float
 
 
+def configure_local_cpu() -> None:
+    """Set up optional inference only when a local model is requested."""
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+    os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+    import torch
+
+    torch.set_num_threads(min(4, torch.get_num_threads()))
+
+
 class MiniLM:
     def __init__(self):
         if not (MODEL_DIR / "model.safetensors").is_file():
             raise EmbeddingError("The local MiniLM weights are missing.")
-        os.environ["HF_HUB_OFFLINE"] = "1"
-        os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-        os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
-        os.environ["TOKENIZERS_PARALLELISM"] = "false"
         try:
-            import torch
+            configure_local_cpu()
             from tokenizers import Tokenizer
             from transformers import AutoModel
 
-            torch.set_num_threads(min(4, torch.get_num_threads()))
             self.tokenizer = Tokenizer.from_file(str(MODEL_DIR / "tokenizer.json"))
             self.tokenizer.enable_truncation(max_length=MAX_TOKENS)
             self.tokenizer.enable_padding()
@@ -142,6 +148,10 @@ def _save_vectors(path: Path, key: bytes, vectors, truncated: int) -> None:
         os.replace(tmp.name, path)
 
 
+def passage_text(p: Paragraph) -> str:
+    return f"{p.heading}\n{p.text}".strip()
+
+
 class EmbeddingIndex:
     def __init__(
         self, paragraphs: Iterable[Paragraph], *, cache_scope: str | None = None
@@ -154,7 +164,7 @@ class EmbeddingIndex:
         if not self.paragraphs:
             return
         self.encoder = load_encoder()
-        texts = [f"{p.heading}\n{p.text}".strip() for p in self.paragraphs]
+        texts = [passage_text(p) for p in self.paragraphs]
         if cache_scope is None:
             # Keep independent evaluation builds independent of the app cache.
             self.vectors, self.truncated = self.encoder.encode(texts)

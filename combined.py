@@ -22,7 +22,9 @@ class CombinedHit:
         return sum(1 / (RRF_K + rank) for rank in ranks if rank is not None)
 
 
-def fuse(sparse: list[BM25Hit], dense: list[EmbeddingHit]) -> list[CombinedHit]:
+def fuse(
+    sparse: list[BM25Hit], dense: list[EmbeddingHit], *, limit: int = TOP_K
+) -> list[CombinedHit]:
     """Give an absent passage zero points from that list. Break ties by ID."""
     bm25 = {h.paragraph.id: i for i, h in enumerate(sparse, 1)}
     embeddings = {h.paragraph.id: i for i, h in enumerate(dense, 1)}
@@ -31,7 +33,7 @@ def fuse(sparse: list[BM25Hit], dense: list[EmbeddingHit]) -> list[CombinedHit]:
         CombinedHit(p, bm25.get(pid), embeddings.get(pid))
         for pid, p in passages.items()
     ]
-    return sorted(hits, key=lambda h: (-h.score, h.paragraph.id))[:TOP_K]
+    return sorted(hits, key=lambda h: (-h.score, h.paragraph.id))[: max(0, limit)]
 
 
 @dataclass
@@ -41,8 +43,11 @@ class CombinedIndex:
     bm25: BM25Index
     embeddings: EmbeddingIndex
 
-    def search(self, query: str, *, filename: str | None = None) -> list[CombinedHit]:
+    def search(
+        self, query: str, *, filename: str | None = None, limit: int = TOP_K
+    ) -> list[CombinedHit]:
         return fuse(
             self.bm25.search(query, filename=filename, limit=DEPTH),
             self.embeddings.search(query, filename=filename, limit=DEPTH),
+            limit=limit,
         )

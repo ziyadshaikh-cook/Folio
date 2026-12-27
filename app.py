@@ -10,6 +10,7 @@ import streamlit as st
 from bm25 import BM25Hit, BM25Index
 from combined import DEPTH, CombinedHit, CombinedIndex
 from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
+from rerank import RerankedHit, RerankedIndex, RerankError
 from retrieval import (
     DEMO,
     PRIVATE,
@@ -34,6 +35,10 @@ METHODS = {
         "Similar wording or meaning can match. Check the source.",
     ),
     "Combined": ("combined", "Combines BM25 and Embeddings by rank."),
+    "Reranked": (
+        "reranked",
+        "Reads the question with each of the top 20 Combined passages.",
+    ),
     "Literal phrase": ("phrase", "The full phrase must appear exactly, ignoring case."),
 }
 
@@ -62,7 +67,7 @@ def rank_label(rank: int | None) -> str:
 
 
 def result_card(
-    hit: Hit | BM25Hit | EmbeddingHit | CombinedHit, terms: set[str]
+    hit: Hit | BM25Hit | EmbeddingHit | CombinedHit | RerankedHit, terms: set[str]
 ) -> str:
     p = hit.paragraph
     ranks = ""
@@ -70,6 +75,9 @@ def result_card(
         score = f"BM25 score {hit.score:.5g}"
     elif isinstance(hit, EmbeddingHit):
         score = f"Cosine {hit.score:.3f}"
+    elif isinstance(hit, RerankedHit):
+        score = f"Rerank {hit.score:.5g}"
+        ranks = f'<div class="hint">Combined #{hit.combined_rank}</div>'
     elif isinstance(hit, CombinedHit):
         score = f"RRF {hit.score:.5f}"
         ranks = (
@@ -277,20 +285,27 @@ def main() -> None:
         return
 
     try:
-        if method in {"bm25", "combined"}:
+        if method in {"bm25", "combined", "reranked"}:
             with bm25_index(index, demo) as bm25:
-                search = (
-                    CombinedIndex(bm25, embedding_index(index, demo))
-                    if method == "combined"
-                    else bm25
-                )
+                search = bm25
+                if method != "bm25":
+                    combined = CombinedIndex(bm25, embedding_index(index, demo))
+                    search = (
+                        RerankedIndex(combined) if method == "reranked" else combined
+                    )
                 results = search.search(query, filename=filename)
         elif method == "embeddings":
             results = embedding_index(index, demo).search(query, filename=filename)
         else:
             results = index.search(query, method, filename=filename)
+    except RerankError:
+        st.html(
+            '<p class="empty">Reranking is unavailable. Check the local cross-encoder '
+            "setup or switch to Combined.</p>"
+        )
+        return
     except (OSError, RuntimeError, MemoryError):
-        if method not in {"embeddings", "combined"}:
+        if method not in {"embeddings", "combined", "reranked"}:
             raise
         st.html(
             '<p class="empty">Embeddings are unavailable. Check the local MiniLM '
@@ -314,7 +329,9 @@ def main() -> None:
         <h2>Top passages <span>{len(results)}</span></h2>
         <div>Check the source before relying on a match.</div>
       </div>""")
-    terms = words(query) if method in {"keyword", "bm25", "combined"} else set()
+    terms = (
+        words(query) if method in {"keyword", "bm25", "combined", "reranked"} else set()
+    )
     for rank, hit in enumerate(results, start=1):
         st.html(result_card(hit, terms))
         show_context(index, hit.paragraph, rank)

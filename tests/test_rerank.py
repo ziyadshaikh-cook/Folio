@@ -35,7 +35,7 @@ def test_only_top_twenty_are_scored_and_negative_logits_are_valid(
     from rerank import RerankedIndex
 
     docs = [Paragraph("a.pdf", n, "", f"line {n}", n) for n in range(1, 26)]
-    docs.append(Paragraph("b.pdf", 1, "", "other", 8))
+    docs.append(Paragraph("b.pdf", 1, "Title", "other", 8))
     with closing(BM25Index(docs)) as bm:
         combined = CombinedIndex(bm, EmbeddingIndex(docs))
         original = combined.search("line")
@@ -47,6 +47,7 @@ def test_only_top_twenty_are_scored_and_negative_logits_are_valid(
         assert scorer.calls == [("line", [f"line {i}" for i in range(1, 21)])]
         assert original == combined.search("line") and len(original) == 3
         assert index.search("line", filename="b.pdf")[0].paragraph == docs[-1]
+        assert scorer.calls[-1] == ("line", ["Title\nother"])
         assert not index.search("line", filename="absent")
 
 
