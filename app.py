@@ -11,6 +11,7 @@ from answers import AnswerError, draft
 from bm25 import BM25Hit, BM25Index
 from combined import DEPTH, CombinedHit, CombinedIndex
 from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
+from refusal import REFUSAL, verify
 from rerank import RerankedHit, RerankedIndex, RerankError
 from retrieval import (
     DEMO,
@@ -222,14 +223,17 @@ def show_answer(query: str, passages: list[Paragraph]) -> None:
         return
     try:
         with st.spinner("Reading these passages with local Qwen…"):
-            claims = draft(query, passages)
+            claims = verify(query, passages, draft(query, passages))
     except AnswerError:
         st.warning(
             "Check that Ollama is running with qwen2.5:0.5b installed. Your search results are still available."
         )
         return
     if not claims:
-        st.info("No answer drafted. Check the passages below.")
+        st.info(REFUSAL)
+        st.caption(
+            "Folio could not verify an answer in these results. Check the passages below."
+        )
         return
     st.subheader("Draft answer")
     st.caption("Check each answer against the quoted source.")

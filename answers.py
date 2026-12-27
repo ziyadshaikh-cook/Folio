@@ -27,11 +27,14 @@ class Claim:
     quote: str
 
 
-def sources(passages: list[Paragraph]) -> list[tuple[Paragraph, str]]:
+def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, str]]:
     """Keep the full source locally and bound the text sent to the small model."""
+    # On validation the small model confused similar distractors. Give it a
+    # second result only for questions with a multipart cue.
+    multipart = " and " in question.lower() or question.count("?") > 1
     return [
         (p, sentence)
-        for p in passages
+        for p in passages[: 2 if multipart else 1]
         for sentence in re.split(r"(?<=[.!?])\s+", p.text[:1000].strip())
         if sentence
     ]
@@ -62,10 +65,7 @@ def chat(payload: dict) -> list:
 
 
 def draft(question: str, passages: list[Paragraph]) -> list[Claim]:
-    # On validation the small model confused similar distractors. Give it a
-    # second result only for questions with a multipart cue.
-    multipart = " and " in question.lower() or question.count("?") > 1
-    refs = sources(passages[: 2 if multipart else 1])
+    refs = sources(question, passages)
     if not refs:
         return []
     notes = [

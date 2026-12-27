@@ -47,3 +47,27 @@ def test_wrong_policy_and_out_of_scope_sources_fail_closed(source):
     c = Claim("six", p, p.text)
     assert not verify("When does AB-24 close the library?", [p], [c])
     assert not verify("When does the library close?", [source, p], [c])
+
+
+def test_two_conflicting_values_and_repeated_claims():
+    from refusal import verify
+
+    a = Paragraph("a", 1, "Hall", "The key opens room 4.")
+    b = Paragraph("a", 2, "Hall", "The key opens room 7.")
+    first = Claim("room 4", a, a.text)
+    second = Claim("room 7", b, b.text)
+    question = "Which room and key?"
+    assert verify(question, [a, b], [first, first]) == [first]
+    assert not verify(question, [a, b], [first, second])
+
+
+def test_refusal_in_ui_keeps_evidence(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    import answers
+
+    monkeypatch.setattr(answers, "draft", lambda query, passages: [])
+    app = AppTest.from_file("../app.py", default_timeout=15).run()
+    app.button[1].click().run()
+    assert not app.exception and app.info[0].value == "not in the notes"
+    assert any("Top passages" in item.proto.body for item in app.get("html"))
