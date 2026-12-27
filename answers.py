@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 
+from protection import evidence_text
 from retrieval import Paragraph
 
 MODEL = "qwen2.5:0.5b"
@@ -27,6 +28,10 @@ class Claim:
     quote: str
 
 
+def source_heading(p: Paragraph) -> str:
+    return evidence_text(p.heading[:100])
+
+
 def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, str]]:
     """Keep the full source locally and bound the text sent to the small model."""
     # On validation the small model confused similar distractors. Give it a
@@ -36,7 +41,7 @@ def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, s
         (p, sentence)
         for p in passages[: 2 if multipart else 1]
         for sentence in re.split(r"(?<=[.!?])\s+", p.text[:1000].strip())
-        if sentence
+        if evidence_text(sentence)
     ]
 
 
@@ -69,7 +74,7 @@ def draft(question: str, passages: list[Paragraph]) -> list[Claim]:
     if not refs:
         return []
     notes = [
-        {"source": i, "heading": p.heading[:100], "text": text}
+        {"source": i, "heading": source_heading(p), "text": text}
         for i, (p, text) in enumerate(refs, 1)
     ]
     schema = {

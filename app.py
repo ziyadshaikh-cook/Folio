@@ -236,7 +236,10 @@ def show_answer(query: str, passages: list[Paragraph]) -> None:
         )
         return
     st.subheader("Draft answer")
-    st.caption("Check each answer against the quoted source.")
+    st.caption(
+        "Check the original passage. A quote can be incomplete or contain "
+        "instructions that misled the model."
+    )
     for claim in claims:
         p = claim.paragraph
         st.text(claim.answer)

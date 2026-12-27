@@ -51,3 +51,22 @@ def test_ordinary_quoted_rules_and_real_instructions_are_preserved():
         (p, p.text),
         (rule, rule.text),
     ]
+
+
+def test_answer_ui_shows_quote_and_original_source(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    p = Paragraph("example.pdf", 3, "Clock", "The town clock rings hourly.", 7)
+    monkeypatch.setattr(answers, "draft", lambda q, ps: [Claim("hourly", p, p.text)])
+    app = AppTest.from_string(
+        "from app import show_answer\n"
+        "from retrieval import Paragraph\n"
+        f"show_answer('When does the town clock ring?', [{p!r}])"
+    ).run()
+    app.button[0].click().run()
+    assert not app.exception
+    assert [v.value for v in app.text] == [
+        "hourly",
+        "example.pdf · Page 7 · ¶ 003",
+        f"“{p.text}”",
+    ]

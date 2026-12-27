@@ -2,7 +2,7 @@
 
 import re
 
-from answers import Claim, sources
+from answers import Claim, source_heading, sources
 from retrieval import Paragraph, words
 
 REFUSAL = "not in the notes"
@@ -32,7 +32,7 @@ def verify(
             r"(?<!\w)" + re.escape(answer) + r"(?!\w)", claim.quote.casefold()
         ):
             return []
-        context = claim.paragraph.heading + "\n" + claim.quote
+        context = source_heading(claim.paragraph) + "\n" + claim.quote
         terms = words(context)
         shared = sum(t in terms or t + "s" in terms for t in topics)
         if not topics or shared < min(2, len(topics)):
