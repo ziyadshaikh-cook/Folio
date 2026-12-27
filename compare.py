@@ -1,4 +1,4 @@
-"""Compare the frozen keyword index and BM25 on the two approved fictional sets."""
+"""Compare local retrieval methods on the practice and validation sets."""
 
 import argparse
 import json
@@ -9,6 +9,7 @@ from statistics import median
 from time import perf_counter_ns
 
 from bm25 import BM25Index
+from embeddings import EmbeddingError, EmbeddingIndex
 from evaluate import PRACTICE, measure
 from retrieval import DEMO, ROOT, TOP_K, Index, Paragraph, load_notes, note_files
 
@@ -17,7 +18,7 @@ SPLITS = {
     "practice": (DEMO, PRACTICE),
     "validation": (VALIDATION / "notes", VALIDATION / "questions.json"),
 }
-METHODS = {"keyword": Index, "bm25": BM25Index}
+METHODS = {"keyword": Index, "bm25": BM25Index, "embeddings": EmbeddingIndex}
 REPETITIONS = 5
 VALIDATION_FILES = {
     "coursework.md",
@@ -112,7 +113,7 @@ def benchmark(split: str, method: str) -> dict:
         }
         for case, hits in zip(cases, expected, strict=True)
     ]
-    return {
+    report = {
         "paragraphs": len(paragraphs),
         "identical": identical,
         "overall": summarize(rows),
@@ -130,17 +131,30 @@ def benchmark(split: str, method: str) -> dict:
         },
         "rows": rows,
     }
+    if isinstance(index, EmbeddingIndex):
+        report["vector_bytes"] = index.vector_bytes
+        report["truncated_passages"] = index.truncated
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=SPLITS)
-    parser.add_argument("--method", choices=METHODS)
+    parser.add_argument(
+        "--method",
+        choices=[*METHODS, "all"],
+        help="Default: keyword and bm25. Use all to include optional MiniLM.",
+    )
     args = parser.parse_args()
     splits = [args.split] if args.split else SPLITS
-    methods = [args.method] if args.method else METHODS
-    report = {
-        split: {method: benchmark(split, method) for method in methods}
-        for split in splits
-    }
+    methods = ["keyword", "bm25"]
+    if args.method:
+        methods = list(METHODS) if args.method == "all" else [args.method]
+    try:
+        report = {
+            split: {method: benchmark(split, method) for method in methods}
+            for split in splits
+        }
+    except EmbeddingError as exc:
+        parser.error(str(exc))
     print(json.dumps(report, indent=2))

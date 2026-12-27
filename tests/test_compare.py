@@ -8,6 +8,28 @@ from compare import SPLITS, benchmark, latency, load_split, summarize
 from retrieval import ROOT
 
 
+def test_embeddings_comparison_uses_all_approved_cases(tied_embeddings):
+    report = benchmark("validation", "embeddings")
+    assert report["identical"] == 42
+    assert report["vector_bytes"] == 72 * 4
+    assert report["truncated_passages"] == 0
+    assert report["timing_ms"]["samples"] == 210
+
+
+def test_cli_explains_missing_embeddings(monkeypatch, capsys):
+    import embeddings
+
+    def unavailable():
+        raise embeddings.EmbeddingError("Missing local model")
+
+    monkeypatch.setattr(embeddings, "load_encoder", unavailable)
+    monkeypatch.setattr(sys, "argv", ["compare.py", "--method", "embeddings"])
+    with pytest.raises(SystemExit) as error:
+        runpy.run_module("compare", run_name="__main__")
+    assert error.value.code == 2
+    assert "Missing local model" in capsys.readouterr().err
+
+
 def test_complete_evidence_and_reciprocal_rank_are_different():
     rows = [
         {"required": ["a", "b"], "ranked": ["other", "b"]},
