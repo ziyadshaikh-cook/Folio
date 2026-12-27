@@ -55,6 +55,7 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | [embeddings.py](../embeddings.py) | Encodes passages with local MiniLM and ranks them using NumPy cosine similarity. |
 | [combined.py](../combined.py) | Combines the two ranked lists and keeps each passage's original positions. |
 | [rerank.py](../rerank.py) | Uses a second local model to judge each question and candidate together. |
+| [answers.py](../answers.py) | Asks a small local model for short answers and connects each sentence number to the original passage. |
 | `tests/test_rerank.py` | Checks shortlist boundaries, scores, ties, source scope and offline behavior. |
 | [compare.py](../compare.py) | Compares search methods against the practice and validation keys. |
 | [evaluate.py](../evaluate.py) | Runs only the practice questions and compares the returned IDs with the answer key. |

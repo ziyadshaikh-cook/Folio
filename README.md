@@ -49,6 +49,18 @@ Complete the Embeddings setup first. Reranking reuses those packages. The [MS MA
 
 Restart Streamlit and select **Reranked**. Each result shows its score and its earlier position in Combined. Search runs locally on CPU. Keywords remains the default. If the cross-encoder is missing, choose Combined to keep searching without it.
 
+### Optional local answers
+
+Folio can ask [Qwen2.5 0.5B](https://ollama.com/library/qwen2.5:0.5b) to select short answers from the passages on screen. Install [Ollama](https://ollama.com/download/windows), then download the 398 MB Apache 2.0 model once.
+
+~~~powershell
+ollama pull qwen2.5:0.5b
+~~~
+
+Keep Ollama running locally. Search as usual, then select **Draft answer locally**. Check each answer against its quoted sentence and the original page. Only the button calls Ollama. Search works without it. To check the processor during use, run `ollama ps` and look for CPU.
+
+Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the question, headings and numbered sentences from the first result, adding a second result for questions with “and” or multiple question marks. All three results remain visible. This simple rule reduced confusion on validation. It can miss a second fact when the question uses other wording. Folio uses up to 1,000 characters of each passage and looks up quotes, filenames and pages locally. Keep the local service and computer private.
+
 ## Choose a collection
 
 | Top-right selection | Folder | What gets searched |
@@ -157,11 +169,11 @@ Run these from the project root with the development dependencies installed.
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
+& $python -m compileall -q app.py answers.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
-& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py answers.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
+& $python -m pytest -q tests --cov=app --cov=answers --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
