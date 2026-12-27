@@ -39,6 +39,16 @@ $python = ".\.venv\Scripts\python.exe"
 
 Restart Streamlit, choose **Embeddings** and search as usual. Try “When must rented mics come back?” in the demo. The first search loads MiniLM and saves the passage vectors locally. After a restart Folio still reads the source text for display and loads MiniLM for your question. It reuses saved vectors for unchanged files. The app never downloads a missing model. If setup is incomplete, the other methods remain available.
 
+### Optional offline reranking
+
+Complete the Embeddings setup first. Reranking reuses those packages. The [MS MARCO MiniLM cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a) is a separate Apache 2.0 model. The three pinned files add 91.58 MB. Run this once while online.
+
+~~~powershell
+.\.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; from rerank import MODEL_DIR, REVISION; snapshot_download('cross-encoder/ms-marco-MiniLM-L6-v2', revision=REVISION, local_dir=MODEL_DIR, allow_patterns=['model.safetensors','config.json','tokenizer.json'])"
+~~~
+
+Restart Streamlit and select **Reranked**. Each result shows its score and its earlier position in Combined. Search runs locally on CPU. Keywords remains the default. If the cross-encoder is missing, choose Combined to keep searching without it.
+
 ## Choose a collection
 
 | Top-right selection | Folder | What gets searched |
@@ -101,7 +111,11 @@ The encoder uses the first 256 tokens, including special tokens, for each passag
 
 **Combined** uses [reciprocal rank fusion](combined.py). Each search contributes up to 20 passages from the selected files. A passage earns `1 / (60 + rank)` from each list it appears in. Folio adds those points, breaks ties by paragraph ID and shows the top three. Each result shows the two original ranks and the total RRF score. The score measures agreement and position, not confidence in an answer. This option needs both SQLite FTS5 and the same local MiniLM setup as Embeddings.
 
+**Reranked** takes the first 20 passages from Combined in the selected file scope. The [cross-encoder](rerank.py) reads the question alongside each heading and passage. It sorts by its own score and keeps the Combined order for ties. Scores can be negative and are not probabilities. The model reads up to 512 tokens for each pair. Results still show the full original passage. Reranking cannot recover evidence outside that shortlist.
+
 ## Retrieval evaluation
+
+**[Reranking comparison](benchmarks/reranked.md)** · See where the second pass gained or lost evidence, how long searches took and how much memory each method used.
 
 **[Combined search comparison](benchmarks/combined.md)** · On validation, BM25 found complete evidence for **20/30**, Embeddings **29/30** and Combined **25/30**. Combining the lists can push down a good match found by just one method. See the [rankings, individual ranks and timings](benchmarks/combined-results.json).
 
@@ -143,15 +157,15 @@ Run these from the project root with the development dependencies installed.
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py compare.py tests
+& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py compare.py
-& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
+& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```
 
-The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With the model installed, use `& $python -B compare.py --method all` to include Embeddings and Combined, or `--method combined` for fusion alone. See the [verification guide](docs/verification.md) for test coverage and limitations.
+The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With both models installed, use `& $python -B compare.py --method all` to include Embeddings, Combined and Reranked. To test just one, use `--method embeddings`, `--method combined` or `--method reranked`. See the [verification guide](docs/verification.md) for test coverage and limitations.
 
 For the underlying Streamlit behavior, see the official [basic concepts](https://docs.streamlit.io/get-started/fundamentals/main-concepts), [text input](https://docs.streamlit.io/develop/api-reference/widgets/st.text_input) and [configuration reference](https://docs.streamlit.io/develop/api-reference/configuration/config.toml).
