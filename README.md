@@ -63,6 +63,8 @@ Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the quest
 
 Folio checks each source against the supplied passages and verifies the quote and the copied answer text. It looks for up to two shared topic words, requires explicit policy codes and blocks some conflicting numbers. If any claim fails, Folio says **not in the notes**. This means the selected text did not pass these checks. A paraphrase or an answer further down the page can still be valid. A phrase that passes can also refer to the wrong person or time. Check the original passage before using it.
 
+The optional **Try correcting sentence citations** checkbox can help when Qwen copies a phrase from one sentence but gives the number of another. Folio checks only the sentences already sent from the cited paragraph. If exactly one matches, it checks that quote against the usual rules. It never switches pages or expands the search. The option starts off because it can still miss an answer or point to an unrelated use of the same words.
+
 ### Instructions inside documents
 
 An instruction in a note can make a model repeat an invented answer. [The filter](protection.py) screens headings and sentences for common instructions aimed at the assistant before drafting and citation checks. The original file, search results and ranking stay unchanged. A normal course rule can also be screened out. Check the full passage when studying instructions.

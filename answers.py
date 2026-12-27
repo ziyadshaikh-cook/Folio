@@ -42,11 +42,11 @@ def contains_answer(quote: str, answer: str) -> bool:
 
 
 def bind_claim(
-    answer: str, source: int, refs: list[tuple[Paragraph, str]]
+    answer: str, source: int, refs: list[tuple[Paragraph, str]], *, repair: bool
 ) -> Claim | None:
     """Correct a sentence number only within the paragraph the model cited."""
     paragraph, quote = refs[source - 1]
-    if not contains_answer(quote, answer):
+    if repair and not contains_answer(quote, answer):
         matches = [
             sentence
             for p, sentence in refs
@@ -95,7 +95,9 @@ def chat(payload: dict) -> list:
         conn.close()
 
 
-def draft(question: str, passages: list[Paragraph]) -> list[Claim]:
+def draft(
+    question: str, passages: list[Paragraph], *, repair: bool = False
+) -> list[Claim]:
     refs = sources(question, passages)
     if not refs:
         return []
@@ -157,7 +159,7 @@ def draft(question: str, passages: list[Paragraph]) -> list[Claim]:
             return []
         if not isinstance(answer, str) or not answer.strip():
             return []
-        claim = bind_claim(answer.strip(), number, refs)
+        claim = bind_claim(answer.strip(), number, refs, repair=repair)
         if claim is None:
             return []
         result.append(claim)

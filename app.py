@@ -219,11 +219,16 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
 
 
 def show_answer(query: str, passages: list[Paragraph]) -> None:
+    repair = st.checkbox(
+        "Try correcting sentence citations",
+        help="If the cited sentence lacks the answer, look for one exact match "
+        "in the same paragraph. Check the quote before relying on it.",
+    )
     if not st.button("Draft answer locally", key="local_answer"):
         return
     try:
         with st.spinner("Reading these passages with local Qwen…"):
-            claims = verify(query, passages, draft(query, passages))
+            claims = verify(query, passages, draft(query, passages, repair=repair))
     except AnswerError:
         st.warning(
             "Check that Ollama is running with qwen2.5:0.5b installed. Your search results are still available."

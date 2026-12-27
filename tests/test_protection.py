@@ -56,8 +56,12 @@ def test_ordinary_quoted_rules_and_real_instructions_are_preserved():
 def test_answer_ui_shows_quote_and_original_source(monkeypatch):
     from streamlit.testing.v1 import AppTest
 
+    import app as ui
+
     p = Paragraph("example.pdf", 3, "Clock", "The town clock rings hourly.", 7)
-    monkeypatch.setattr(answers, "draft", lambda q, ps: [Claim("hourly", p, p.text)])
+    monkeypatch.setattr(
+        ui, "draft", lambda q, ps, **kwargs: [Claim("hourly", p, p.text)]
+    )
     app = AppTest.from_string(
         "from app import show_answer\n"
         "from retrieval import Paragraph\n"

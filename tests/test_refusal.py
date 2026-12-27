@@ -66,7 +66,7 @@ def test_refusal_in_ui_keeps_evidence(monkeypatch):
 
     import answers
 
-    monkeypatch.setattr(answers, "draft", lambda query, passages: [])
+    monkeypatch.setattr(answers, "draft", lambda query, passages, **kwargs: [])
     app = AppTest.from_file("../app.py", default_timeout=15).run()
     app.button[1].click().run()
     assert not app.exception and app.info[0].value == "not in the notes"

@@ -72,7 +72,8 @@ def test_correct_sentence_within_one_source(local_chat):
 
     p = Paragraph("example.pdf", 2, "Loans", "Books are free. Books are due Friday.", 8)
     q = "When are books due?"
-    assert verify(q, [p], draft(q, [p])) == [
+    assert not verify(q, [p], draft(q, [p]))
+    assert verify(q, [p], draft(q, [p], repair=True)) == [
         Claim("Friday", p, "Books are due Friday.")
     ]
 
@@ -90,7 +91,7 @@ def test_no_repair_for_ambiguous_partial_or_hidden_evidence(local_chat, body):
     from answers import draft
 
     p = Paragraph("example.pdf", 1, "", body, 8)
-    assert not draft("Desk hours?", [p])
+    assert not draft("Desk hours?", [p], repair=True)
 
 
 def test_never_change_to_a_different_passage(local_chat):
@@ -98,7 +99,22 @@ def test_never_change_to_a_different_passage(local_chat):
 
     a = Paragraph("a", 1, "", "Returns are free.")
     b = Paragraph("b", 1, "", "Returns are due Friday.")
-    assert not draft("When and where are returns due?", [a, b])
+    assert not draft("When and where are returns due?", [a, b], repair=True)
+
+
+def test_repair_is_opt_in_on_the_search_page(local_chat):
+    app = AppTest.from_string(
+        "from app import show_answer\n"
+        "from retrieval import Paragraph\n"
+        "show_answer('When are books due?', "
+        "[Paragraph('note', 1, '', 'Books are free. Books are due Friday.')])"
+    ).run()
+    assert not app.checkbox[0].value
+    app.button[0].click().run()
+    assert app.info[0].value == "not in the notes"
+    app.checkbox[0].check().run()
+    app.button[0].click().run()
+    assert not app.exception and app.text[0].value == "Friday"
 
 
 def test_service_failure_is_separate_from_absence(local_chat):
