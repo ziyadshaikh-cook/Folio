@@ -8,6 +8,7 @@ from html import escape
 import streamlit as st
 
 from bm25 import BM25Hit, BM25Index
+from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex
 from retrieval import (
     DEMO,
     PRIVATE,
@@ -26,6 +27,10 @@ EXAMPLE = (
 METHODS = {
     "Keywords": ("keyword", "One point per distinct matching word."),
     "BM25": ("bm25", "Rare words carry more weight. Higher scores rank first."),
+    "Embeddings": (
+        "embeddings",
+        "Similar wording or meaning can match. Check the source.",
+    ),
     "Literal phrase": ("phrase", "The full phrase must appear exactly, ignoring case."),
 }
 
@@ -49,13 +54,14 @@ def highlight(text: str, terms: set[str]) -> str:
     return "".join(fragments) + escape(text[start:])
 
 
-def result_card(hit: Hit | BM25Hit, terms: set[str]) -> str:
+def result_card(hit: Hit | BM25Hit | EmbeddingHit, terms: set[str]) -> str:
     p = hit.paragraph
-    score = (
-        f"BM25 score {hit.score:.5g}"
-        if isinstance(hit, BM25Hit)
-        else f"Score {hit.score}"
-    )
+    if isinstance(hit, BM25Hit):
+        score = f"BM25 score {hit.score:.5g}"
+    elif isinstance(hit, EmbeddingHit):
+        score = f"Cosine {hit.score:.3f}"
+    else:
+        score = f"Score {hit.score}"
     title = highlight(p.heading, terms) or ("PDF passage" if p.page else "No heading")
     page = f'<span class="page">Page {p.page}</span>' if p.page else ""
     return f"""
@@ -104,7 +110,9 @@ def search_controls(demo: bool) -> tuple[str, str]:
     return query.strip(), method
 
 
-def clear_private_bm25() -> None:
+def clear_private_indexes() -> None:
+    st.session_state.pop("private_embeddings", None)
+    st.session_state.pop("private_index", None)
     cached = st.session_state.pop("private_bm25", None)
     if cached is not None:
         cached.close()
@@ -121,11 +129,32 @@ def bm25_search(
     return st.session_state.private_bm25.search(query, filename=filename)
 
 
+def embedding_search(
+    index: Index, demo: bool, query: str, filename: str | None
+) -> list[EmbeddingHit]:
+    key = "demo_embeddings" if demo else "private_embeddings"
+    cached = st.session_state.get(key)
+    if cached is None or (
+        demo
+        and cached.paragraphs != sorted(index.paragraphs.values(), key=lambda p: p.id)
+    ):
+        with st.spinner(
+            "Encoding passages on this computer. Large books may take a while…"
+        ):
+            cached = EmbeddingIndex(index.paragraphs.values())
+        st.session_state[key] = cached
+    if cached.truncated:
+        st.caption(
+            f"Passages longer than {MAX_TOKENS} tokens: {cached.truncated}. "
+            "MiniLM searched the beginning of each. Results show the full text."
+        )
+    return cached.search(query, filename=filename)
+
+
 def collection_index(demo: bool) -> tuple[Index, list[str]]:
     """Keep private documents only in this session, until files or collection change."""
     if demo:
-        clear_private_bm25()
-        st.session_state.pop("private_index", None)
+        clear_private_indexes()
         return Index(load_notes(DEMO)), []
 
     signature = []
@@ -134,7 +163,7 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
         signature.append((file.name, stat.st_size, stat.st_mtime_ns))
     cached = st.session_state.get("private_index")
     if cached is None or cached[0] != signature:
-        clear_private_bm25()
+        clear_private_indexes()
         warnings: list[str] = []
         with st.spinner("Reading your notes on this computer…"):
             index = Index(load_notes(PRIVATE, warnings=warnings))
@@ -167,6 +196,7 @@ def main() -> None:
     try:
         index, warnings = collection_index(demo)
     except (OSError, ValueError):
+        clear_private_indexes()
         st.html(
             '<p class="empty">Could not open this collection. Check folder access, links and UTF-8 encoding.</p>'
         )
@@ -210,7 +240,16 @@ def main() -> None:
         )
         return
 
-    if method == "bm25":
+    if method == "embeddings":
+        try:
+            results = embedding_search(index, demo, query, filename)
+        except (OSError, RuntimeError, MemoryError):
+            st.html(
+                '<p class="empty">Embeddings are unavailable. Check the local MiniLM '
+                "setup and available memory, or switch to Keywords.</p>"
+            )
+            return
+    elif method == "bm25":
         try:
             results = bm25_search(index, demo, query, filename)
         except sqlite3.Error:
@@ -232,7 +271,7 @@ def main() -> None:
         <h2>Top passages <span>{len(results)}</span></h2>
         <div>Check the source before relying on a match.</div>
       </div>""")
-    terms = words(query) if method != "phrase" else set()
+    terms = words(query) if method in {"keyword", "bm25"} else set()
     for hit in results:
         st.html(result_card(hit, terms))
 

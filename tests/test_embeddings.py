@@ -46,6 +46,13 @@ def test_missing_model_stays_offline(tmp_path, monkeypatch):
         embeddings.MiniLM()
 
 
+def test_incomplete_installation_reports_setup_problem(tmp_path, monkeypatch):
+    (tmp_path / "model.safetensors").touch()
+    monkeypatch.setattr(embeddings, "MODEL_DIR", tmp_path)
+    with pytest.raises(embeddings.EmbeddingError, match="local CPU encoder"):
+        embeddings.MiniLM()
+
+
 def test_real_cpu_model_offline(monkeypatch):
     """Exercise actual weights when the optional local setup is installed."""
     import socket
