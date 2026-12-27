@@ -44,7 +44,9 @@ def test_pdf_pages_and_sections(tmp_path):
     assert notes == load_notes(tmp_path) and path.read_bytes() == data
 
 
-@pytest.mark.parametrize("method", ["Keywords", "BM25", "Embeddings", "Literal phrase"])
+@pytest.mark.parametrize(
+    "method", ["Keywords", "BM25", "Embeddings", "Combined", "Literal phrase"]
+)
 def test_result_context_stays_on_page_and_in_file(
     tmp_path, monkeypatch, tied_embeddings, method
 ):

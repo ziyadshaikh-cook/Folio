@@ -8,6 +8,17 @@ from compare import SPLITS, benchmark, latency, load_split, summarize
 from retrieval import ROOT
 
 
+def test_combined_comparison_records_the_rule_and_both_source_ranks(tied_embeddings):
+    report = benchmark("practice", "combined")
+    assert report["fusion"] == {"k": 60, "depth": 20}
+    assert report["identical"] == 14
+    assert report["timing_ms"]["samples"] == 70
+    for row in report["rows"]:
+        assert len(row["ranked"]) == len(row["source_ranks"]) == 3
+        for score, ranks in zip(row["scores"], row["source_ranks"], strict=True):
+            assert score == pytest.approx(sum(1 / (60 + x) for x in ranks if x))
+
+
 def test_embeddings_comparison_uses_all_approved_cases(tied_embeddings):
     report = benchmark("validation", "embeddings")
     assert report["identical"] == 42

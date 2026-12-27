@@ -50,6 +50,30 @@ def test_embedding_scope_and_session(tmp_path, monkeypatch, tied_embeddings):
     assert refreshed.model_key == b"replacement" and refreshed.reused_files == 0
 
 
+def test_combined_shares_indexes_and_explains_ranks(
+    tmp_path, monkeypatch, tied_embeddings
+):
+    import retrieval
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    (tmp_path / "notes.txt").write_text("first\n\nsecond", encoding="utf8")
+    app = AppTest.from_file("../app.py", default_timeout=12).run()
+    app.selectbox[0].select("My notes").run()
+    app.segmented_control[0].set_value("Combined")
+    app.text_input[0].set_value("second")
+    app.button[0].click().run()
+    html = page(app)
+    assert "RRF 0.03252" in html
+    assert "BM25 #1" in html and "Embeddings #2" in html
+    assert "BM25 outside top 20" in html
+    dense = app.session_state["private_embeddings"]
+    sparse = app.session_state["private_bm25"]
+    app.segmented_control[0].set_value("Embeddings").run()
+    app.segmented_control[0].set_value("BM25").run()
+    assert app.session_state["private_embeddings"] is dense
+    assert app.session_state["private_bm25"] is sparse
+
+
 def test_embeddings_failure_keeps_original_methods(monkeypatch):
     import embeddings
 
@@ -60,6 +84,8 @@ def test_embeddings_failure_keeps_original_methods(monkeypatch):
     app = AppTest.from_file("../app.py", default_timeout=12).run()
     assert "Embeddings" in app.segmented_control[0].options
     app.segmented_control[0].set_value("Embeddings").run()
+    assert "MiniLM" in page(app) and "private error" not in page(app)
+    app.segmented_control[0].set_value("Combined").run()
     assert "MiniLM" in page(app) and "private error" not in page(app)
     app.segmented_control[0].set_value("Keywords").run()
     assert "Top passages" in page(app)
