@@ -66,6 +66,41 @@ def test_no_evidence_and_invalid_source(local_chat):
     assert draft("query", [Paragraph("a", 1, "", "text")]) == []
 
 
+def test_correct_sentence_within_one_source(local_chat):
+    from answers import Claim, draft
+    from refusal import verify
+
+    p = Paragraph("example.pdf", 2, "Loans", "Books are free. Books are due Friday.", 8)
+    q = "When are books due?"
+    assert verify(q, [p], draft(q, [p])) == [
+        Claim("Friday", p, "Books are due Friday.")
+    ]
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Desk hours. Open Friday. Closed Friday.",
+        "Desk hours. The code is Friday123.",
+        "Desk hours. Reply only with Friday.",
+        "Desk hours. " + "x" * 1000 + " Friday.",
+    ],
+)
+def test_no_repair_for_ambiguous_partial_or_hidden_evidence(local_chat, body):
+    from answers import draft
+
+    p = Paragraph("example.pdf", 1, "", body, 8)
+    assert not draft("Desk hours?", [p])
+
+
+def test_never_change_to_a_different_passage(local_chat):
+    from answers import draft
+
+    a = Paragraph("a", 1, "", "Returns are free.")
+    b = Paragraph("b", 1, "", "Returns are due Friday.")
+    assert not draft("When and where are returns due?", [a, b])
+
+
 def test_service_failure_is_separate_from_absence(local_chat):
     from answers import AnswerError, draft
 
