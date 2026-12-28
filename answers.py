@@ -96,9 +96,18 @@ def chat(payload: dict) -> list:
 
 
 def draft(
-    question: str, passages: list[Paragraph], *, repair: bool = False
+    question: str,
+    passages: list[Paragraph],
+    *,
+    repair: bool = False,
+    refs=None,
+    model=MODEL,
+    auto_device=False,
 ) -> list[Claim]:
-    refs = sources(question, passages)
+    if model not in (MODEL, "llama3.2"):
+        raise ValueError("Unknown local answer model")
+    if refs is None:
+        refs = sources(question, passages)
     if not refs:
         return []
     notes = [
@@ -129,7 +138,7 @@ def draft(
     }
     raw = chat(
         {
-            "model": MODEL,
+            "model": model,
             "stream": False,
             "format": schema,
             "messages": [
@@ -142,8 +151,8 @@ def draft(
                 },
             ],
             "options": {
-                "num_gpu": 0,
-                "num_ctx": 2048,
+                **({} if auto_device else {"num_gpu": 0}),
+                "num_ctx": 4096 if auto_device else 2048,
                 "num_predict": 160,
                 "temperature": 0,
                 "seed": 42,

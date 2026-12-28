@@ -15,10 +15,10 @@ COMMON = words(
 
 
 def verify(
-    question: str, passages: list[Paragraph], claims: list[Claim]
+    question: str, passages: list[Paragraph], claims: list[Claim], *, refs=None
 ) -> list[Claim]:
     """Withhold the whole draft if any claim cannot be linked to supplied text."""
-    allowed = set(sources(question, passages))
+    allowed = set(sources(question, passages) if refs is None else refs)
     topics = words(question) - COMMON
     evidence = set()
     numeric_answers = {}

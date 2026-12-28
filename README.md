@@ -57,7 +57,9 @@ Folio can ask [Qwen2.5 0.5B](https://ollama.com/library/qwen2.5:0.5b) to select 
 ollama pull qwen2.5:0.5b
 ~~~
 
-Keep Ollama running locally. Search as usual, then select **Draft answer locally**. Check each answer against its quoted sentence and the original page. Only the button calls Ollama. Search works without it. To check the processor during use, run `ollama ps` and look for CPU.
+Keep Ollama running locally. Search as usual, choose an installed answer model and select **Draft answer locally**. Check the answer against the quoted sentence and original page. The original Qwen mode uses CPU. With nearby sentences enabled or Llama selected, Ollama chooses the device. Run `ollama ps` during use to see its allocation. To use the optional Llama 3.2 model, install it first with `ollama pull llama3.2` (about 2 GB).
+
+**Include nearby sentences** considers the paragraph on either side of each of the three search hits within the same file and page. It joins likely PDF sentence continuations within a section and shows the paragraph range in the citation. Each hit contributes up to six sentences ranked by overlap with the question. A shared text budget limits input size. Check the full page if a long sentence or a passage across a page break is missing.
 
 Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the question, headings and numbered sentences from the first result, adding a second result for questions with “and” or multiple question marks. All three results remain visible. This simple rule reduced confusion on validation. It can miss a second fact when the question uses other wording. Folio uses up to 1,000 characters of each passage and looks up quotes, filenames and pages locally. Keep the local service and computer private.
 

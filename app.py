@@ -218,20 +218,37 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
     return cached[1], cached[2]
 
 
-def show_answer(query: str, passages: list[Paragraph]) -> None:
+def show_answer(query: str, passages: list[Paragraph], index=None) -> None:
     repair = st.checkbox(
         "Try correcting sentence citations",
         help="If the cited sentence lacks the answer, look for one exact match "
         "in the same paragraph. Check the quote before relying on it.",
     )
+    expanded = index is not None and st.checkbox("Include nearby sentences")
+    model = st.radio("Answer model", ["qwen2.5:0.5b", "llama3.2"], horizontal=True)
     if not st.button("Draft answer locally", key="local_answer"):
         return
+    from answer_context import window_sources
+
+    refs = window_sources(query, passages, index) if expanded else None
     try:
-        with st.spinner("Reading these passages with local Qwen…"):
-            claims = verify(query, passages, draft(query, passages, repair=repair))
+        with st.spinner("Reading these passages locally…"):
+            claims = verify(
+                query,
+                passages,
+                draft(
+                    query,
+                    passages,
+                    repair=repair,
+                    refs=refs,
+                    model=model,
+                    auto_device=bool(expanded or model == "llama3.2"),
+                ),
+                refs=refs,
+            )
     except AnswerError:
         st.warning(
-            "Check that Ollama is running with qwen2.5:0.5b installed. Your search results are still available."
+            f"Check that Ollama is running with {model} installed. Your search results are still available."
         )
         return
     if not claims:
@@ -249,7 +266,8 @@ def show_answer(query: str, passages: list[Paragraph]) -> None:
         p = claim.paragraph
         st.text(claim.answer)
         location = f" · Page {p.page}" if p.page else ""
-        st.text(f"{p.filename}{location} · ¶ {p.number:03d}")
+        end = f"–{p.end_number:03d}" if hasattr(p, "end_number") else ""
+        st.text(f"{p.filename}{location} · ¶ {p.number:03d}{end}")
         st.text(f"“{claim.quote}”")
 
 
@@ -361,7 +379,7 @@ def main() -> None:
         )
         return
 
-    show_answer(query, [hit.paragraph for hit in results])
+    show_answer(query, [hit.paragraph for hit in results], index.paragraphs)
     st.html(f"""
       <div class="results">
         <h2>Top passages <span>{len(results)}</span></h2>
