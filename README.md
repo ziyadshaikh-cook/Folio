@@ -10,6 +10,8 @@ Folio searches PDFs, Word documents, Markdown and text notes on your computer. I
 
 ## Run on Windows
 
+Folio opens in dark mode by default. Open the **⋮** menu in the upper-right corner and select **Light** or **Dark** to switch appearance. Restart the local server after updating its theme configuration.
+
 For a new checkout, install Python 3.12 and run these commands from the project root in PowerShell. The lock includes the tested Windows development environment. Keywords, BM25 and Literal phrase work without a model.
 
 ```powershell
@@ -68,6 +70,8 @@ Folio checks each source against the supplied passages and verifies the quote an
 The optional **Try correcting sentence citations** checkbox can help when Qwen copies a phrase from one sentence but gives the number of another. Folio checks only the sentences already sent from the cited paragraph. If exactly one matches, it checks that quote against the usual rules. It never switches pages or expands the search. The option starts off because it can still miss an answer or point to an unrelated use of the same words.
 
 ### Instructions inside documents
+
+The [reproducible fictional-note report](benchmarks/filter-report.md) shows which headings and sentences reach the local answer model. Run `python evaluate_filter.py` to repeat the check.
 
 An instruction in a note can make a model repeat an invented answer. [The filter](protection.py) screens headings and sentences for common instructions aimed at the assistant before drafting and citation checks. The original file, search results and ranking stay unchanged. A normal course rule can also be screened out. Check the full passage when studying instructions.
 

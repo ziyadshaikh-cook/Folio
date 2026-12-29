@@ -9,13 +9,14 @@ serverAddress = "127.0.0.1"
 gatherUsageStats = false
 
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"
 showErrorDetails = "none"
 
 [theme]
-base = "light"
+base = "dark"
+
+[theme.light]
 primaryColor = "#6046be"
-backgroundColor = "#f8f8fc"
-secondaryBackgroundColor = "#efedf9"
-textColor = "#22233b"
-font = "sans serif"
+
+[theme.dark]
+primaryColor = "#b6a4ff"
