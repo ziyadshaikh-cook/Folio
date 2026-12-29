@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 338" role="img" aria-labelledby="title desc">
+  <title id="title">From question to source passage</title>
+  <desc id="desc">A question about microphone returns searches local notes. The retrieved passage in field.md, paragraph 007, gives the blue locker as the return location.</desc>
+  <rect width="960" height="338" rx="12" fill="#f7f6f1"/>
+  <g font-family="Verdana, sans-serif" fill="#192e38">
+    <text x="38" y="57" font-family="Georgia, serif" font-size="34">From question to source passage</text>
+    <path d="M38 81H922" stroke="#bbc5c0"/>
+    <text x="38" y="130" font-size="15" fill="#396b61">QUESTION</text>
+    <text x="38" y="174" font-family="Georgia, serif" font-size="25">Where should I return</text>
+    <text x="38" y="208" font-family="Georgia, serif" font-size="25">borrowed microphones?</text>
+    <path d="M315 182h220m-9-7 9 7-9 7" fill="none" stroke="#397568" stroke-width="2"/>
+    <g fill="#f7f6f1" stroke="#315a52" stroke-width="2" stroke-linejoin="round">
+      <rect x="392" y="129" width="53" height="67" rx="3" transform="rotate(-9 419 162)"/>
+      <rect x="398" y="131" width="54" height="68" rx="3" transform="rotate(5 425 165)"/>
+      <path d="M402 137h39l12 12v54h-51zM441 137v12h12"/>
+      <path d="M411 160h31m-31 9h25m-25 9h31m-31 9h18" stroke="#71978c"/>
+    </g>
+    <text x="425" y="238" text-anchor="middle" font-size="17">Rank local passages</text>
+    <rect x="555" y="107" width="367" height="199" rx="5" fill="#ffffff" stroke="#c2ccc6"/>
+    <path d="M556 110v193" stroke="#337b66" stroke-width="5"/>
+    <text x="580" y="141" font-size="15" fill="#396b61">RETRIEVED PASSAGE</text>
+    <rect x="577" y="195" width="153" height="29" rx="3" fill="#d7ecda"/>
+    <g font-family="Georgia, serif" font-size="24">
+      <text x="580" y="184">Return borrowed microphones to</text>
+      <text x="580" y="217">the blue locker by noon</text>
+      <text x="580" y="250">on Monday.</text>
+    </g>
+    <text x="580" y="284" font-family="monospace" font-size="17" fill="#41605a">field.md · ¶ 007</text>
+  </g>
+</svg>

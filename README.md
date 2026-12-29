@@ -1,12 +1,12 @@
-# Folio · Private document retrieval
+# Folio · Hybrid Offline Passage Retrieval with Citation-Grounded Answer Extraction
 
-Folio searches local PDFs, Word documents, Markdown and text notes. Each result shows the source, paragraph number, score and any available section heading. PDF results include the page number. The reader decides whether the passage answers the question. Search runs locally without an answer generator or external search service.
+Folio searches PDFs, Word documents, Markdown and text notes on your computer. It compares keyword and semantic search, combines their rankings, and can rerank the results with a local model. Each passage links the evidence to its filename, paragraph and, for PDFs, page number. An optional experimental answer mode selects short phrases from the retrieved text and shows the supporting quotes.
+
+![A microphone return question leads through local passage ranking to the blue locker rule in field.md, paragraph 007.](docs/folio-passage-retrieval.svg)
 
 **[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
 
 **Looking for a book?** Put it directly in [`private_notes/`](private_notes/), then choose **My notes** from the top-right menu. **All files** searches only the selected collection.
-
-![A question and the word index lead to three matching words and the original microphone return rule. If no words match, Folio shows no results.](docs/how-folio-works.png)
 
 ## Run on Windows
 
