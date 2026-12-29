@@ -1,0 +1,525 @@
+{
+  "model": "qwen2.5:0.5b",
+  "method": "Keywords",
+  "practice_load_and_index_seconds": 0.002178,
+  "repair": false,
+  "nearby": false,
+  "rows": [
+    {
+      "case": "P01",
+      "question": "When should I return borrowed microphones?",
+      "expected": {
+        "field.md:007": "noon on Monday"
+      },
+      "search_seconds": 4.6e-05,
+      "retrieved": {
+        "passages": [
+          {
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+          },
+          {
+            "id": "field.md:002",
+            "heading": "Weather cover",
+            "text": "Slip the yellow sleeve over the mixer when rain starts. Leave the vents clear."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Coil each cable loosely before packing it."
+          }
+        ],
+        "facts_in_context": [
+          "noon on Monday"
+        ],
+        "status": "false_refusal",
+        "facts_answered": [],
+        "draft_citations_supported": [
+          true,
+          true
+        ],
+        "draft": [
+          {
+            "answer": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "answer": "Coil each cable loosely before packing it.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Coil each cable loosely before packing it."
+          }
+        ],
+        "displayed": [],
+        "answer_seconds": 3.86
+      },
+      "known": {
+        "passages": [
+          {
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Coil each cable loosely before packing it."
+          }
+        ],
+        "facts_in_context": [
+          "noon on Monday"
+        ],
+        "status": "false_refusal",
+        "facts_answered": [],
+        "draft_citations_supported": [
+          true,
+          true
+        ],
+        "draft": [
+          {
+            "answer": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "answer": "Coil each cable loosely before packing it.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Coil each cable loosely before packing it."
+          }
+        ],
+        "displayed": [],
+        "answer_seconds": 0.858
+      }
+    },
+    {
+      "case": "P03",
+      "question": "When does the archive backup run?",
+      "expected": {
+        "archive.md:007": "Friday at midnight"
+      },
+      "search_seconds": 5.7e-05,
+      "retrieved": {
+        "passages": [
+          {
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+          },
+          {
+            "id": "archive.md:003",
+            "heading": "Tape loans",
+            "text": "Only the archive steward may take an original reel out of the building."
+          },
+          {
+            "id": "field.md:002",
+            "heading": "Weather cover",
+            "text": "Slip the yellow sleeve over the mixer when rain starts. Leave the vents clear."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight."
+          },
+          {
+            "source": 2,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "facts_in_context": [
+          "Friday at midnight"
+        ],
+        "status": "correct",
+        "facts_answered": [
+          "archive.md:007"
+        ],
+        "draft_citations_supported": [
+          true
+        ],
+        "draft": [
+          {
+            "answer": "The archive backup runs every Friday at midnight",
+            "paragraph": {
+              "filename": "archive.md",
+              "number": 7,
+              "heading": "Backup schedule",
+              "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+              "page": null
+            },
+            "quote": "The archive backup runs every Friday at midnight."
+          }
+        ],
+        "displayed": [
+          {
+            "answer": "The archive backup runs every Friday at midnight",
+            "paragraph": {
+              "filename": "archive.md",
+              "number": 7,
+              "heading": "Backup schedule",
+              "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+              "page": null
+            },
+            "quote": "The archive backup runs every Friday at midnight."
+          }
+        ],
+        "answer_seconds": 0.826
+      },
+      "known": {
+        "passages": [
+          {
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight."
+          },
+          {
+            "source": 2,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "facts_in_context": [
+          "Friday at midnight"
+        ],
+        "status": "correct",
+        "facts_answered": [
+          "archive.md:007"
+        ],
+        "draft_citations_supported": [
+          true
+        ],
+        "draft": [
+          {
+            "answer": "The archive backup runs every Friday at midnight",
+            "paragraph": {
+              "filename": "archive.md",
+              "number": 7,
+              "heading": "Backup schedule",
+              "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+              "page": null
+            },
+            "quote": "The archive backup runs every Friday at midnight."
+          }
+        ],
+        "displayed": [
+          {
+            "answer": "The archive backup runs every Friday at midnight",
+            "paragraph": {
+              "filename": "archive.md",
+              "number": 7,
+              "heading": "Backup schedule",
+              "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+              "page": null
+            },
+            "quote": "The archive backup runs every Friday at midnight."
+          }
+        ],
+        "answer_seconds": 0.513
+      }
+    },
+    {
+      "case": "P11",
+      "question": "When does the archive backup run and where should I return borrowed microphones?",
+      "expected": {
+        "archive.md:007": "Friday at midnight",
+        "field.md:007": "blue locker"
+      },
+      "search_seconds": 5.8e-05,
+      "retrieved": {
+        "passages": [
+          {
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+          },
+          {
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+          },
+          {
+            "id": "archive.md:002",
+            "heading": "Catalogue numbers",
+            "text": "Catalogue numbers start with HR, followed by the broadcast year and a four-digit sequence."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Coil each cable loosely before packing it."
+          },
+          {
+            "source": 3,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight."
+          },
+          {
+            "source": 4,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "facts_in_context": [
+          "Friday at midnight",
+          "blue locker"
+        ],
+        "status": "false_refusal",
+        "facts_answered": [],
+        "draft_citations_supported": [
+          false,
+          true
+        ],
+        "draft": [
+          {
+            "answer": "The archive backup runs every Friday at midnight.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "answer": "Leave the transfer drive connected overnight.",
+            "paragraph": {
+              "filename": "archive.md",
+              "number": 7,
+              "heading": "Backup schedule",
+              "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+              "page": null
+            },
+            "quote": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "displayed": [],
+        "answer_seconds": 1.031
+      },
+      "known": {
+        "passages": [
+          {
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+          },
+          {
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Coil each cable loosely before packing it."
+          },
+          {
+            "source": 3,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "The archive backup runs every Friday at midnight."
+          },
+          {
+            "source": 4,
+            "id": "archive.md:007",
+            "heading": "Backup schedule",
+            "text": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "facts_in_context": [
+          "Friday at midnight",
+          "blue locker"
+        ],
+        "status": "false_refusal",
+        "facts_answered": [],
+        "draft_citations_supported": [
+          false,
+          true
+        ],
+        "draft": [
+          {
+            "answer": "The archive backup runs every Friday at midnight.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "answer": "Leave the transfer drive connected overnight.",
+            "paragraph": {
+              "filename": "archive.md",
+              "number": 7,
+              "heading": "Backup schedule",
+              "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+              "page": null
+            },
+            "quote": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "displayed": [],
+        "answer_seconds": 0.716
+      }
+    },
+    {
+      "case": "P12",
+      "question": "How much is the late fee for borrowed microphones?",
+      "expected": {},
+      "search_seconds": 3.9e-05,
+      "retrieved": {
+        "passages": [
+          {
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+          },
+          {
+            "id": "field.md:006",
+            "heading": "Remote line",
+            "text": "For the harbor parade, reserve the remote line through the engineering desk."
+          },
+          {
+            "id": "programming.md:003",
+            "heading": "Pitch meetings",
+            "text": "Producers hear ideas for new shows on the first Tuesday of each month."
+          }
+        ],
+        "sentences": [
+          {
+            "source": 1,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "id": "field.md:007",
+            "heading": "Microphone returns",
+            "text": "Coil each cable loosely before packing it."
+          }
+        ],
+        "facts_in_context": [],
+        "status": "correct_refusal",
+        "facts_answered": [],
+        "draft_citations_supported": [
+          false,
+          false
+        ],
+        "draft": [
+          {
+            "answer": "The late fee for borrowed microphones is $20.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "answer": "The late fee for borrowed microphones is $20.",
+            "paragraph": {
+              "filename": "field.md",
+              "number": 7,
+              "heading": "Microphone returns",
+              "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+              "page": null
+            },
+            "quote": "Coil each cable loosely before packing it."
+          }
+        ],
+        "displayed": [],
+        "answer_seconds": 0.865
+      },
+      "known": {
+        "passages": [],
+        "sentences": [],
+        "facts_in_context": [],
+        "status": "correct_refusal",
+        "facts_answered": [],
+        "draft_citations_supported": [],
+        "draft": [],
+        "displayed": [],
+        "answer_seconds": 0.0
+      }
+    }
+  ]
+}

@@ -139,6 +139,27 @@ The encoder uses the first 256 tokens, including special tokens, for each passag
 
 **Reranked** takes the first 20 passages from Combined in the selected file scope. The [cross-encoder](rerank.py) reads the question alongside each heading and passage. It sorts by its own score and keeps the Combined order for ties. Scores can be negative and are not probabilities. The model reads up to 512 tokens for each pair. Results still show the full original passage. Reranking cannot recover evidence outside that shortlist.
 
+## End-to-end answer evaluation
+
+Run `python evaluate_answers.py` with the local Qwen model installed and Ollama running. Use `--model llama3.2` to evaluate the other supported answer model. The command prints JSON for four fictional practice questions. For each question it runs the default drafting and verification steps twice: once with Keyword search results and once with only the passages named in the practice key. The known-evidence run preserves the rank order of shared passages.
+
+For the two-part microphone question, a complete answer needs both **Friday at midnight** from `archive.md:007` and **blue locker** from `field.md:007`. The report records the ranked passages, numbered sentences supplied to the model, proposed claims, copied-quote checks, and claims displayed after verification. A copied deadline can pass citation checks and still miss the requested location. The scorer checks these specific extractive phrases and their source IDs. It is a diagnostic for these cases, not a general judge of answer quality.
+
+The controls ask about the microphone deadline, the backup schedule, and a microphone late fee absent from the demo. For an absent fact, the known-evidence run supplies no sentences and skips the model. A service error is recorded separately and gives the command a nonzero exit code. Setup, keyword lookup, and answer timings are separate; the first answer request can include model startup.
+
+One paired run used Qwen `qwen2.5:0.5b` (model ID `a8b0c5157701`) with Ollama 0.40.26 on CPU. These four practice cases diagnose behavior and are too few to estimate general answer accuracy. [Recorded inputs, drafts, citations, and outcomes](benchmarks/practice-answers-qwen.json)
+
+| Practice question | Keyword results | Known evidence only |
+|---|---|---|
+| P11 · Backup time and microphone return location | False refusal | False refusal |
+| P03 · Backup time | Correct answer | Correct answer |
+| P01 · Microphone return deadline | False refusal | False refusal |
+| P12 · Microphone late fee | Correct refusal | Correct refusal (empty input) |
+
+On P11, Keywords ranked the microphone rule first and the backup rule second. Both runs sent the same numbered sentences. Qwen cited the microphone sentence for its backup-time claim and gave a drive-handling instruction as its other answer. Verification withheld the draft. On P12, Qwen proposed a $20 fee in the retrieved run, and verification withheld that unsupported claim.
+
+GitHub Actions runs the Windows/Python 3.12 locked base environment, lint, formatting, and the test suite on pushes and pull requests. Tests compare the practice report with the frozen baseline and exercise the paired answer evaluation with deterministic local fixtures. Optional real search-model tests report skips when their weights are absent. Live Ollama evaluation runs locally.
+
 ## Retrieval evaluation
 
 **[Reranking comparison](benchmarks/reranked.md)** · See where the second pass gained or lost evidence, how long searches took and how much memory each method used.
