@@ -105,11 +105,13 @@ def benchmark(split: str, method: str) -> dict:
         first = index.search(cases[0]["question"])
         cold = perf_counter_ns() - start
         expected = [first] + [index.search(case["question"]) for case in cases[1:]]
+        timed_identical = 0
         for _ in range(REPETITIONS):
-            for case in cases:
+            for case, reference in zip(cases, expected, strict=True):
                 start = perf_counter_ns()
-                index.search(case["question"])
+                hits = index.search(case["question"])
                 elapsed = perf_counter_ns() - start
+                timed_identical += hits == reference
                 timings[case["kind"]].append(elapsed)
 
     with open_index(method, paragraphs) as repeat:
@@ -130,6 +132,7 @@ def benchmark(split: str, method: str) -> dict:
     report = {
         "paragraphs": len(paragraphs),
         "identical": identical,
+        "timed_identical": timed_identical,
         "overall": summarize(rows),
         "by_kind": {
             kind: {

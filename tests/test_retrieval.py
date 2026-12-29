@@ -89,3 +89,23 @@ def test_literal_substring_in_single_field(index):
     assert not index.search("apple.*pie", "phrase")
     with pytest.raises(ValueError):
         index.search("apple", "other")
+
+
+@pytest.mark.parametrize("method", ["keyword", "phrase"])
+def test_scoped_search_does_not_visit_unrelated_passages(method):
+    index = Index(
+        [Paragraph("mine", 1, "", "apple"), Paragraph("other", 1, "", "apple")]
+    )
+
+    class ScopedAccess(dict):
+        def __getitem__(self, pid):
+            assert pid.startswith("mine:")
+            return super().__getitem__(pid)
+
+        def items(self):
+            pytest.fail("Scoped search scanned the whole collection")
+
+    index.paragraphs = ScopedAccess(index.paragraphs)
+    assert [
+        h.paragraph.filename for h in index.search("apple", method, filename="mine")
+    ] == ["mine"]

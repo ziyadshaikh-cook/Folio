@@ -59,6 +59,49 @@ def test_two_conflicting_values_and_repeated_claims():
     question = "Which room and key?"
     assert verify(question, [a, b], [first, first]) == [first]
     assert not verify(question, [a, b], [first, second])
+    assert not verify("Does the key open room 4 and room 7?", [a, b], [first, second])
+
+
+def test_two_room_assignments_need_distinct_subjects_in_the_question_and_quotes():
+    from refusal import verify
+
+    docs = [
+        Paragraph("a", 1, "Classes", "Monday classes meet in room 4."),
+        Paragraph("a", 2, "Classes", "Friday classes meet in room 7."),
+    ]
+    claims = [Claim(room, p, p.text) for room, p in zip(("room 4", "room 7"), docs)]
+    question = "Which rooms are used for Monday classes and Friday classes?"
+    assert verify(question, docs, claims) == claims
+    assert not verify(
+        "Which rooms are used for Monday classes and Monday classes?", docs, claims
+    )
+
+
+@pytest.mark.parametrize(
+    ("value", "fragment"),
+    [
+        ("2.5", "5"),
+        ("2.5", "2"),
+        ("-5", "5"),
+        ("+5", "5"),
+        ("−5", "5"),
+        ("1,250", "250"),
+        ("1,250", "1"),
+        ("1 250", "250"),
+        ("1\u202f250", "250"),
+        ("2e-5", "5"),
+        (".75", "75"),
+    ],
+)
+def test_measurements_must_match_complete_values(value, fragment):
+    from refusal import verify
+
+    p = Paragraph("a", 1, "", f"The cable length is {value} metres.")
+    q = "What is the cable length?"
+    partial = fragment + (" metres" if value.endswith(fragment) else "")
+    assert not verify(q, [p], [Claim(partial, p, p.text)])
+    whole = Claim(value + " metres", p, p.text)
+    assert verify(q, [p], [whole]) == [whole]
 
 
 def test_refusal_in_ui_keeps_evidence(monkeypatch):

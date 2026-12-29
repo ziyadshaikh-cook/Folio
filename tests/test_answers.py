@@ -66,6 +66,20 @@ def test_no_evidence_and_invalid_source(local_chat):
     assert draft("query", [Paragraph("a", 1, "", "text")]) == []
 
 
+def test_clipped_locker_number_is_never_offered_as_evidence(local_chat):
+    from answers import draft, sources
+    from refusal import verify
+
+    first = "x" * 972 + "."
+    text = first + " " + "The locker number is " + "123456789."
+    assert text.index("123456789") < 1000 < len(text)
+    p = Paragraph("a", 1, "Locker number", text)
+    question = "What is the locker number?"
+    assert sources(question, [p]) == [(p, first)]
+    local_chat.reply = [{"source": 2, "answer": "12345"}]
+    assert not verify(question, [p], draft(question, [p]))
+
+
 def test_correct_sentence_within_one_source(local_chat):
     from answers import Claim, draft
     from refusal import verify

@@ -2,7 +2,7 @@
 
 import re
 
-from answers import Claim, contains_answer, source_heading, sources
+from answers import NUMBER, Claim, contains_answer, source_heading, sources
 from retrieval import Paragraph, words
 
 REFUSAL = "not in the notes"
@@ -12,6 +12,24 @@ COMMON = words(
     "was were would will should must i my we our they you your it he his she her for "
     "of on in at by from to as and or this that there be with about"
 )
+
+
+def _distinct_parts(question: str, first: Claim, second: Claim) -> bool:
+    """Require separate question parts with a clue exclusive to each quote."""
+    excluded = COMMON | words(first.answer) | words(second.answer)
+    parts = [
+        words(part) - excluded
+        for part in re.split(r"\band\b|\?", question.lower())
+        if part.strip()
+    ]
+    first_terms, second_terms = words(first.quote), words(second.quote)
+    first_only = first_terms - second_terms
+    second_only = second_terms - first_terms
+    return any(
+        (left - right) & first_only and (right - left) & second_only
+        for left in parts
+        for right in parts
+    )
 
 
 def verify(
@@ -38,9 +56,14 @@ def verify(
         # Conflicting values for the same label (e.g. two different room
         # numbers) need a reader to resolve them.
         if any(ch.isdigit() for ch in answer):
-            label = re.sub(r"\d+", "#", answer)
-            if numeric_answers.setdefault(label, answer) != answer:
-                return []
+            label = NUMBER.sub("#", answer)
+            previous = numeric_answers.setdefault(label, [])
+            for other in previous:
+                if other.answer.strip().casefold() != answer and not _distinct_parts(
+                    question, other, claim
+                ):
+                    return []
+            previous.append(claim)
         evidence.update(CODE.findall(context.casefold()))
     if not set(CODE.findall(question.casefold())).issubset(evidence):
         return []

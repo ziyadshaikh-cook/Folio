@@ -9,6 +9,12 @@ from protection import evidence_text
 from retrieval import Paragraph
 
 MODEL = "qwen2.5:0.5b"
+NUMBER = re.compile(
+    r"[+\-−]?(?:\d+(?:[ \u00a0\u202f]\d{3}(?!\d))*(?:[.,]\d+)*|[.,]\d+)"
+    r"(?:e[+\-−]?\d+)?",
+    re.IGNORECASE,
+)
+SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+")
 SYSTEM = (
     "Answer the question using the numbered sentences. "
     "Return the shortest exact phrase that answers it, copied from one sentence. "
@@ -33,11 +39,13 @@ def source_heading(p: Paragraph) -> str:
 
 
 def contains_answer(quote: str, answer: str) -> bool:
-    """Match whole words, so a room number like 21 cannot match 210."""
-    return bool(
-        re.search(
-            r"(?<!\w)" + re.escape(answer.casefold()) + r"(?!\w)", quote.casefold()
-        )
+    """A copied phrase may start or end only at a whole word and numeric value."""
+    folded = quote.casefold()
+    matches = re.finditer(r"(?<!\w)" + re.escape(answer.casefold()) + r"(?!\w)", folded)
+    numbers = [n.span() for n in NUMBER.finditer(folded)]
+    return any(
+        not any(a < match.start() < b or a < match.end() < b for a, b in numbers)
+        for match in matches
     )
 
 
@@ -63,12 +71,15 @@ def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, s
     # On validation the small model confused similar distractors. Give it a
     # second result only for questions with a multipart cue.
     multipart = " and " in question.lower() or question.count("?") > 1
-    return [
-        (p, sentence)
-        for p in passages[: 2 if multipart else 1]
-        for sentence in re.split(r"(?<=[.!?])\s+", p.text[:1000].strip())
-        if evidence_text(sentence)
-    ]
+    refs = []
+    for p in passages[: 2 if multipart else 1]:
+        # One lookahead character distinguishes a real sentence end at the
+        # budget boundary from a clipped number, word or qualification.
+        sentences = SENTENCE_BREAK.split(p.text[:1001])
+        if len(p.text) > 1000:
+            sentences.pop()
+        refs.extend((p, s.strip()) for s in sentences if evidence_text(s.strip()))
+    return refs
 
 
 def chat(payload: dict) -> list:

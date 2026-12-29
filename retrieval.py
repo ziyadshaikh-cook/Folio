@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent
 DEMO = ROOT / "notes"
@@ -83,22 +84,34 @@ def read_note(file: Path) -> list[Paragraph]:
     ]
 
 
+class NoteRead(NamedTuple):
+    passages: list[Paragraph]
+    warning: str = ""
+    retry: bool = False
+
+
+def read_for_search(file: Path) -> NoteRead:
+    try:
+        return NoteRead(read_note(file))
+    except UnicodeDecodeError:
+        reason = "Save the file as UTF-8."
+    except OSError:
+        return NoteRead([], f"Skipped {file.name}. Check file access.", retry=True)
+    except ValueError as exc:
+        reason = str(exc)
+    return NoteRead([], f"Skipped {file.name}. {reason}")
+
+
 def load_notes(folder: Path, *, warnings: list[str] | None = None) -> list[Paragraph]:
     """Fail strictly for evaluation. The app can collect per-file warnings instead."""
+    if warnings is None:
+        return [p for file in note_files(folder) for p in read_note(file)]
     paragraphs = []
     for file in note_files(folder):
-        try:
-            paragraphs.extend(read_note(file))
-        except (OSError, ValueError) as exc:
-            if warnings is None:
-                raise
-            if isinstance(exc, UnicodeDecodeError):
-                reason = "Save the file as UTF-8."
-            elif isinstance(exc, OSError):
-                reason = "Check file access."
-            else:
-                reason = str(exc)
-            warnings.append(f"Skipped {file.name}. {reason}")
+        result = read_for_search(file)
+        paragraphs.extend(result.passages)
+        if result.warning:
+            warnings.append(result.warning)
     return paragraphs
 
 
@@ -106,7 +119,9 @@ class Index:
     def __init__(self, paragraphs: Iterable[Paragraph]):
         self.paragraphs = {p.id: p for p in paragraphs}
         self.postings: dict[str, set[str]] = defaultdict(set)
+        self.by_file: dict[str, set[str]] = defaultdict(set)
         for pid, paragraph in self.paragraphs.items():
+            self.by_file[paragraph.filename].add(pid)
             for word in words(paragraph.heading) | words(paragraph.text):
                 self.postings[word].add(pid)
 
@@ -118,12 +133,15 @@ class Index:
             return []
 
         scores: Counter[str] = Counter()
+        scope = self.by_file.get(filename, set()) if filename is not None else None
         if method == "keyword":
             for term in terms:
-                scores.update(self.postings.get(term, ()))
+                postings = self.postings.get(term, set())
+                scores.update(postings if scope is None else scope & postings)
         elif method == "phrase":
             phrase = query.strip().lower()
-            for pid, paragraph in self.paragraphs.items():
+            for pid in self.paragraphs if scope is None else scope:
+                paragraph = self.paragraphs[pid]
                 if (
                     phrase in paragraph.heading.lower()
                     or phrase in paragraph.text.lower()
@@ -132,10 +150,5 @@ class Index:
         else:
             raise ValueError("Unknown search method")
 
-        candidates = (
-            pid
-            for pid in scores
-            if filename is None or self.paragraphs[pid].filename == filename
-        )
-        ranked = sorted(candidates, key=lambda pid: (-scores[pid], pid))
+        ranked = sorted(scores, key=lambda pid: (-scores[pid], pid))
         return [Hit(self.paragraphs[pid], scores[pid]) for pid in ranked[:TOP_K]]

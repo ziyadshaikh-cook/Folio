@@ -23,6 +23,7 @@ from retrieval import (
     Paragraph,
     load_notes,
     note_files,
+    read_for_search,
     words,
 )
 
@@ -139,7 +140,7 @@ def search_controls(demo: bool) -> tuple[str, str]:
             key=f"question_{key}",
             max_chars=500,
         )
-        st.form_submit_button("Search", type="primary")
+        st.form_submit_button("Search", type="primary", key="submit_search")
 
     with st.container(horizontal=True, key="options", vertical_alignment="center"):
         mode = st.segmented_control(
@@ -155,6 +156,7 @@ def search_controls(demo: bool) -> tuple[str, str]:
 
 
 def clear_private_indexes() -> None:
+    st.session_state.pop("private_files", None)
     st.session_state.pop("private_embeddings", None)
     st.session_state.pop("private_index", None)
     cached = st.session_state.pop("private_bm25", None)
@@ -203,19 +205,30 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
         clear_private_indexes()
         return Index(load_notes(DEMO)), []
 
-    signature = []
+    previous = st.session_state.get("private_files", {})
+    current = {}
     for file in note_files(PRIVATE):
-        stat = file.stat()
-        signature.append((file.name, stat.st_size, stat.st_mtime_ns))
+        try:
+            stat = file.stat()
+            stamp = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+        except OSError:
+            stamp = None
+        entry = previous.get(file.name)
+        if stamp is None or entry is None or entry[0] != stamp or entry[1].retry:
+            with st.spinner("Reading your notes on this computer…"):
+                entry = (stamp, read_for_search(file))
+        current[file.name] = entry
     cached = st.session_state.get("private_index")
-    if cached is None or cached[0] != signature:
+    if cached is None or current != previous:
         clear_private_indexes()
-        warnings: list[str] = []
-        with st.spinner("Reading your notes on this computer…"):
-            index = Index(load_notes(PRIVATE, warnings=warnings))
-        cached = (signature, index, warnings)
+        reads = [result for _, result in current.values()]
+        cached = (
+            Index(p for result in reads for p in result.passages),
+            [result.warning for result in reads if result.warning],
+        )
+        st.session_state.private_files = current
         st.session_state.private_index = cached
-    return cached[1], cached[2]
+    return cached
 
 
 def show_answer(query: str, passages: list[Paragraph], index=None) -> None:
@@ -290,6 +303,10 @@ def main() -> None:
             label_visibility="collapsed",
             width=200,
         )
+        if collection == "My notes":
+            st.button(
+                "Reload notes", key="reload_notes", on_click=clear_private_indexes
+            )
 
     demo = collection == "Harborlight Radio"
     try:
