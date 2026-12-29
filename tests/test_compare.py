@@ -102,6 +102,23 @@ def test_nearest_rank_p95_in_milliseconds():
     assert result == {"samples": 20, "median": 10.5, "p95": 19}
 
 
+def test_timed_repetitions_checked_separately_from_rebuild(monkeypatch):
+    from retrieval import Index
+
+    original = Index.search
+
+    def intermittent(index, query):
+        index.calls = getattr(index, "calls", 0) + 1
+        hits = original(index, query)
+        return [] if index.calls == 15 else hits
+
+    monkeypatch.setattr(Index, "search", intermittent)
+    result = benchmark("practice", "keyword")
+    assert result["identical"] == 14
+    assert result["timed_identical"] == 69
+    assert result["timing_ms"]["samples"] == 70
+
+
 def test_cli_selects_only_requested_split_and_method(monkeypatch, capsys):
     monkeypatch.setattr(
         sys, "argv", ["compare.py", "--split", "validation", "--method", "keyword"]

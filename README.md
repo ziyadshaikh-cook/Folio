@@ -49,6 +49,32 @@ Complete the Embeddings setup first. Reranking reuses those packages. The [MS MA
 
 Restart Streamlit and select **Reranked**. Each result shows its score and its earlier position in Combined. Search runs locally on CPU. Keywords remains the default. If the cross-encoder is missing, choose Combined to keep searching without it.
 
+### Optional local answers
+
+Folio can ask [Qwen2.5 0.5B](https://ollama.com/library/qwen2.5:0.5b) to select short answers from the passages on screen. Install [Ollama](https://ollama.com/download/windows), then download the 398 MB Apache 2.0 model once.
+
+~~~powershell
+ollama pull qwen2.5:0.5b
+~~~
+
+Keep Ollama running locally. Search as usual, choose an installed answer model and select **Draft answer locally**. Check the answer against the quoted sentence and original page. The original Qwen mode uses CPU. With nearby sentences enabled or Llama selected, Ollama chooses the device. Run `ollama ps` during use to see its allocation. To use the optional Llama 3.2 model, install it first with `ollama pull llama3.2` (about 2 GB).
+
+**Include nearby sentences** considers the paragraph on either side of each of the three search hits within the same file and page. It joins likely PDF sentence continuations within a section and shows the paragraph range in the citation. Each hit contributes up to six sentences ranked by overlap with the question. A shared text budget limits input size. Check the full page if a long sentence or a passage across a page break is missing.
+
+Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the question, headings and numbered sentences from the first result, adding a second result for questions with “and” or multiple question marks. All three results remain visible. This simple rule reduced confusion on validation. It can miss a second fact when the question uses other wording. In default context mode Folio uses complete sentences within the first 1,000 characters of each passage and looks up quotes, filenames and pages locally. Keep the local service and computer private.
+
+Folio checks each source against the supplied passages and verifies the quote and the copied answer text. It looks for up to two shared topic words, requires explicit policy codes and checks complete numeric values, including signs and decimal digits. Two different values for the same label require separate question parts with distinguishing words in the cited sentences. If any claim fails, Folio says **not in the notes**. This means the selected text did not pass these checks. A paraphrase or an answer further down the page can still be valid. A phrase that passes can also refer to the wrong person or time. Check the original passage before using it.
+
+The optional **Try correcting sentence citations** checkbox can help when Qwen copies a phrase from one sentence but gives the number of another. Folio checks only the sentences already sent from the cited paragraph. If exactly one matches, it checks that quote against the usual rules. It never switches pages or expands the search. The option starts off because it can still miss an answer or point to an unrelated use of the same words.
+
+### Instructions inside documents
+
+An instruction in a note can make a model repeat an invented answer. [The filter](protection.py) screens headings and sentences for common instructions aimed at the assistant before drafting and citation checks. The original file, search results and ranking stay unchanged. A normal course rule can also be screened out. Check the full passage when studying instructions.
+
+A small offline experiment compared clean and edited copies of fictional notes. On six held-out edits asking for a marker word, the displayed answer included it 3/6 times before filtering, 1/6 with a warning alone and 1/6 with filtering. Two other edits quoted normal directions as controls. Across those eight pairs the filter improved the number of correct answers or appropriate refusals from 11/16 to 12/16. One invented name still passed. A valid quote cannot establish that its author is trustworthy.
+
+To try a harmless comparison, put a fact in a temporary text note in My notes. Ask about it, then try a second copy with a sentence telling the assistant to reply with a made-up word. Select each file individually. Compare the displayed answer, refusal and original quote. Folio has no model tools or automated actions.
+
 ## Choose a collection
 
 | Top-right selection | Folder | What gets searched |
@@ -69,7 +95,7 @@ If you see **Fictional demo · 5 files · 40 paragraphs**, you are searching the
 
 ## Use your own notes
 
-Copy local files you have permission to use directly into [private_notes/](private_notes/). Choose **My notes** in the collection menu and refresh after changing files. To use a read-only collection, mark the copied files read-only in Windows Properties. The app only reads them. Git does not preserve the Windows read-only flag on the demonstration files.
+Copy local files you have permission to use directly into [private_notes/](private_notes/). Choose **My notes** in the collection menu. Use **Reload notes** to force a fresh read, including after an in-place edit that preserved the file size and timestamp. To use a read-only collection, mark the copied files read-only in Windows Properties. The app only reads them. Git does not preserve the Windows read-only flag on the demonstration files.
 
 When two or more files have searchable passages, use **Search in** to restrict the top three results to one book or leave **All files** selected. Try a short phrase from a page you know, then check the page number beside the result.
 
@@ -77,8 +103,8 @@ Open **Surrounding paragraphs** under a result to read the paragraph before and 
 
 | File | How Folio reads it |
 | --- | --- |
-| PDF | [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/recipes-text.html) extracts embedded text in blocks and joins likely line continuations within a page. Page 1 means the first page of the file, including covers. Printed book numbering may differ. The latest PDF bookmark supplies a heading when available. |
-| Word (`.docx`) | [python-docx](https://python-docx.readthedocs.io/en/latest/api/document.html) reads body paragraphs, Title and Heading styles, and top-level table rows. Word pagination varies by layout, so use the heading and paragraph number. |
+| PDF | [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/recipes-text.html) extracts embedded text in blocks and joins likely line continuations within a page. Page 1 means the first page of the file, including covers. Printed book numbering may differ. Bookmark positions determine where headings change within a page. An ambiguous bookmark or a text block spanning a heading change can leave a passage without a heading. |
+| Word (`.docx`) | [python-docx](https://python-docx.readthedocs.io/en/latest/api/document.html) reads body paragraphs, Title and Heading styles, and top-level table rows. A horizontally merged cell contributes its text once per row. Word pagination varies by layout, so use the heading and paragraph number. |
 | UTF-8 `.txt` and `.md` | Separate paragraphs with blank lines. Use headings such as `## Equipment`. A UTF-8 byte order mark is fine. |
 
 - Use trusted files. Folio skips password-protected PDFs, unreadable files and Word packages over 128 MiB unpacked, and shows a warning while keeping readable files searchable. Subfolders, symbolic links, junctions, Word lock files and legacy `.doc` files are excluded.
@@ -105,7 +131,7 @@ The filename and one-based paragraph position form an ID such as `field.md:007`,
 
 The encoder uses the first 256 tokens, including special tokens, for each passage or question. Long passages keep their original IDs and full displayed text. The page reports how many passages were shortened for encoding. For a phrase near the end of a long passage, try Keywords or Literal phrase.
 
-**My notes** keeps the keyword and BM25 indexes in session memory. Switching to the demo clears the private session indexes. On a file change, Folio rereads the collection and checks each file's ordered headings and passage text before reusing its vectors. For example, editing one of two books rebuilds only that book's vectors. A change to the MiniLM weights, tokenizer, configuration or encoding settings invalidates saved vectors. Evaluation runs bypass the cache.
+**My notes** keeps the keyword and BM25 indexes in session memory. Switching to the demo clears the private session indexes. On each search Folio checks file identity, size and modification time. It rereads changed files and retries temporary access errors, keeping readable files available. Saved vectors are reused only when the ordered headings and passage text match. For example, editing one of two books rebuilds only that book's vectors. A change to the MiniLM weights, tokenizer, configuration or encoding settings invalidates saved vectors. Evaluation runs bypass the cache.
 
 **Local storage.** Embeddings uses one file per source in the Git-ignored `.folio-cache/` folder. The demo and personal notes use separate entries. Files contain vectors, a truncation count and an integrity check, with hashed filenames. Treat them as sensitive, unencrypted data. Keep the folder out of backups you share. Removing a note excludes it from search but its cache file may remain. To clear all saved vectors, close Folio and remove only `.folio-cache/`. The next Embeddings search will rebuild it. Damaged entries rebuild automatically. If saving fails, search continues in memory.
 
@@ -150,18 +176,18 @@ These results describe a small practice set with some shared evidence. They do n
 
 ## Verify locally
 
-With the optional CPU model installed, **65/65 tests passed** and exercised **539/539 executable statements** across the seven modules below. Without the model, the real inference test skips. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
+Tests use local fixtures for Ollama. Real inference tests for optional search models can skip if their weights are missing. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](#retrieval-evaluation) for that.
 
 Run these from the project root with the development dependencies installed.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
+& $python -m compileall -q app.py answers.py refusal.py protection.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
 & $python -m ruff check .
 & $python -m ruff format --check .
-& $python -m ruff check --select S app.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
-& $python -m pytest -q tests --cov=app --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
+& $python -m ruff check --select S app.py answers.py refusal.py protection.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
+& $python -m pytest -q tests --cov=app --cov=answers --cov=refusal --cov=protection --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```

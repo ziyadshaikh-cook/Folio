@@ -10,6 +10,9 @@ Run the [verification commands](../README.md#verify-locally) from the repository
 | [test_bm25.py](../tests/test_bm25.py) | Ranking, code-like queries, accented words, SQLite operators, empty results and file scope |
 | [test_combined.py](../tests/test_combined.py) | Rank arithmetic, tie order, shortlist depth, file scope and results found by only one method |
 | [test_rerank.py](../tests/test_rerank.py) | Combined shortlist, pair scoring, ties, missing model behavior, UI and optional offline CPU inference |
+| [test_refusal.py](../tests/test_refusal.py) | Quote and document checks, topic words, policy codes, conflicting numbers and the refusal message |
+| [test_protection.py](../tests/test_protection.py) | Mixed facts and model instructions, quoted study rules, heading screening and display of original citations |
+| [test_answers.py](../tests/test_answers.py) | Local-only requests, invalid replies, source binding, opt-in behavior and service outages |
 | [test_embeddings.py](../tests/test_embeddings.py) | Stable cosine ranks, file scope, cache reuse and recovery, model changes, missing models and optional CPU inference with network connections blocked |
 | [test_documents.py](../tests/test_documents.py) | PDF pages and bookmarks, same-page context in all four search modes, Word headings and tables, skipped files, session caching and collection isolation |
 | [test_app.py](../tests/test_app.py) | Switching methods, private file updates, escaped text, missing FTS5 support and empty collections |

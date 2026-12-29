@@ -63,7 +63,7 @@ def test_result_context_stays_on_page_and_in_file(
     app.selectbox[1].select("Trees.pdf").run()
     app.segmented_control[0].set_value(method)
     app.text_input[0].set_value("Oak")
-    app.button[0].click().run()
+    app.button(key="submit_search").click().run()
     assert not app.exception
     assert len(app.expander) == 3
     assert [e.label for e in app.expander] == [
@@ -89,7 +89,7 @@ def test_no_context_control_for_single_paragraph_page(tmp_path, monkeypatch):
     app = AppTest.from_file("../app.py", default_timeout=15).run()
     app.selectbox[0].select("My notes").run()
     app.text_input[0].set_value("emerge")
-    app.button[0].click().run()
+    app.button(key="submit_search").click().run()
     assert not app.exception and not app.expander
     assert any("Page 3" in item.proto.body for item in app.get("html"))
 
@@ -107,6 +107,47 @@ def test_pdf_continuation_and_separate_columns(tmp_path):
         "Independent column",
     ]
     assert rows[0].heading == ""
+
+
+@pytest.mark.parametrize("rotation", [0, 90])
+def test_same_page_bookmarks_apply_only_to_their_sections(tmp_path, rotation):
+    with pymupdf.open() as book:
+        page = book.new_page()
+        for y, text in [
+            (50, "Preface."),
+            (90, "Apples grow in orchards."),
+            (430, "Whales live at sea."),
+        ]:
+            page.insert_text((60, y), text)
+        book.new_page().insert_text((60, 70), "Dolphins surface.")
+        book.set_toc([[1, "Fruit", 1, 72], [1, "Marine mammals", 1, 400]])
+        book[0].set_rotation(rotation)
+        book.save(tmp_path / "chapters.pdf")
+    rows = load_notes(tmp_path)
+    assert [p.heading for p in rows] == [
+        "",
+        "Fruit",
+        "Marine mammals",
+        "Marine mammals",
+    ]
+    assert [h.paragraph for h in Index(rows).search("marine mammals")] == rows[2:]
+
+
+def test_coincident_pdf_bookmarks_do_not_guess_a_section(tmp_path):
+    with pymupdf.open() as book:
+        book.new_page().insert_text((60, 90), "Some text.")
+        book.set_toc([[1, "Fruit", 1, 72], [1, "Marine mammals", 1, 72]])
+        book.save(tmp_path / "chapters.pdf")
+    assert load_notes(tmp_path)[0].heading == ""
+
+
+def test_merged_word_cell_is_read_once_and_separate_equal_cells_are_kept(tmp_path):
+    book = Document()
+    table = book.add_table(rows=2, cols=2)
+    table.cell(0, 0).merge(table.cell(0, 1)).text = "Measurements"
+    table.cell(1, 0).text = table.cell(1, 1).text = "metres"
+    book.save(tmp_path / "table.docx")
+    assert [p.text for p in load_notes(tmp_path)] == ["Measurements", "metres | metres"]
 
 
 def test_docx_headings_tables_and_mixed_notes(tmp_path):
@@ -144,6 +185,21 @@ def test_skip_unreadable_documents_with_clear_warnings(tmp_path):
     assert all(str(tmp_path) not in warning for warning in warnings)
 
 
+def test_locked_pdf_is_retryable_after_windows_writer_closes(tmp_path):
+    winapi = pytest.importorskip("_winapi")
+    path = tmp_path / "locked.pdf"
+    make_pdf(path)
+    handle = winapi.CreateFile(
+        str(path), winapi.GENERIC_READ, 0, 0, winapi.OPEN_EXISTING, 0, 0
+    )
+    try:
+        result = retrieval.read_for_search(path)
+        assert result.retry and not result.passages
+    finally:
+        winapi.CloseHandle(handle)
+    assert retrieval.read_for_search(path).passages
+
+
 @pytest.mark.parametrize("method", ["Keywords", "BM25"])
 def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch, method):
     monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
@@ -164,7 +220,7 @@ def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch, meth
     app.selectbox[1].select("Trees.pdf").run()
     app.segmented_control[0].set_value(method).run()
     app.text_input[0].set_value("maples")
-    app.button[0].click().run()
+    app.button(key="submit_search").click().run()
     assert not app.exception
     html = " ".join(e.proto.body for e in app.get("html"))
     assert "Page 2" in html and "Silver" in html and "other.txt" not in html
@@ -173,7 +229,7 @@ def test_book_filter_page_citation_and_session_cache(tmp_path, monkeypatch, meth
     app.run()
     assert not app.exception
     assert "Silver" not in " ".join(e.proto.body for e in app.get("html"))
-    assert len(reads) > 2
+    assert len(reads) == 2  # Removing a book does not reread the remaining file.
 
 
 def test_reject_renamed_non_pdf(tmp_path):
@@ -241,7 +297,7 @@ def test_same_book_in_both_folders_is_searchable_only_in_my_notes(
     for collection in ["Harborlight Radio", "My notes", "Harborlight Radio"]:
         app.selectbox[0].select(collection).run()
         app.text_input[0].set_value("maples")
-        app.button[0].click().run()
+        app.button(key="submit_search").click().run()
         assert not app.exception
         html = " ".join(e.proto.body for e in app.get("html"))
         if collection == "My notes":

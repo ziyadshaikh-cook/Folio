@@ -7,9 +7,11 @@ from html import escape
 
 import streamlit as st
 
+from answers import AnswerError, draft
 from bm25 import BM25Hit, BM25Index
 from combined import DEPTH, CombinedHit, CombinedIndex
 from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
+from refusal import REFUSAL, verify
 from rerank import RerankedHit, RerankedIndex, RerankError
 from retrieval import (
     DEMO,
@@ -21,6 +23,7 @@ from retrieval import (
     Paragraph,
     load_notes,
     note_files,
+    read_for_search,
     words,
 )
 
@@ -137,7 +140,7 @@ def search_controls(demo: bool) -> tuple[str, str]:
             key=f"question_{key}",
             max_chars=500,
         )
-        st.form_submit_button("Search", type="primary")
+        st.form_submit_button("Search", type="primary", key="submit_search")
 
     with st.container(horizontal=True, key="options", vertical_alignment="center"):
         mode = st.segmented_control(
@@ -153,6 +156,7 @@ def search_controls(demo: bool) -> tuple[str, str]:
 
 
 def clear_private_indexes() -> None:
+    st.session_state.pop("private_files", None)
     st.session_state.pop("private_embeddings", None)
     st.session_state.pop("private_index", None)
     cached = st.session_state.pop("private_bm25", None)
@@ -201,19 +205,83 @@ def collection_index(demo: bool) -> tuple[Index, list[str]]:
         clear_private_indexes()
         return Index(load_notes(DEMO)), []
 
-    signature = []
+    previous = st.session_state.get("private_files", {})
+    current = {}
     for file in note_files(PRIVATE):
-        stat = file.stat()
-        signature.append((file.name, stat.st_size, stat.st_mtime_ns))
+        try:
+            stat = file.stat()
+            stamp = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+        except OSError:
+            stamp = None
+        entry = previous.get(file.name)
+        if stamp is None or entry is None or entry[0] != stamp or entry[1].retry:
+            with st.spinner("Reading your notes on this computer…"):
+                entry = (stamp, read_for_search(file))
+        current[file.name] = entry
     cached = st.session_state.get("private_index")
-    if cached is None or cached[0] != signature:
+    if cached is None or current != previous:
         clear_private_indexes()
-        warnings: list[str] = []
-        with st.spinner("Reading your notes on this computer…"):
-            index = Index(load_notes(PRIVATE, warnings=warnings))
-        cached = (signature, index, warnings)
+        reads = [result for _, result in current.values()]
+        cached = (
+            Index(p for result in reads for p in result.passages),
+            [result.warning for result in reads if result.warning],
+        )
+        st.session_state.private_files = current
         st.session_state.private_index = cached
-    return cached[1], cached[2]
+    return cached
+
+
+def show_answer(query: str, passages: list[Paragraph], index=None) -> None:
+    repair = st.checkbox(
+        "Try correcting sentence citations",
+        help="If the cited sentence lacks the answer, look for one exact match "
+        "in the same paragraph. Check the quote before relying on it.",
+    )
+    expanded = index is not None and st.checkbox("Include nearby sentences")
+    model = st.radio("Answer model", ["qwen2.5:0.5b", "llama3.2"], horizontal=True)
+    if not st.button("Draft answer locally", key="local_answer"):
+        return
+    from answer_context import window_sources
+
+    refs = window_sources(query, passages, index) if expanded else None
+    try:
+        with st.spinner("Reading these passages locally…"):
+            claims = verify(
+                query,
+                passages,
+                draft(
+                    query,
+                    passages,
+                    repair=repair,
+                    refs=refs,
+                    model=model,
+                    auto_device=bool(expanded or model == "llama3.2"),
+                ),
+                refs=refs,
+            )
+    except AnswerError:
+        st.warning(
+            f"Check that Ollama is running with {model} installed. Your search results are still available."
+        )
+        return
+    if not claims:
+        st.info(REFUSAL)
+        st.caption(
+            "Folio could not verify an answer in these results. Check the passages below."
+        )
+        return
+    st.subheader("Draft answer")
+    st.caption(
+        "Check the original passage. A quote can be incomplete or contain "
+        "instructions that misled the model."
+    )
+    for claim in claims:
+        p = claim.paragraph
+        st.text(claim.answer)
+        location = f" · Page {p.page}" if p.page else ""
+        end = f"–{p.end_number:03d}" if hasattr(p, "end_number") else ""
+        st.text(f"{p.filename}{location} · ¶ {p.number:03d}{end}")
+        st.text(f"“{claim.quote}”")
 
 
 def main() -> None:
@@ -235,6 +303,10 @@ def main() -> None:
             label_visibility="collapsed",
             width=200,
         )
+        if collection == "My notes":
+            st.button(
+                "Reload notes", key="reload_notes", on_click=clear_private_indexes
+            )
 
     demo = collection == "Harborlight Radio"
     try:
@@ -324,6 +396,7 @@ def main() -> None:
         )
         return
 
+    show_answer(query, [hit.paragraph for hit in results], index.paragraphs)
     st.html(f"""
       <div class="results">
         <h2>Top passages <span>{len(results)}</span></h2>
