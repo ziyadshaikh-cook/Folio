@@ -41,4 +41,6 @@ Copy the run to another simple name under the same directory for each reviewer. 
 
 Count independently supported displayed claims in supported_claims. Use 0 when an answer has no support. A deadline does not answer a location question. Then look up the matching ID and mode in report.json and choose the earliest observed failure from `retrieval`, `ranking`, `context_selection`, `generation`, `citation_verification`, `infrastructure`, `none` or `unknown`. Leave decision null for unreviewed rows. The grader validates row identity and reports pending counts separately. Human rates use reviewed rows only.
 
+The grader rejects decisions inconsistent with the observed response, including credit for a refusal as a correct answer. Correct, partial, incorrect and false-refusal rates use reviewed answerable cases. Correct refusals use reviewed absent cases. Unsupported, unknown and error rates cover all reviewed cases. Claim support uses reviewed displayed claims only.
+
 **Final evaluation is pending separate authorization.** Freeze versions, decision rules, comparisons and review procedure before requesting it. If subsequent changes use the result, obtain fresh holdout data.

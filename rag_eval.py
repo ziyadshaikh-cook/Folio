@@ -299,21 +299,51 @@ def grade(report, reviews):
             continue
         if row["decision"] not in DECISIONS or row["failure"] not in FAILURES:
             raise ValueError("Unknown decision or failure.")
+        if row["actual"] is None:
+            allowed = {"error", "unknown"}
+        elif row["actual"] == REFUSAL:
+            allowed = {
+                "false_refusal" if row["evidence"] else "correct_refusal",
+                "unknown",
+            }
+        elif row["evidence"]:
+            allowed = {"correct", "partial", "incorrect", "unsupported", "unknown"}
+        else:
+            allowed = {"unsupported", "unknown"}
+        if row["decision"] not in allowed:
+            raise ValueError(
+                "Decision conflicts with the displayed response or answerability."
+            )
         k = row["supported_claims"]
         if row["citations"] and (
             type(k) is not int or not 0 <= k <= len(row["citations"])
         ):
             raise ValueError("Count supported claims for each answer.")
+        if row["decision"] == "correct" and k != len(row["citations"]):
+            raise ValueError("A correct answer requires support for all claims.")
     scores = {}
     for mode in ARMS:
         done = [r for r in reviews if r["mode"] == mode and r["decision"]]
+        answerable = sum(bool(r["evidence"]) for r in done)
+        denominators = {
+            "correct_refusal": len(done) - answerable,
+            **{
+                k: answerable
+                for k in ("correct", "partial", "incorrect", "false_refusal")
+            },
+        }
         claims = sum(len(r["citations"]) for r in done)
         supported = sum(r["supported_claims"] for r in done if r["citations"])
         scores[mode] = {
             "reviewed": len(done),
+            "reviewed_answerable": answerable,
+            "reviewed_absent": len(done) - answerable,
             "pending": len(report["rows"]) - len(done),
             **{
-                k: rate(sum(r["decision"] == k for r in done), len(done))
+                k: rate(
+                    sum(r["decision"] == k for r in done),
+                    denominators.get(k, len(done)),
+                )
                 if done
                 else None
                 for k in DECISIONS
