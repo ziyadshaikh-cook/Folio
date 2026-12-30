@@ -1,0 +1,24 @@
+# One-time optional CPU build. The two existing model directories stay on the host.
+x-models: &models
+  image: ${FOLIO_MODEL_IMAGE:-folio-local:models}
+  volumes:
+    - type: bind
+      source: ${FOLIO_MODELS_DIR:-./.models}
+      target: /app/.models
+      read_only: true
+      bind:
+        create_host_path: false
+    - type: volume
+      source: vectors
+      target: /app/.folio-cache
+
+services:
+  app:
+    <<: *models
+    build:
+      target: models
+  api:
+    <<: *models
+
+volumes:
+  vectors:

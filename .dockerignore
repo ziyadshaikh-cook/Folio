@@ -14,6 +14,8 @@
 !rerank.py
 !retrieval.py
 !rewriting.py
+!pipeline.py
+!service.py
 !style.css
 !.streamlit/
 .streamlit/**

@@ -2,29 +2,25 @@
 
 import sqlite3
 from base64 import b64encode
-from contextlib import closing, nullcontext
 from html import escape
 
 import streamlit as st
 
+import pipeline
 import rewriting
-from answers import AnswerError, draft
-from bm25 import BM25Hit, BM25Index
-from combined import DEPTH, CombinedHit, CombinedIndex
-from embeddings import MAX_TOKENS, EmbeddingHit, EmbeddingIndex, model_key
-from refusal import REFUSAL, verify
-from rerank import RerankedHit, RerankedIndex, RerankError
+import service
+from answers import draft
+from bm25 import BM25Hit
+from combined import DEPTH, CombinedHit
+from embeddings import MAX_TOKENS, EmbeddingHit
+from refusal import REFUSAL
+from rerank import RerankedHit, RerankError
 from retrieval import (
-    DEMO,
-    PRIVATE,
     ROOT,
     TOKEN,
     Hit,
     Index,
     Paragraph,
-    load_notes,
-    note_files,
-    read_for_search,
     words,
 )
 
@@ -160,79 +156,11 @@ def search_controls(demo: bool) -> tuple[str, str]:
 
 
 def clear_private_indexes() -> None:
-    st.session_state.pop("private_files", None)
-    st.session_state.pop("private_embeddings", None)
-    st.session_state.pop("private_index", None)
-    cached = st.session_state.pop("private_bm25", None)
-    if cached is not None:
-        cached.close()
-
-
-def bm25_index(index: Index, demo: bool):
-    if demo:
-        return closing(BM25Index(index.paragraphs.values()))
-    if "private_bm25" not in st.session_state:
-        st.session_state.private_bm25 = BM25Index(index.paragraphs.values())
-    return nullcontext(st.session_state.private_bm25)
-
-
-def embedding_index(index: Index, demo: bool) -> EmbeddingIndex:
-    key = "demo_embeddings" if demo else "private_embeddings"
-    cached = st.session_state.get(key)
-    if (
-        cached is None
-        or cached.model_key != model_key()
-        or (
-            demo
-            and cached.paragraphs
-            != sorted(index.paragraphs.values(), key=lambda p: p.id)
-        )
-    ):
-        with st.spinner("Loading saved embeddings and encoding new or changed files…"):
-            cached = EmbeddingIndex(
-                index.paragraphs.values(), cache_scope="demo" if demo else "private"
-            )
-        st.session_state[key] = cached
-    if cached.cache_error:
-        st.caption("Some embeddings could not be saved locally. Search still works.")
-    if cached.truncated:
-        st.caption(
-            f"Passages longer than {MAX_TOKENS} tokens: {cached.truncated}. "
-            "MiniLM searched the beginning of each. Results show the full text."
-        )
-    return cached
+    service.clear_private(st.session_state)
 
 
 def collection_index(demo: bool) -> tuple[Index, list[str]]:
-    """Keep private documents only in this session, until files or collection change."""
-    if demo:
-        clear_private_indexes()
-        return Index(load_notes(DEMO)), []
-
-    previous = st.session_state.get("private_files", {})
-    current = {}
-    for file in note_files(PRIVATE):
-        try:
-            stat = file.stat()
-            stamp = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
-        except OSError:
-            stamp = None
-        entry = previous.get(file.name)
-        if stamp is None or entry is None or entry[0] != stamp or entry[1].retry:
-            with st.spinner("Reading your notes on this computer…"):
-                entry = (stamp, read_for_search(file))
-        current[file.name] = entry
-    cached = st.session_state.get("private_index")
-    if cached is None or current != previous:
-        clear_private_indexes()
-        reads = [result for _, result in current.values()]
-        cached = (
-            Index(p for result in reads for p in result.passages),
-            [result.warning for result in reads if result.warning],
-        )
-        st.session_state.private_files = current
-        st.session_state.private_index = cached
-    return cached
+    return service.collection(demo, state=st.session_state)
 
 
 def show_answer(query: str, passages: list[Paragraph], index=None) -> None:
@@ -245,25 +173,18 @@ def show_answer(query: str, passages: list[Paragraph], index=None) -> None:
     model = st.radio("Answer model", ["qwen2.5:0.5b", "llama3.2"], horizontal=True)
     if not st.button("Draft answer locally", key="local_answer"):
         return
-    from answer_context import window_sources
-
-    refs = window_sources(query, passages, index) if expanded else None
-    try:
-        with st.spinner("Reading these passages locally…"):
-            claims = verify(
-                query,
-                passages,
-                draft(
-                    query,
-                    passages,
-                    repair=repair,
-                    refs=refs,
-                    model=model,
-                    auto_device=bool(expanded or model == "llama3.2"),
-                ),
-                refs=refs,
-            )
-    except AnswerError:
+    with st.spinner("Reading these passages locally…"):
+        response = pipeline.answer(
+            query,
+            passages,
+            index,
+            repair=repair,
+            nearby=expanded,
+            model=model,
+            generate=draft,
+        )
+    claims = response.displayed
+    if response.error:
         st.warning(
             f"Check that Ollama is running with {model} installed. Your search results are still available."
         )
@@ -367,11 +288,6 @@ def main() -> None:
         help="Optional local Qwen search. Answers always use your original question.",
     )
 
-    def run(engine):
-        return rewriting.search(
-            engine, query, modes[choice], filename=filename, method=method
-        )
-
     if not words(query) or len(query) > 500:
         st.html(
             '<p class="empty">Enter a word or question of up to 500 characters.</p>'
@@ -379,19 +295,27 @@ def main() -> None:
         return
 
     try:
-        if method in {"bm25", "combined", "reranked"}:
-            with bm25_index(index, demo) as bm25:
-                search = bm25
-                if method != "bm25":
-                    combined = CombinedIndex(bm25, embedding_index(index, demo))
-                    search = (
-                        RerankedIndex(combined) if method == "reranked" else combined
-                    )
-                result = run(search)
-        elif method == "embeddings":
-            result = run(embedding_index(index, demo))
-        else:
-            result = run(index)
+        result = service.search(
+            index,
+            demo,
+            query,
+            method,
+            filename=filename,
+            state=st.session_state,
+            mode=modes[choice],
+        )
+        if method in {"embeddings", "combined", "reranked"}:
+            dense = st.session_state[
+                "demo_embeddings" if demo else "private_embeddings"
+            ]
+            if dense.cache_error:
+                st.caption(
+                    "Some embeddings could not be saved locally. Search still works."
+                )
+            if dense.truncated:
+                st.caption(
+                    f"Passages longer than {MAX_TOKENS} tokens: {dense.truncated}. MiniLM searched the beginning of each. Results show the full text."
+                )
     except RerankError:
         st.html(
             '<p class="empty">Reranking is unavailable. Check the local cross-encoder '
