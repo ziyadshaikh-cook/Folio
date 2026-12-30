@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
 
+from profiling import stage, timed
+
 ROOT = Path(__file__).resolve().parent
 DEMO = ROOT / "notes"
 PRIVATE = ROOT / "private_notes"
@@ -73,15 +75,19 @@ def note_files(folder: Path) -> Iterator[Path]:
 
 def read_note(file: Path) -> list[Paragraph]:
     if file.suffix.lower() in {".md", ".txt"}:
-        return list(parse(file.name, file.read_text(encoding="utf-8-sig")))
+        with stage("file_read"):
+            text = file.read_text(encoding="utf-8-sig")
+        with stage("parsing"):
+            return list(parse(file.name, text))
 
     # Keep the text-only demo and evaluator independent of document libraries.
     from document_readers import read_book
 
-    return [
-        Paragraph(file.name, number, heading, text, page)
-        for number, (heading, text, page) in enumerate(read_book(file), start=1)
-    ]
+    with stage("book_read_and_parse"):
+        return [
+            Paragraph(file.name, number, heading, text, page)
+            for number, (heading, text, page) in enumerate(read_book(file), start=1)
+        ]
 
 
 class NoteRead(NamedTuple):
@@ -116,6 +122,7 @@ def load_notes(folder: Path, *, warnings: list[str] | None = None) -> list[Parag
 
 
 class Index:
+    @timed("index_build")
     def __init__(self, paragraphs: Iterable[Paragraph]):
         self.paragraphs = {p.id: p for p in paragraphs}
         self.postings: dict[str, set[str]] = defaultdict(set)
@@ -125,6 +132,7 @@ class Index:
             for word in words(paragraph.heading) | words(paragraph.text):
                 self.postings[word].add(pid)
 
+    @timed("keyword_or_phrase")
     def search(
         self,
         query: str,

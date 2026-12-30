@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from bm25 import BM25Hit, BM25Index
 from embeddings import EmbeddingHit, EmbeddingIndex
+from profiling import timed
 from retrieval import TOP_K, Paragraph
 
 DEPTH = 20
@@ -22,6 +23,7 @@ class CombinedHit:
         return sum(1 / (RRF_K + rank) for rank in ranks if rank is not None)
 
 
+@timed("fusion")
 def fuse(
     sparse: list[BM25Hit], dense: list[EmbeddingHit], *, limit: int = TOP_K
 ) -> list[CombinedHit]:

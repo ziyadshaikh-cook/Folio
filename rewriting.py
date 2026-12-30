@@ -7,6 +7,7 @@ from time import perf_counter
 
 import answers
 from combined import DEPTH, fuse
+from profiling import event, stage
 from protection import evidence_text
 from retrieval import TOP_K, Index, Paragraph, words
 
@@ -168,7 +169,10 @@ def search(
     if mode == "original":
         change = Change(question, "disabled", 0.0)
     elif change is None:
-        change = rewrite(question, model=model, timeout=timeout)
+        with stage("query_rewriting"):
+            change = rewrite(question, model=model, timeout=timeout)
+        if change.status in {"timeout", "unavailable", "invalid"}:
+            event("rewrite_" + change.status)
     start = perf_counter()
 
     def rank(q, limit=TOP_K):

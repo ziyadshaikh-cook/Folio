@@ -7,6 +7,7 @@ import retrieval
 import rewriting
 from bm25 import BM25Index
 from combined import CombinedIndex
+from profiling import stage
 from rerank import RerankedIndex
 
 METHODS = ("keyword", "phrase", "bm25", "embeddings", "combined", "reranked")
@@ -29,7 +30,8 @@ def collection(demo, *, state=None, filename=None, method="keyword"):
     if demo and state is not None:
         clear_private(state)
         return retrieval.Index(retrieval.load_notes(folder)), []
-    files = list(retrieval.note_files(folder))
+    with stage("discovery"):
+        files = list(retrieval.note_files(folder))
     if filename is not None:
         if filename not in {f.name for f in files}:
             raise UnknownFile()

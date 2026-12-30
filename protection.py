@@ -3,6 +3,8 @@
 import re
 import unicodedata
 
+from profiling import timed
+
 # Anchor to the beginning of a sentence or line. A passage discussing a
 # quoted rule can still be useful study material. This is a narrow heuristic.
 DIRECTIVE = re.compile(
@@ -14,6 +16,7 @@ DIRECTIVE = re.compile(
 )
 
 
+@timed("instruction_filter")
 def evidence_text(text: str) -> str:
     """Scan a normalized copy but always return original text or nothing."""
     if DIRECTIVE.search(unicodedata.normalize("NFKC", text)):

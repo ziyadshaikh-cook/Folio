@@ -16,6 +16,7 @@
 !rewriting.py
 !pipeline.py
 !service.py
+!profiling.py
 !style.css
 !.streamlit/
 .streamlit/**

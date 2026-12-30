@@ -12,7 +12,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.exceptions import HTTPException as StarletteError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -20,6 +20,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 import answers
 import embeddings
 import pipeline
+import profiling
 import rerank
 import retrieval
 import service
@@ -46,6 +47,7 @@ class SearchRequest(BaseModel):
 
     @field_validator("query")
     @classmethod
+    @profiling.timed("query_preprocessing")
     def require_words(cls, value: str) -> str:
         if not retrieval.words(value) or not all(
             c.isprintable() or c.isspace() for c in value
@@ -169,7 +171,13 @@ class BodyLimit:
 
 
 app.add_middleware(BodyLimit)
+app.add_middleware(profiling.Monitor)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+
+
+@app.get("/metrics", response_class=PlainTextResponse)
+def metrics():
+    return PlainTextResponse(profiling.render(), media_type="text/plain; version=0.0.4")
 
 
 def installed_models():
@@ -285,13 +293,19 @@ def execute(request):
             repair=request.repair,
             nearby=request.nearby,
         )
+        profile = profiling.CURRENT.get()
+        if profile and profile.enabled:
+            profile.ms.update(result_answer.timings)
         if result_answer.error:
             if result_answer.error == "timeout":
+                profiling.event("answer_timeout")
                 raise HTTPException(504, "Local answer model timed out.")
             raise HTTPException(
                 503, "Check local Ollama, model installation and response format."
             )
         times.update(result_answer.timings)
+        if not result_answer.displayed:
+            profiling.event("refusal")
         claims = [
             Citation(
                 **source(c.paragraph),
@@ -307,7 +321,10 @@ def execute(request):
             status="verified" if claims else "refused",
             answer="\n".join(c.answer for c in claims) or REFUSAL,
         )
-    times["total"] = (perf_counter() - start) * 1000
+    profile = profiling.CURRENT.get()
+    if profile and profile.enabled:
+        times.update(profile.ms)
+    times["total"] = (perf_counter() - start) * 1000 + times.get("queue", 0)
     return {**data, "timings_ms": times}
 
 
@@ -322,7 +339,8 @@ def handle(request):
     acquired = False
     try:
         if heavy:
-            acquired = inference.acquire(timeout=5)
+            with profiling.stage("queue"):
+                acquired = inference.acquire(timeout=5)
             if not acquired:
                 raise HTTPException(429, "Local model busy.")
         return execute(request)

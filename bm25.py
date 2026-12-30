@@ -4,6 +4,7 @@ import sqlite3
 from collections.abc import Iterable
 from dataclasses import dataclass
 
+from profiling import timed
 from retrieval import TOP_K, Paragraph, words
 
 
@@ -14,6 +15,7 @@ class BM25Hit:
 
 
 class BM25Index:
+    @timed("bm25_build")
     def __init__(self, paragraphs: Iterable[Paragraph]):
         self.paragraphs = {p.id: p for p in paragraphs}
         # Streamlit may run a later request from this session on another thread.
@@ -43,6 +45,7 @@ class BM25Index:
     def close(self) -> None:
         self._db.close()
 
+    @timed("bm25")
     def search(
         self, query: str, *, filename: str | None = None, limit: int = TOP_K
     ) -> list[BM25Hit]:

@@ -6,6 +6,7 @@ from math import isfinite
 
 from combined import CombinedIndex
 from embeddings import configure_local_cpu, passage_text
+from profiling import event, stage
 from retrieval import ROOT, TOP_K, Paragraph
 
 REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
@@ -68,7 +69,10 @@ class CrossEncoder:
 
 @lru_cache(maxsize=1)
 def load_reranker() -> CrossEncoder:
-    return CrossEncoder()
+    with stage("reranker_load"):
+        model = CrossEncoder()
+        event("reranker_load")
+        return model
 
 
 @dataclass(frozen=True)
@@ -92,7 +96,9 @@ class RerankedIndex:
             return []
         texts = [passage_text(h.paragraph) for h in candidates]
         try:
-            scores = load_reranker().score(query, texts)
+            model = load_reranker()
+            with stage("reranking"):
+                scores = model.score(query, texts)
         except (OSError, RuntimeError, MemoryError, ValueError) as exc:
             raise RerankError("Cannot score this shortlist locally.") from exc
         if len(scores) != len(candidates) or not all(map(isfinite, scores)):
