@@ -40,6 +40,7 @@ WORKLOADS = (
     "reranked",
     "rewrite",
     "answer",
+    "bm25_answer",
     "invalid",
 )
 PRACTICE_HASH = "eaa80d7e34d2630625b4e19577325e10e1e853e3c8fec2961e37eeda97efadd7"
@@ -114,8 +115,10 @@ def server():
 def send(port, workload, question, timeout):
     payload = {"collection": "harborlight", "query": question}
     endpoint = "/search"
-    if workload == "answer":
+    if workload in ("answer", "bm25_answer"):
         endpoint = "/answer"
+        if workload == "bm25_answer":
+            payload["retrieval"] = "bm25"
     elif workload == "rewrite":
         payload["rewrite"] = "both"
     elif workload == "invalid":
@@ -197,6 +200,7 @@ def run(users, count, workloads, timeout=100):
     questions = [c["question"] for c in cases]
     report = {
         "environment": environment(),
+        "reuse_demo": os.getenv("FOLIO_REUSE_DEMO") == "1",
         "dataset_sha256": PRACTICE_HASH,
         "requests_per_level": count,
         "timeout_s": timeout,

@@ -81,3 +81,37 @@ def test_timeout_counted_without_removing_slow_requests():
     )
     assert r["timeouts"]["numerator"] == 1 and r["failures"]["numerator"] == 1
     assert r["latency_ms"]["samples"] == 2 and r["requests_per_second"] == 20
+
+
+def test_optional_demo_bm25_reuses_only_identical_content(monkeypatch, tmp_path):
+    import retrieval
+    import service
+
+    monkeypatch.setenv("FOLIO_REUSE_DEMO", "1")
+    monkeypatch.setattr(retrieval, "DEMO", tmp_path)
+    f = tmp_path / "a.md"
+    f.write_text("apple")
+    builds = []
+    init = service.BM25Index.__init__
+
+    def count(self, docs):
+        builds.append(1)
+        init(self, docs)
+
+    monkeypatch.setattr(service.BM25Index, "__init__", count)
+    data = {"collection": "harborlight", "retrieval": "bm25", "query": "apple"}
+    assert client.post("/search", json=data).json()["results"]
+    assert (
+        client.post("/search", json={**data, "query": "other"}).json()["results"] == []
+    )
+    assert len(builds) == 1
+    f.write_text("other")
+    assert client.post("/search", json=data).json()["results"] == []
+    assert len(builds) == 2
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    for _ in range(2):
+        client.post("/search", json={**data, "collection": "private"})
+    assert len(builds) == 4
+    monkeypatch.delenv("FOLIO_REUSE_DEMO")
+    client.post("/search", json=data)
+    assert len(builds) == 5
