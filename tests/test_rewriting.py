@@ -102,3 +102,19 @@ def test_comparison_records_losses_as_well_as_gains(monkeypatch):
     assert "P05" in arms["rewrite"]["improved"]
     assert "P03" in arms["rewrite"]["harmed"]
     assert len(arms["both"]["rows"]) == 14
+
+
+def test_synthetic_rewrite_can_lose_evidence():
+    docs = [Paragraph("notice.md", 1, "", "Rented mics must come back by noon.")]
+    docs.extend(
+        Paragraph("guide.md", i, "", "Borrowed microphones are returned backstage.")
+        for i in range(1, 4)
+    )
+    query = "When must rented mics come back?"
+    alternative = "When should rented microphones be returned?"
+    assert rw.valid(query, alternative)
+    change = rw.Change(alternative, "applied", 0)
+    index = Index(docs)
+    for mode in rw.MODES:
+        results = rw.search(index, query, mode, change=change)
+        assert (docs[0] in [h.paragraph for h in results.hits]) == (mode != "rewrite")
