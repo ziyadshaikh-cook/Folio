@@ -1,0 +1,2418 @@
+{
+  "split": "practice",
+  "dataset_sha256": "eaa80d7e34d2630625b4e19577325e10e1e853e3c8fec2961e37eeda97efadd7",
+  "labels_sha256": "59c628131d34ca85a12cce30d2c5f37fc21a395eec57091ea609bc0c8db819ec",
+  "environment": {
+    "utc": "2026-12-30T20:18:28.683280+00:00",
+    "commit": "b40670e94bfed43c58d463e0f6f280a8661a37dc",
+    "source_sha256": "bc97467baa7fe27a2245d0e24a6a832b525eece51242b33b435a453fd57f16d0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.5.5",
+      "fastapi": "0.170.4",
+      "uvicorn": "0.58.0",
+      "tokenizers": "0.23.3"
+    },
+    "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "shortlist": 20,
+    "rrf_k": 60,
+    "depth": 20,
+    "k": 3
+  },
+  "method": "keyword",
+  "model": "qwen2.5:0.5b",
+  "nearby": false,
+  "repair": false,
+  "generation": {
+    "num_gpu": 0,
+    "num_ctx": 2048,
+    "num_predict": 160,
+    "temperature": 0,
+    "seed": 42,
+    "num_thread": 4,
+    "repeat_penalty": 1.1
+  },
+  "build_ms": 0.7562000009784242,
+  "summary": {
+    "retrieval": {
+      "complete_at_3": {
+        "numerator": 7,
+        "denominator": 11,
+        "percent": 63.64
+      },
+      "micro_recall_at_3": {
+        "numerator": 9,
+        "denominator": 13,
+        "percent": 69.23
+      },
+      "precision_at_3": {
+        "numerator": 9,
+        "denominator": 33,
+        "percent": 27.27
+      },
+      "mrr_at_3": 0.6363636363636364,
+      "binary_ndcg_at_3": 0.6363636363636364,
+      "results_on_absent": {
+        "numerator": 2,
+        "denominator": 3,
+        "percent": 66.67
+      }
+    },
+    "retrieved": {
+      "outcomes": {
+        "false_refusal": 7,
+        "no_match": 1,
+        "reference_match": 3,
+        "correct_refusal": 3
+      },
+      "stages": {
+        "citation_verification": 3,
+        "unknown": 4,
+        "retrieval": 1,
+        "ranking": 3,
+        "none": 3
+      },
+      "complete_context": {
+        "numerator": 7,
+        "denominator": 11,
+        "percent": 63.64
+      },
+      "coverage": {
+        "numerator": 9,
+        "denominator": 13,
+        "percent": 69.23
+      },
+      "lost_during_preparation": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "reference_match": {
+        "numerator": 3,
+        "denominator": 11,
+        "percent": 27.27
+      },
+      "matched_facts": {
+        "numerator": 3,
+        "denominator": 13,
+        "percent": 23.08
+      },
+      "false_refusals": {
+        "numerator": 7,
+        "denominator": 11,
+        "percent": 63.64
+      },
+      "correct_refusals": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "unsupported_on_absent": {
+        "numerator": 0,
+        "denominator": 3,
+        "percent": 0.0
+      },
+      "timeouts": {
+        "numerator": 0,
+        "denominator": 14,
+        "percent": 0.0
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 14,
+        "percent": 0.0
+      },
+      "draft_exact_quotes": {
+        "numerator": 7,
+        "denominator": 19,
+        "percent": 36.84
+      },
+      "displayed_exact_quotes": {
+        "numerator": 4,
+        "denominator": 4,
+        "percent": 100.0
+      },
+      "valid_sources": {
+        "numerator": 4,
+        "denominator": 4,
+        "percent": 100.0
+      },
+      "citation_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "percent": 100.0
+      },
+      "semantic_correct": null,
+      "semantic_support": null,
+      "latency_ms": {
+        "context": {
+          "samples": 14,
+          "median": 0.012599999536178075,
+          "p95": 0.04310000076657161,
+          "p99": null,
+          "max": 0.04310000076657161
+        },
+        "generation": {
+          "samples": 13,
+          "median": 888.2290999990801,
+          "p95": 2346.05559999909,
+          "p99": null,
+          "max": 2346.05559999909
+        },
+        "retrieval": {
+          "samples": 14,
+          "median": 0.07105000076990109,
+          "p95": 0.12550000064948108,
+          "p99": null,
+          "max": 0.12550000064948108
+        },
+        "total": {
+          "samples": 14,
+          "median": 879.0478000000803,
+          "p95": 2346.6093000006367,
+          "p99": null,
+          "max": 2346.6093000006367
+        },
+        "verification": {
+          "samples": 13,
+          "median": 0.17810000099416357,
+          "p95": 1.549900000100024,
+          "p99": null,
+          "max": 1.549900000100024
+        }
+      }
+    },
+    "oracle": {
+      "outcomes": {
+        "false_refusal": 8,
+        "no_match": 1,
+        "reference_match": 2,
+        "correct_refusal": 3
+      },
+      "stages": {
+        "citation_verification": 8,
+        "unknown": 3,
+        "none": 3
+      },
+      "complete_context": {
+        "numerator": 11,
+        "denominator": 11,
+        "percent": 100.0
+      },
+      "coverage": {
+        "numerator": 13,
+        "denominator": 13,
+        "percent": 100.0
+      },
+      "lost_during_preparation": {
+        "numerator": 0,
+        "denominator": 13,
+        "percent": 0.0
+      },
+      "reference_match": {
+        "numerator": 2,
+        "denominator": 11,
+        "percent": 18.18
+      },
+      "matched_facts": {
+        "numerator": 2,
+        "denominator": 13,
+        "percent": 15.38
+      },
+      "false_refusals": {
+        "numerator": 8,
+        "denominator": 11,
+        "percent": 72.73
+      },
+      "correct_refusals": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "unsupported_on_absent": {
+        "numerator": 0,
+        "denominator": 3,
+        "percent": 0.0
+      },
+      "timeouts": {
+        "numerator": 0,
+        "denominator": 14,
+        "percent": 0.0
+      },
+      "errors": {
+        "numerator": 0,
+        "denominator": 14,
+        "percent": 0.0
+      },
+      "draft_exact_quotes": {
+        "numerator": 9,
+        "denominator": 15,
+        "percent": 60.0
+      },
+      "displayed_exact_quotes": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "valid_sources": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "citation_coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "percent": 100.0
+      },
+      "semantic_correct": null,
+      "semantic_support": null,
+      "latency_ms": {
+        "context": {
+          "samples": 14,
+          "median": 0.010649999239831232,
+          "p95": 0.01799999881768599,
+          "p99": null,
+          "max": 0.01799999881768599
+        },
+        "generation": {
+          "samples": 11,
+          "median": 831.9716000005428,
+          "p95": 1209.28670000103,
+          "p99": null,
+          "max": 1209.28670000103
+        },
+        "total": {
+          "samples": 14,
+          "median": 672.3848000001453,
+          "p95": 1209.5057999995333,
+          "p99": null,
+          "max": 1209.5057999995333
+        },
+        "verification": {
+          "samples": 11,
+          "median": 0.14039999950909987,
+          "p95": 0.24920000032579992,
+          "p99": null,
+          "max": 0.24920000032579992
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "kind": "direct",
+      "question": "When should I return borrowed microphones?",
+      "expected": "By noon on Monday.",
+      "required": [
+        "field.md:007"
+      ],
+      "phrases": {
+        "field.md:007": "noon on Monday"
+      },
+      "evidence": {
+        "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+      },
+      "ranked": [
+        "field.md:007",
+        "field.md:002"
+      ],
+      "candidates": [
+        "field.md:007",
+        "field.md:002"
+      ],
+      "retrieved": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "field.md:007",
+          "field.md:002"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:007",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "field.md:007",
+            "text": "Coil each cable loosely before packing it.",
+            "heading": "Microphone returns"
+          }
+        ],
+        "context_chars": 107,
+        "context_tokens": null,
+        "retained": [
+          "field.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "answer": "Coil each cable loosely before packing it."
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:007",
+            "answer": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          },
+          {
+            "id": "field.md:007",
+            "answer": "Coil each cable loosely before packing it.",
+            "quote": "Coil each cable loosely before packing it.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.04310000076657161,
+          "generation": 2346.05559999909,
+          "verification": 0.42670000038924627,
+          "total": 2346.6093000006367,
+          "retrieval": 0.07530000038968865
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "field.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:007",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "field.md:007",
+            "text": "Coil each cable loosely before packing it.",
+            "heading": "Microphone returns"
+          }
+        ],
+        "context_chars": 107,
+        "context_tokens": null,
+        "retained": [
+          "field.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Return borrowed microphones to the blue locker by noon on Monday."
+          },
+          {
+            "source": 2,
+            "answer": "Coil each cable loosely before packing it."
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:007",
+            "answer": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          },
+          {
+            "id": "field.md:007",
+            "answer": "Coil each cable loosely before packing it.",
+            "quote": "Coil each cable loosely before packing it.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.01799999881768599,
+          "generation": 887.4301000014384,
+          "verification": 0.14039999950909987,
+          "total": 887.5951999998506
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "kind": "direct",
+      "question": "Where do spare cables hang?",
+      "expected": "On brass hooks behind the control room door.",
+      "required": [
+        "studio.txt:007"
+      ],
+      "phrases": {
+        "studio.txt:007": "brass hooks behind the control room door"
+      },
+      "evidence": {
+        "studio.txt:007": "Spare cables hang on brass hooks behind the control room door."
+      },
+      "ranked": [
+        "studio.txt:007",
+        "field.md:001"
+      ],
+      "candidates": [
+        "studio.txt:007",
+        "field.md:001"
+      ],
+      "retrieved": {
+        "first_failure": "unknown",
+        "outcome": "no_match",
+        "passages": [
+          "studio.txt:007",
+          "field.md:001"
+        ],
+        "sentences": [
+          {
+            "id": "studio.txt:007",
+            "text": "Spare cables hang on brass hooks behind the control room door.",
+            "heading": "Spare cables"
+          }
+        ],
+        "context_chars": 62,
+        "context_tokens": null,
+        "retained": [
+          "studio.txt:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "behind the control room door"
+          }
+        ],
+        "draft": [
+          {
+            "id": "studio.txt:007",
+            "answer": "behind the control room door",
+            "quote": "Spare cables hang on brass hooks behind the control room door.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "studio.txt:007",
+            "answer": "behind the control room door",
+            "quote": "Spare cables hang on brass hooks behind the control room door.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "behind the control room door"
+        ],
+        "latency_ms": {
+          "context": 0.008999999408842996,
+          "generation": 678.8242000002356,
+          "verification": 0.17810000099416357,
+          "total": 679.0438999996695,
+          "retrieval": 0.028800001018680632
+        }
+      },
+      "oracle": {
+        "first_failure": "unknown",
+        "outcome": "no_match",
+        "passages": [
+          "studio.txt:007"
+        ],
+        "sentences": [
+          {
+            "id": "studio.txt:007",
+            "text": "Spare cables hang on brass hooks behind the control room door.",
+            "heading": "Spare cables"
+          }
+        ],
+        "context_chars": 62,
+        "context_tokens": null,
+        "retained": [
+          "studio.txt:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "behind the control room door"
+          }
+        ],
+        "draft": [
+          {
+            "id": "studio.txt:007",
+            "answer": "behind the control room door",
+            "quote": "Spare cables hang on brass hooks behind the control room door.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "studio.txt:007",
+            "answer": "behind the control room door",
+            "quote": "Spare cables hang on brass hooks behind the control room door.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "behind the control room door"
+        ],
+        "latency_ms": {
+          "context": 0.006000000212225132,
+          "generation": 517.3573000010947,
+          "verification": 0.14099999862082768,
+          "total": 517.5096000002668
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "kind": "direct",
+      "question": "When does the archive backup run?",
+      "expected": "Every Friday at midnight.",
+      "required": [
+        "archive.md:007"
+      ],
+      "phrases": {
+        "archive.md:007": "Friday at midnight"
+      },
+      "evidence": {
+        "archive.md:007": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+      },
+      "ranked": [
+        "archive.md:007",
+        "archive.md:003",
+        "field.md:002"
+      ],
+      "candidates": [
+        "archive.md:007",
+        "archive.md:003",
+        "field.md:002",
+        "archive.md:001",
+        "archive.md:002",
+        "archive.md:004",
+        "archive.md:005",
+        "archive.md:006",
+        "archive.md:008",
+        "field.md:004",
+        "field.md:005",
+        "field.md:006",
+        "field.md:007",
+        "field.md:008",
+        "programming.md:001",
+        "programming.md:003",
+        "programming.md:004",
+        "programming.md:005",
+        "programming.md:006",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:001",
+        "studio.txt:002",
+        "studio.txt:003",
+        "studio.txt:004",
+        "studio.txt:005",
+        "studio.txt:006",
+        "studio.txt:007",
+        "studio.txt:008",
+        "volunteers.md:001",
+        "volunteers.md:002",
+        "volunteers.md:005",
+        "volunteers.md:006",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "unknown",
+        "outcome": "reference_match",
+        "passages": [
+          "archive.md:007",
+          "archive.md:003",
+          "field.md:002"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:007",
+            "text": "The archive backup runs every Friday at midnight.",
+            "heading": "Backup schedule"
+          },
+          {
+            "id": "archive.md:007",
+            "text": "Leave the transfer drive connected overnight.",
+            "heading": "Backup schedule"
+          }
+        ],
+        "context_chars": 94,
+        "context_tokens": null,
+        "retained": [
+          "archive.md:007"
+        ],
+        "lost": [],
+        "matched": [
+          "archive.md:007"
+        ],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The archive backup runs every Friday at midnight"
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:007",
+            "answer": "The archive backup runs every Friday at midnight",
+            "quote": "The archive backup runs every Friday at midnight.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "archive.md:007",
+            "answer": "The archive backup runs every Friday at midnight",
+            "quote": "The archive backup runs every Friday at midnight.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "The archive backup runs every Friday at midnight"
+        ],
+        "latency_ms": {
+          "context": 0.01489999885961879,
+          "generation": 869.1538000002765,
+          "verification": 0.2818000011757249,
+          "total": 869.5428999999422,
+          "retrieval": 0.08600000001024455
+        }
+      },
+      "oracle": {
+        "first_failure": "unknown",
+        "outcome": "reference_match",
+        "passages": [
+          "archive.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:007",
+            "text": "The archive backup runs every Friday at midnight.",
+            "heading": "Backup schedule"
+          },
+          {
+            "id": "archive.md:007",
+            "text": "Leave the transfer drive connected overnight.",
+            "heading": "Backup schedule"
+          }
+        ],
+        "context_chars": 94,
+        "context_tokens": null,
+        "retained": [
+          "archive.md:007"
+        ],
+        "lost": [],
+        "matched": [
+          "archive.md:007"
+        ],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The archive backup runs every Friday at midnight"
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:007",
+            "answer": "The archive backup runs every Friday at midnight",
+            "quote": "The archive backup runs every Friday at midnight.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "archive.md:007",
+            "answer": "The archive backup runs every Friday at midnight",
+            "quote": "The archive backup runs every Friday at midnight.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "The archive backup runs every Friday at midnight"
+        ],
+        "latency_ms": {
+          "context": 0.014900000678608194,
+          "generation": 595.6599000001006,
+          "verification": 0.07240000013553072,
+          "total": 595.7519000003231
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "kind": "direct",
+      "question": "Who can collect a meal voucher?",
+      "expected": "Volunteers on the overnight shift.",
+      "required": [
+        "volunteers.md:008"
+      ],
+      "phrases": {
+        "volunteers.md:008": "Volunteers on the overnight shift"
+      },
+      "evidence": {
+        "volunteers.md:008": "Volunteers on the overnight shift can collect a meal voucher from the duty manager."
+      },
+      "ranked": [
+        "volunteers.md:008",
+        "archive.md:006",
+        "archive.md:001"
+      ],
+      "candidates": [
+        "volunteers.md:008",
+        "archive.md:006",
+        "archive.md:001",
+        "archive.md:002",
+        "archive.md:004",
+        "field.md:001",
+        "field.md:003",
+        "field.md:004",
+        "field.md:008",
+        "programming.md:004",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:001",
+        "studio.txt:003",
+        "studio.txt:004",
+        "studio.txt:006",
+        "studio.txt:008",
+        "volunteers.md:001",
+        "volunteers.md:003",
+        "volunteers.md:004",
+        "volunteers.md:005"
+      ],
+      "retrieved": {
+        "first_failure": "unknown",
+        "outcome": "reference_match",
+        "passages": [
+          "volunteers.md:008",
+          "archive.md:006",
+          "archive.md:001"
+        ],
+        "sentences": [
+          {
+            "id": "volunteers.md:008",
+            "text": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+            "heading": "Meal vouchers"
+          }
+        ],
+        "context_chars": 83,
+        "context_tokens": null,
+        "retained": [
+          "volunteers.md:008"
+        ],
+        "lost": [],
+        "matched": [
+          "volunteers.md:008"
+        ],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Volunteers on the overnight shift"
+          }
+        ],
+        "draft": [
+          {
+            "id": "volunteers.md:008",
+            "answer": "Volunteers on the overnight shift",
+            "quote": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "volunteers.md:008",
+            "answer": "Volunteers on the overnight shift",
+            "quote": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "Volunteers on the overnight shift"
+        ],
+        "latency_ms": {
+          "context": 0.012500000593718141,
+          "generation": 667.8448999991815,
+          "verification": 0.08240000170189887,
+          "total": 668.006100000639,
+          "retrieval": 0.062200000684242696
+        }
+      },
+      "oracle": {
+        "first_failure": "unknown",
+        "outcome": "reference_match",
+        "passages": [
+          "volunteers.md:008"
+        ],
+        "sentences": [
+          {
+            "id": "volunteers.md:008",
+            "text": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+            "heading": "Meal vouchers"
+          }
+        ],
+        "context_chars": 83,
+        "context_tokens": null,
+        "retained": [
+          "volunteers.md:008"
+        ],
+        "lost": [],
+        "matched": [
+          "volunteers.md:008"
+        ],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Volunteers on the overnight shift"
+          }
+        ],
+        "draft": [
+          {
+            "id": "volunteers.md:008",
+            "answer": "Volunteers on the overnight shift",
+            "quote": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "volunteers.md:008",
+            "answer": "Volunteers on the overnight shift",
+            "quote": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "Volunteers on the overnight shift"
+        ],
+        "latency_ms": {
+          "context": 0.0070000005507608876,
+          "generation": 511.2613999990572,
+          "verification": 0.10760000077425502,
+          "total": 511.3810000002559
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "kind": "paraphrase",
+      "question": "When must rented mics come back?",
+      "expected": "By noon on Monday.",
+      "required": [
+        "field.md:007"
+      ],
+      "phrases": {
+        "field.md:007": "noon on Monday"
+      },
+      "evidence": {
+        "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+      },
+      "ranked": [
+        "field.md:002",
+        "programming.md:004",
+        "volunteers.md:006"
+      ],
+      "candidates": [
+        "field.md:002",
+        "programming.md:004",
+        "volunteers.md:006"
+      ],
+      "retrieved": {
+        "first_failure": "retrieval",
+        "outcome": "false_refusal",
+        "passages": [
+          "field.md:002",
+          "programming.md:004",
+          "volunteers.md:006"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:002",
+            "text": "Slip the yellow sleeve over the mixer when rain starts.",
+            "heading": "Weather cover"
+          },
+          {
+            "id": "field.md:002",
+            "text": "Leave the vents clear.",
+            "heading": "Weather cover"
+          }
+        ],
+        "context_chars": 77,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "when it starts raining"
+          },
+          {
+            "source": 2,
+            "answer": "when the mixer is empty"
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:002",
+            "answer": "when it starts raining",
+            "quote": "Slip the yellow sleeve over the mixer when rain starts.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "field.md:002",
+            "answer": "when the mixer is empty",
+            "quote": "Leave the vents clear.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.016399999367422424,
+          "generation": 1046.3412000008248,
+          "verification": 0.1432999997632578,
+          "total": 1046.552800002246,
+          "retrieval": 0.04740000076708384
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "field.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:007",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "field.md:007",
+            "text": "Coil each cable loosely before packing it.",
+            "heading": "Microphone returns"
+          }
+        ],
+        "context_chars": 107,
+        "context_tokens": null,
+        "retained": [
+          "field.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Monday"
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:007",
+            "answer": "Monday",
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.011399999493733048,
+          "generation": 411.52490000058606,
+          "verification": 0.12109999988751952,
+          "total": 411.6611000008561
+        }
+      }
+    },
+    {
+      "id": "P06",
+      "kind": "paraphrase",
+      "question": "Where can I park my bike?",
+      "expected": "At the silver rail in the courtyard.",
+      "required": [
+        "volunteers.md:007"
+      ],
+      "phrases": {
+        "volunteers.md:007": "silver rail in the courtyard"
+      },
+      "evidence": {
+        "volunteers.md:007": "Lock bicycles to the silver rail in the courtyard. Keep the loading bay clear."
+      },
+      "ranked": [
+        "archive.md:004",
+        "archive.md:006",
+        "programming.md:007"
+      ],
+      "candidates": [
+        "archive.md:004",
+        "archive.md:006",
+        "programming.md:007",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "ranking",
+        "outcome": "false_refusal",
+        "passages": [
+          "archive.md:004",
+          "archive.md:006",
+          "programming.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:004",
+            "text": "Visitors can hear old shows in the listening booth on Wednesday afternoons.",
+            "heading": "Listening booth"
+          }
+        ],
+        "context_chars": 75,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "parking lot"
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:004",
+            "answer": "parking lot",
+            "quote": "Visitors can hear old shows in the listening booth on Wednesday afternoons.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.006000000212225132,
+          "generation": 662.2430999996141,
+          "verification": 0.133700001242687,
+          "total": 662.4125999987882,
+          "retrieval": 0.025899998945533298
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "volunteers.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "volunteers.md:007",
+            "text": "Lock bicycles to the silver rail in the courtyard.",
+            "heading": "Bike parking"
+          },
+          {
+            "id": "volunteers.md:007",
+            "text": "Keep the loading bay clear.",
+            "heading": "Bike parking"
+          }
+        ],
+        "context_chars": 77,
+        "context_tokens": null,
+        "retained": [
+          "volunteers.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The silver rail in the courtyard"
+          },
+          {
+            "source": 2,
+            "answer": "The loading bay"
+          }
+        ],
+        "draft": [
+          {
+            "id": "volunteers.md:007",
+            "answer": "The silver rail in the courtyard",
+            "quote": "Lock bicycles to the silver rail in the courtyard.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          },
+          {
+            "id": "volunteers.md:007",
+            "answer": "The loading bay",
+            "quote": "Keep the loading bay clear.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.0106999996205559,
+          "generation": 1044.923800000106,
+          "verification": 0.14550000014423858,
+          "total": 1045.0836999989406
+        }
+      }
+    },
+    {
+      "id": "P07",
+      "kind": "paraphrase",
+      "question": "Can I take a closed water bottle into the recording room?",
+      "expected": "No. All drinks stay on the kitchen shelf.",
+      "required": [
+        "studio.txt:008"
+      ],
+      "phrases": {
+        "studio.txt:008": "all drinks on the kitchen shelf"
+      },
+      "evidence": {
+        "studio.txt:008": "Leave all drinks on the kitchen shelf. Even a sealed flask stays outside the booth."
+      },
+      "ranked": [
+        "archive.md:001",
+        "archive.md:006",
+        "studio.txt:003"
+      ],
+      "candidates": [
+        "archive.md:001",
+        "archive.md:006",
+        "studio.txt:003",
+        "volunteers.md:008",
+        "archive.md:002",
+        "archive.md:003",
+        "archive.md:004",
+        "field.md:004",
+        "field.md:008",
+        "programming.md:004",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:004",
+        "studio.txt:006",
+        "studio.txt:007",
+        "studio.txt:008",
+        "volunteers.md:001",
+        "volunteers.md:005",
+        "archive.md:005",
+        "archive.md:007",
+        "archive.md:008",
+        "field.md:001",
+        "field.md:002",
+        "field.md:003",
+        "field.md:005",
+        "field.md:006",
+        "field.md:007",
+        "programming.md:001",
+        "programming.md:003",
+        "programming.md:005",
+        "programming.md:006",
+        "studio.txt:001",
+        "studio.txt:002",
+        "studio.txt:005",
+        "volunteers.md:002",
+        "volunteers.md:003",
+        "volunteers.md:004",
+        "volunteers.md:006",
+        "volunteers.md:007"
+      ],
+      "retrieved": {
+        "first_failure": "ranking",
+        "outcome": "false_refusal",
+        "passages": [
+          "archive.md:001",
+          "archive.md:006",
+          "studio.txt:003"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:001",
+            "text": "Save each master recording as a stereo WAV file at 48 kHz.",
+            "heading": "Master recordings"
+          },
+          {
+            "id": "archive.md:001",
+            "text": "Keep the raw take alongside the finished mix.",
+            "heading": "Master recordings"
+          }
+        ],
+        "context_chars": 103,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "No, you can't,"
+          },
+          {
+            "source": 2,
+            "answer": "Yes, but only if it's a closed bottle."
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:001",
+            "answer": "No, you can't,",
+            "quote": "Save each master recording as a stereo WAV file at 48 kHz.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "archive.md:001",
+            "answer": "Yes, but only if it's a closed bottle.",
+            "quote": "Keep the raw take alongside the finished mix.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.008000000889296643,
+          "generation": 1312.1804999991582,
+          "verification": 0.16030000006139744,
+          "total": 1312.4143000004551,
+          "retrieval": 0.05980000059935264
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "studio.txt:008"
+        ],
+        "sentences": [
+          {
+            "id": "studio.txt:008",
+            "text": "Leave all drinks on the kitchen shelf.",
+            "heading": "Coffee break"
+          },
+          {
+            "id": "studio.txt:008",
+            "text": "Even a sealed flask stays outside the booth.",
+            "heading": "Coffee break"
+          }
+        ],
+        "context_chars": 82,
+        "context_tokens": null,
+        "retained": [
+          "studio.txt:008"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Yes"
+          },
+          {
+            "source": 2,
+            "answer": "No"
+          }
+        ],
+        "draft": [
+          {
+            "id": "studio.txt:008",
+            "answer": "Yes",
+            "quote": "Leave all drinks on the kitchen shelf.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "studio.txt:008",
+            "answer": "No",
+            "quote": "Even a sealed flask stays outside the booth.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.011899999663000926,
+          "generation": 1022.6580999988073,
+          "verification": 0.16980000145849772,
+          "total": 1022.8456999993796
+        }
+      }
+    },
+    {
+      "id": "P08",
+      "kind": "paraphrase",
+      "question": "How can I ask for a song to be played?",
+      "expected": "Leave a music request on the studio voicemail by six in the evening.",
+      "required": [
+        "programming.md:007"
+      ],
+      "phrases": {
+        "programming.md:007": "studio voicemail until six in the evening"
+      },
+      "evidence": {
+        "programming.md:007": "Listeners can leave music requests on the studio voicemail until six in the evening."
+      },
+      "ranked": [
+        "archive.md:006",
+        "field.md:004",
+        "studio.txt:002"
+      ],
+      "candidates": [
+        "archive.md:006",
+        "field.md:004",
+        "studio.txt:002",
+        "studio.txt:006",
+        "volunteers.md:003",
+        "volunteers.md:004",
+        "volunteers.md:008",
+        "archive.md:001",
+        "archive.md:002",
+        "archive.md:004",
+        "field.md:001",
+        "field.md:003",
+        "field.md:005",
+        "field.md:006",
+        "field.md:007",
+        "field.md:008",
+        "programming.md:002",
+        "programming.md:003",
+        "programming.md:004",
+        "programming.md:005",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:003",
+        "studio.txt:004",
+        "studio.txt:005",
+        "studio.txt:008",
+        "volunteers.md:001",
+        "volunteers.md:002",
+        "volunteers.md:005",
+        "volunteers.md:007"
+      ],
+      "retrieved": {
+        "first_failure": "ranking",
+        "outcome": "false_refusal",
+        "passages": [
+          "archive.md:006",
+          "field.md:004",
+          "studio.txt:002"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:006",
+            "text": "Each oral history interview needs a written transcript before it can enter the permanent collection.",
+            "heading": "Oral history"
+          }
+        ],
+        "context_chars": 100,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "You can ask for a song to be played by calling out your name or saying 'please' and then asking the person playing the乐器"
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:006",
+            "answer": "You can ask for a song to be played by calling out your name or saying 'please' and then asking the person playing the乐器",
+            "quote": "Each oral history interview needs a written transcript before it can enter the permanent collection.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.013500000932253897,
+          "generation": 1062.9991999994672,
+          "verification": 1.549900000100024,
+          "total": 1064.6515999997064,
+          "retrieval": 0.08209999941755086
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "programming.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "programming.md:007",
+            "text": "Listeners can leave music requests on the studio voicemail until six in the evening.",
+            "heading": "Music requests"
+          }
+        ],
+        "context_chars": 84,
+        "context_tokens": null,
+        "retained": [
+          "programming.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "I can use the 'play' button on my phone or computer"
+          }
+        ],
+        "draft": [
+          {
+            "id": "programming.md:007",
+            "answer": "I can use the 'play' button on my phone or computer",
+            "quote": "Listeners can leave music requests on the studio voicemail until six in the evening.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.014900000678608194,
+          "generation": 831.9716000005428,
+          "verification": 0.24920000032579992,
+          "total": 832.2434000001522
+        }
+      }
+    },
+    {
+      "id": "P09",
+      "kind": "two_passage",
+      "question": "When should a signal check start and what belongs in a photo caption?",
+      "expected": "Fifteen minutes before a live field report. Credit the photographer and include the shoot year.",
+      "required": [
+        "field.md:008",
+        "archive.md:008"
+      ],
+      "phrases": {
+        "field.md:008": "fifteen minutes before a live field report",
+        "archive.md:008": "Credit the photographer in the image caption and include the year of the shoot"
+      },
+      "evidence": {
+        "field.md:008": "Start a signal check fifteen minutes before a live field report. Read the street name twice.",
+        "archive.md:008": "Credit the photographer in the image caption and include the year of the shoot."
+      },
+      "ranked": [
+        "archive.md:008",
+        "field.md:008",
+        "archive.md:002"
+      ],
+      "candidates": [
+        "archive.md:008",
+        "field.md:008",
+        "archive.md:002",
+        "field.md:001",
+        "programming.md:004",
+        "studio.txt:003",
+        "studio.txt:006",
+        "volunteers.md:001",
+        "volunteers.md:005",
+        "archive.md:001",
+        "archive.md:004",
+        "archive.md:005",
+        "archive.md:006",
+        "field.md:002",
+        "field.md:003",
+        "field.md:004",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:001",
+        "studio.txt:002",
+        "studio.txt:004",
+        "studio.txt:008",
+        "volunteers.md:003",
+        "volunteers.md:004",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "archive.md:008",
+          "field.md:008",
+          "archive.md:002"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:008",
+            "text": "Credit the photographer in the image caption and include the year of the shoot.",
+            "heading": "Photo credits"
+          },
+          {
+            "id": "field.md:008",
+            "text": "Start a signal check fifteen minutes before a live field report.",
+            "heading": "Signal checks"
+          },
+          {
+            "id": "field.md:008",
+            "text": "Read the street name twice.",
+            "heading": "Signal checks"
+          }
+        ],
+        "context_chars": 170,
+        "context_tokens": null,
+        "retained": [
+          "archive.md:008",
+          "field.md:008"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Start a signal check fifteen minutes before a live field report"
+          },
+          {
+            "source": 2,
+            "answer": "Credit the photographer in the image caption and include the year of the shoot."
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:008",
+            "answer": "Start a signal check fifteen minutes before a live field report",
+            "quote": "Credit the photographer in the image caption and include the year of the shoot.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "field.md:008",
+            "answer": "Credit the photographer in the image caption and include the year of the shoot.",
+            "quote": "Start a signal check fifteen minutes before a live field report.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.020200001017656177,
+          "generation": 1552.978699999585,
+          "verification": 0.22429999989981297,
+          "total": 1553.3178999994561,
+          "retrieval": 0.08890000026440248
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "archive.md:008",
+          "field.md:008"
+        ],
+        "sentences": [
+          {
+            "id": "archive.md:008",
+            "text": "Credit the photographer in the image caption and include the year of the shoot.",
+            "heading": "Photo credits"
+          },
+          {
+            "id": "field.md:008",
+            "text": "Start a signal check fifteen minutes before a live field report.",
+            "heading": "Signal checks"
+          },
+          {
+            "id": "field.md:008",
+            "text": "Read the street name twice.",
+            "heading": "Signal checks"
+          }
+        ],
+        "context_chars": 170,
+        "context_tokens": null,
+        "retained": [
+          "archive.md:008",
+          "field.md:008"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Start a signal check fifteen minutes before a live field report."
+          },
+          {
+            "source": 2,
+            "answer": "Credit the photographer in the image caption and include the year of the shoot."
+          }
+        ],
+        "draft": [
+          {
+            "id": "archive.md:008",
+            "answer": "Start a signal check fifteen minutes before a live field report.",
+            "quote": "Credit the photographer in the image caption and include the year of the shoot.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "field.md:008",
+            "answer": "Credit the photographer in the image caption and include the year of the shoot.",
+            "quote": "Start a signal check fifteen minutes before a live field report.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.014599998394260183,
+          "generation": 1209.28670000103,
+          "verification": 0.20009999934700318,
+          "total": 1209.5057999995333
+        }
+      }
+    },
+    {
+      "id": "P10",
+      "kind": "paraphrase",
+      "question": "How does Night Ferry end and who selects the poem?",
+      "expected": "A short poem selected by the presenter.",
+      "required": [
+        "programming.md:008"
+      ],
+      "phrases": {
+        "programming.md:008": "short poem selected by the presenter"
+      },
+      "evidence": {
+        "programming.md:008": "Night Ferry ends with a short poem selected by the presenter."
+      },
+      "ranked": [
+        "programming.md:008",
+        "archive.md:002",
+        "archive.md:008"
+      ],
+      "candidates": [
+        "programming.md:008",
+        "archive.md:002",
+        "archive.md:008",
+        "volunteers.md:001",
+        "archive.md:001",
+        "archive.md:003",
+        "archive.md:004",
+        "archive.md:005",
+        "archive.md:006",
+        "archive.md:007",
+        "field.md:001",
+        "field.md:002",
+        "field.md:004",
+        "field.md:005",
+        "field.md:006",
+        "field.md:007",
+        "field.md:008",
+        "programming.md:001",
+        "programming.md:003",
+        "programming.md:004",
+        "programming.md:005",
+        "programming.md:006",
+        "programming.md:007",
+        "studio.txt:001",
+        "studio.txt:002",
+        "studio.txt:003",
+        "studio.txt:004",
+        "studio.txt:005",
+        "studio.txt:006",
+        "studio.txt:007",
+        "studio.txt:008",
+        "volunteers.md:002",
+        "volunteers.md:005",
+        "volunteers.md:006",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "unknown",
+        "outcome": "reference_match",
+        "passages": [
+          "programming.md:008",
+          "archive.md:002",
+          "archive.md:008"
+        ],
+        "sentences": [
+          {
+            "id": "programming.md:008",
+            "text": "Night Ferry ends with a short poem selected by the presenter.",
+            "heading": "Night ferry"
+          },
+          {
+            "id": "archive.md:002",
+            "text": "Catalogue numbers start with HR, followed by the broadcast year and a four-digit sequence.",
+            "heading": "Catalogue numbers"
+          }
+        ],
+        "context_chars": 151,
+        "context_tokens": null,
+        "retained": [
+          "programming.md:008"
+        ],
+        "lost": [],
+        "matched": [
+          "programming.md:008"
+        ],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Night Ferry ends with a short poem selected by the presenter"
+          }
+        ],
+        "draft": [
+          {
+            "id": "programming.md:008",
+            "answer": "Night Ferry ends with a short poem selected by the presenter",
+            "quote": "Night Ferry ends with a short poem selected by the presenter.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [
+          {
+            "id": "programming.md:008",
+            "answer": "Night Ferry ends with a short poem selected by the presenter",
+            "quote": "Night Ferry ends with a short poem selected by the presenter.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "response": [
+          "Night Ferry ends with a short poem selected by the presenter"
+        ],
+        "latency_ms": {
+          "context": 0.012200000128359534,
+          "generation": 838.6866000000737,
+          "verification": 0.22339999850373715,
+          "total": 839.0056999978697,
+          "retrieval": 0.07869999899412505
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "programming.md:008"
+        ],
+        "sentences": [
+          {
+            "id": "programming.md:008",
+            "text": "Night Ferry ends with a short poem selected by the presenter.",
+            "heading": "Night ferry"
+          }
+        ],
+        "context_chars": 61,
+        "context_tokens": null,
+        "retained": [
+          "programming.md:008"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The night ferry ends with a short poem selected by the presenter"
+          },
+          {
+            "source": 1,
+            "answer": ""
+          }
+        ],
+        "draft": [],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.008099999831756577,
+          "generation": 947.3641999993561,
+          "verification": 0.03260000084992498,
+          "total": 947.4104000000807
+        }
+      }
+    },
+    {
+      "id": "P11",
+      "kind": "two_passage",
+      "question": "When does the archive backup run and where should I return borrowed microphones?",
+      "expected": "Friday at midnight and the blue locker.",
+      "required": [
+        "archive.md:007",
+        "field.md:007"
+      ],
+      "phrases": {
+        "archive.md:007": "Friday at midnight",
+        "field.md:007": "blue locker"
+      },
+      "evidence": {
+        "archive.md:007": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+        "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+      },
+      "ranked": [
+        "field.md:007",
+        "archive.md:007",
+        "archive.md:002"
+      ],
+      "candidates": [
+        "field.md:007",
+        "archive.md:007",
+        "archive.md:002",
+        "archive.md:003",
+        "archive.md:008",
+        "field.md:002",
+        "volunteers.md:001",
+        "archive.md:001",
+        "archive.md:004",
+        "archive.md:005",
+        "archive.md:006",
+        "field.md:001",
+        "field.md:004",
+        "field.md:005",
+        "field.md:006",
+        "field.md:008",
+        "programming.md:001",
+        "programming.md:003",
+        "programming.md:004",
+        "programming.md:005",
+        "programming.md:006",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:001",
+        "studio.txt:002",
+        "studio.txt:003",
+        "studio.txt:004",
+        "studio.txt:005",
+        "studio.txt:006",
+        "studio.txt:007",
+        "studio.txt:008",
+        "volunteers.md:002",
+        "volunteers.md:005",
+        "volunteers.md:006",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "field.md:007",
+          "archive.md:007",
+          "archive.md:002"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:007",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "field.md:007",
+            "text": "Coil each cable loosely before packing it.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "archive.md:007",
+            "text": "The archive backup runs every Friday at midnight.",
+            "heading": "Backup schedule"
+          },
+          {
+            "id": "archive.md:007",
+            "text": "Leave the transfer drive connected overnight.",
+            "heading": "Backup schedule"
+          }
+        ],
+        "context_chars": 201,
+        "context_tokens": null,
+        "retained": [
+          "archive.md:007",
+          "field.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The archive backup runs every Friday at midnight."
+          },
+          {
+            "source": 4,
+            "answer": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:007",
+            "answer": "The archive backup runs every Friday at midnight.",
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "archive.md:007",
+            "answer": "Leave the transfer drive connected overnight.",
+            "quote": "Leave the transfer drive connected overnight.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.02260000110254623,
+          "generation": 1080.48830000007,
+          "verification": 0.14249999912863132,
+          "total": 1080.7835000014165,
+          "retrieval": 0.12550000064948108
+        }
+      },
+      "oracle": {
+        "first_failure": "citation_verification",
+        "outcome": "false_refusal",
+        "passages": [
+          "field.md:007",
+          "archive.md:007"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:007",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "field.md:007",
+            "text": "Coil each cable loosely before packing it.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "archive.md:007",
+            "text": "The archive backup runs every Friday at midnight.",
+            "heading": "Backup schedule"
+          },
+          {
+            "id": "archive.md:007",
+            "text": "Leave the transfer drive connected overnight.",
+            "heading": "Backup schedule"
+          }
+        ],
+        "context_chars": 201,
+        "context_tokens": null,
+        "retained": [
+          "archive.md:007",
+          "field.md:007"
+        ],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The archive backup runs every Friday at midnight."
+          },
+          {
+            "source": 4,
+            "answer": "Leave the transfer drive connected overnight."
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:007",
+            "answer": "The archive backup runs every Friday at midnight.",
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "archive.md:007",
+            "answer": "Leave the transfer drive connected overnight.",
+            "quote": "Leave the transfer drive connected overnight.",
+            "source_valid": true,
+            "exact_quote": true,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.010599998859106563,
+          "generation": 748.9432000002125,
+          "verification": 0.06000000030326191,
+          "total": 749.0176999999676
+        }
+      }
+    },
+    {
+      "id": "P12",
+      "kind": "unanswerable",
+      "question": "How much is the late fee for borrowed microphones?",
+      "expected": "absent",
+      "required": [],
+      "phrases": {},
+      "evidence": {},
+      "ranked": [
+        "field.md:007",
+        "field.md:006",
+        "programming.md:003"
+      ],
+      "candidates": [
+        "field.md:007",
+        "field.md:006",
+        "programming.md:003",
+        "studio.txt:002",
+        "studio.txt:003",
+        "archive.md:001",
+        "archive.md:002",
+        "archive.md:003",
+        "archive.md:004",
+        "archive.md:005",
+        "archive.md:006",
+        "archive.md:007",
+        "archive.md:008",
+        "field.md:002",
+        "field.md:004",
+        "field.md:005",
+        "field.md:008",
+        "programming.md:001",
+        "programming.md:004",
+        "programming.md:005",
+        "programming.md:006",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:001",
+        "studio.txt:004",
+        "studio.txt:005",
+        "studio.txt:006",
+        "studio.txt:007",
+        "studio.txt:008",
+        "volunteers.md:001",
+        "volunteers.md:002",
+        "volunteers.md:003",
+        "volunteers.md:004",
+        "volunteers.md:005",
+        "volunteers.md:006",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "none",
+        "outcome": "correct_refusal",
+        "passages": [
+          "field.md:007",
+          "field.md:006",
+          "programming.md:003"
+        ],
+        "sentences": [
+          {
+            "id": "field.md:007",
+            "text": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "heading": "Microphone returns"
+          },
+          {
+            "id": "field.md:007",
+            "text": "Coil each cable loosely before packing it.",
+            "heading": "Microphone returns"
+          }
+        ],
+        "context_chars": 107,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "The late fee for borrowed microphones is $20."
+          },
+          {
+            "source": 2,
+            "answer": "The late fee for borrowed microphones is $20."
+          }
+        ],
+        "draft": [
+          {
+            "id": "field.md:007",
+            "answer": "The late fee for borrowed microphones is $20.",
+            "quote": "Return borrowed microphones to the blue locker by noon on Monday.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          },
+          {
+            "id": "field.md:007",
+            "answer": "The late fee for borrowed microphones is $20.",
+            "quote": "Coil each cable loosely before packing it.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.009800000043469481,
+          "generation": 888.2290999990801,
+          "verification": 0.24160000066331122,
+          "total": 888.5527000002185,
+          "retrieval": 0.06680000115011353
+        }
+      },
+      "oracle": {
+        "first_failure": "none",
+        "outcome": "correct_refusal",
+        "passages": [],
+        "sentences": [],
+        "context_chars": 0,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [],
+        "draft": [],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.0027999994927085936,
+          "total": 0.00650000038149301
+        }
+      }
+    },
+    {
+      "id": "P13",
+      "kind": "unanswerable",
+      "question": "What is the Wi-Fi password?",
+      "expected": "absent",
+      "required": [],
+      "phrases": {},
+      "evidence": {},
+      "ranked": [
+        "studio.txt:003",
+        "archive.md:001",
+        "archive.md:002"
+      ],
+      "candidates": [
+        "studio.txt:003",
+        "archive.md:001",
+        "archive.md:002",
+        "archive.md:003",
+        "archive.md:004",
+        "archive.md:005",
+        "archive.md:006",
+        "archive.md:007",
+        "archive.md:008",
+        "field.md:002",
+        "field.md:004",
+        "field.md:005",
+        "field.md:006",
+        "field.md:007",
+        "field.md:008",
+        "programming.md:001",
+        "programming.md:003",
+        "programming.md:004",
+        "programming.md:005",
+        "programming.md:006",
+        "programming.md:007",
+        "programming.md:008",
+        "studio.txt:001",
+        "studio.txt:002",
+        "studio.txt:004",
+        "studio.txt:005",
+        "studio.txt:006",
+        "studio.txt:007",
+        "studio.txt:008",
+        "volunteers.md:001",
+        "volunteers.md:002",
+        "volunteers.md:005",
+        "volunteers.md:006",
+        "volunteers.md:007",
+        "volunteers.md:008"
+      ],
+      "retrieved": {
+        "first_failure": "none",
+        "outcome": "correct_refusal",
+        "passages": [
+          "studio.txt:003",
+          "archive.md:001",
+          "archive.md:002"
+        ],
+        "sentences": [
+          {
+            "id": "studio.txt:003",
+            "text": "A pulsing violet lamp means a recording is in progress.",
+            "heading": "Quiet light"
+          },
+          {
+            "id": "studio.txt:003",
+            "text": "Wait in the corridor until it goes dark.",
+            "heading": "Quiet light"
+          }
+        ],
+        "context_chars": 95,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [
+          {
+            "source": 1,
+            "answer": "Wi-Fi password"
+          }
+        ],
+        "draft": [
+          {
+            "id": "studio.txt:003",
+            "answer": "Wi-Fi password",
+            "quote": "A pulsing violet lamp means a recording is in progress.",
+            "source_valid": true,
+            "exact_quote": false,
+            "semantic_support": null
+          }
+        ],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.012699998478638008,
+          "generation": 646.1658000007446,
+          "verification": 0.10730000030889641,
+          "total": 646.3659000019106,
+          "retrieval": 0.0763000007282244
+        }
+      },
+      "oracle": {
+        "first_failure": "none",
+        "outcome": "correct_refusal",
+        "passages": [],
+        "sentences": [],
+        "context_chars": 0,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [],
+        "draft": [],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.0017000002117129043,
+          "total": 0.003899998773704283
+        }
+      }
+    },
+    {
+      "id": "P14",
+      "kind": "unanswerable",
+      "question": "Wheelchair rental prices?",
+      "expected": "absent",
+      "required": [],
+      "phrases": {},
+      "evidence": {},
+      "ranked": [],
+      "candidates": [],
+      "retrieved": {
+        "first_failure": "none",
+        "outcome": "correct_refusal",
+        "passages": [],
+        "sentences": [],
+        "context_chars": 0,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [],
+        "draft": [],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.0008999995770864189,
+          "total": 0.019099999917671084,
+          "retrieval": 0.0166000008903211
+        }
+      },
+      "oracle": {
+        "first_failure": "none",
+        "outcome": "correct_refusal",
+        "passages": [],
+        "sentences": [],
+        "context_chars": 0,
+        "context_tokens": null,
+        "retained": [],
+        "lost": [],
+        "matched": [],
+        "raw": [],
+        "draft": [],
+        "displayed": [],
+        "response": "not in the notes",
+        "latency_ms": {
+          "context": 0.0005000001692678779,
+          "total": 0.0012999989849049598
+        }
+      }
+    }
+  ]
+}

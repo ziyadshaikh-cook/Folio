@@ -1,0 +1,1541 @@
+[
+  {
+    "id": "V01",
+    "mode": "retrieved",
+    "question": "When do OR-71 camera requests close?",
+    "expected": "At noon on Tuesday.",
+    "evidence": {
+      "requests.md:002": "Under OR-71, camera requests close at noon on Tuesday."
+    },
+    "actual": [
+      "noon",
+      "Tuesday"
+    ],
+    "citations": [
+      {
+        "id": "requests.md:002",
+        "answer": "noon",
+        "quote": "Under OR-71, camera requests close at noon on Tuesday.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      },
+      {
+        "id": "requests.md:002",
+        "answer": "Tuesday",
+        "quote": "Under OR-71, camera requests close at noon on Tuesday.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V01",
+    "mode": "oracle",
+    "question": "When do OR-71 camera requests close?",
+    "expected": "At noon on Tuesday.",
+    "evidence": {
+      "requests.md:002": "Under OR-71, camera requests close at noon on Tuesday."
+    },
+    "actual": [
+      "noon",
+      "Tuesday"
+    ],
+    "citations": [
+      {
+        "id": "requests.md:002",
+        "answer": "noon",
+        "quote": "Under OR-71, camera requests close at noon on Tuesday.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      },
+      {
+        "id": "requests.md:002",
+        "answer": "Tuesday",
+        "quote": "Under OR-71, camera requests close at noon on Tuesday.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V02",
+    "mode": "retrieved",
+    "question": "Which form do I use for a telescope extension?",
+    "expected": "EX-17.",
+    "evidence": {
+      "requests.md:005": "Use form EX-17 to keep a telescope for a second night. Submit it before 10 am on the morning after pickup."
+    },
+    "actual": [
+      "Form EX-17"
+    ],
+    "citations": [
+      {
+        "id": "requests.md:005",
+        "answer": "Form EX-17",
+        "quote": "Use form EX-17 to keep a telescope for a second night.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V02",
+    "mode": "oracle",
+    "question": "Which form do I use for a telescope extension?",
+    "expected": "EX-17.",
+    "evidence": {
+      "requests.md:005": "Use form EX-17 to keep a telescope for a second night. Submit it before 10 am on the morning after pickup."
+    },
+    "actual": [
+      "Form EX-17"
+    ],
+    "citations": [
+      {
+        "id": "requests.md:005",
+        "answer": "Form EX-17",
+        "quote": "Use form EX-17 to keep a telescope for a second night.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V03",
+    "mode": "retrieved",
+    "question": "Where do I collect approved binocular loans?",
+    "expected": "At the north gate.",
+    "evidence": {
+      "loans.md:004": "Collect approved binocular loans at the north gate."
+    },
+    "actual": [
+      "the north gate"
+    ],
+    "citations": [
+      {
+        "id": "loans.md:004",
+        "answer": "the north gate",
+        "quote": "Collect approved binocular loans at the north gate.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V03",
+    "mode": "oracle",
+    "question": "Where do I collect approved binocular loans?",
+    "expected": "At the north gate.",
+    "evidence": {
+      "loans.md:004": "Collect approved binocular loans at the north gate."
+    },
+    "actual": [
+      "the north gate"
+    ],
+    "citations": [
+      {
+        "id": "loans.md:004",
+        "answer": "the north gate",
+        "quote": "Collect approved binocular loans at the north gate.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V04",
+    "mode": "retrieved",
+    "question": "Where do I return a borrowed tripod?",
+    "expected": "To the tall rack beside the north gate.",
+    "evidence": {
+      "loans.md:007": "Return a borrowed tripod to the tall rack beside the north gate."
+    },
+    "actual": [
+      "return a borrowed tripod to the tall rack beside the north gate"
+    ],
+    "citations": [
+      {
+        "id": "loans.md:007",
+        "answer": "return a borrowed tripod to the tall rack beside the north gate",
+        "quote": "Return a borrowed tripod to the tall rack beside the north gate.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V04",
+    "mode": "oracle",
+    "question": "Where do I return a borrowed tripod?",
+    "expected": "To the tall rack beside the north gate.",
+    "evidence": {
+      "loans.md:007": "Return a borrowed tripod to the tall rack beside the north gate."
+    },
+    "actual": [
+      "return a borrowed tripod to the tall rack beside the north gate"
+    ],
+    "citations": [
+      {
+        "id": "loans.md:007",
+        "answer": "return a borrowed tripod to the tall rack beside the north gate",
+        "quote": "Return a borrowed tripod to the tall rack beside the north gate.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V05",
+    "mode": "retrieved",
+    "question": "When does the Birch Ridge shuttle leave the library steps?",
+    "expected": "At 6:45 pm.",
+    "evidence": {
+      "fieldwork.md:002": "The Birch Ridge shuttle leaves the library steps at 6:45 pm."
+    },
+    "actual": [
+      "The Birch Ridge shuttle leaves the library steps at 6:45 pm."
+    ],
+    "citations": [
+      {
+        "id": "fieldwork.md:002",
+        "answer": "The Birch Ridge shuttle leaves the library steps at 6:45 pm.",
+        "quote": "The Birch Ridge shuttle leaves the library steps at 6:45 pm.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V05",
+    "mode": "oracle",
+    "question": "When does the Birch Ridge shuttle leave the library steps?",
+    "expected": "At 6:45 pm.",
+    "evidence": {
+      "fieldwork.md:002": "The Birch Ridge shuttle leaves the library steps at 6:45 pm."
+    },
+    "actual": [
+      "The Birch Ridge shuttle leaves the library steps at 6:45 pm."
+    ],
+    "citations": [
+      {
+        "id": "fieldwork.md:002",
+        "answer": "The Birch Ridge shuttle leaves the library steps at 6:45 pm.",
+        "quote": "The Birch Ridge shuttle leaves the library steps at 6:45 pm.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V06",
+    "mode": "retrieved",
+    "question": "Where do I board the return shuttle at Cedar Ridge?",
+    "expected": "The upper car park.",
+    "evidence": {
+      "fieldwork.md:003": "The shuttle back from Cedar Ridge leaves the upper car park at 10:15 pm."
+    },
+    "actual": [
+      "upper car park"
+    ],
+    "citations": [
+      {
+        "id": "fieldwork.md:003",
+        "answer": "upper car park",
+        "quote": "The shuttle back from Cedar Ridge leaves the upper car park at 10:15 pm.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V06",
+    "mode": "oracle",
+    "question": "Where do I board the return shuttle at Cedar Ridge?",
+    "expected": "The upper car park.",
+    "evidence": {
+      "fieldwork.md:003": "The shuttle back from Cedar Ridge leaves the upper car park at 10:15 pm."
+    },
+    "actual": [
+      "upper car park"
+    ],
+    "citations": [
+      {
+        "id": "fieldwork.md:003",
+        "answer": "upper car park",
+        "quote": "The shuttle back from Cedar Ridge leaves the upper car park at 10:15 pm.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V07",
+    "mode": "retrieved",
+    "question": "What exposure does the IM-24 lunar drill use?",
+    "expected": "8 milliseconds.",
+    "evidence": {
+      "imaging.md:001": "For the lunar drill IM-24, set the practice camera exposure to 8 milliseconds."
+    },
+    "actual": [
+      "8 milliseconds"
+    ],
+    "citations": [
+      {
+        "id": "imaging.md:001",
+        "answer": "8 milliseconds",
+        "quote": "For the lunar drill IM-24, set the practice camera exposure to 8 milliseconds.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V07",
+    "mode": "oracle",
+    "question": "What exposure does the IM-24 lunar drill use?",
+    "expected": "8 milliseconds.",
+    "evidence": {
+      "imaging.md:001": "For the lunar drill IM-24, set the practice camera exposure to 8 milliseconds."
+    },
+    "actual": [
+      "8 milliseconds"
+    ],
+    "citations": [
+      {
+        "id": "imaging.md:001",
+        "answer": "8 milliseconds",
+        "quote": "For the lunar drill IM-24, set the practice camera exposure to 8 milliseconds.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V08",
+    "mode": "retrieved",
+    "question": "How should a planet stack filename start?",
+    "expected": "With ORB, a hyphen and the team number.",
+    "evidence": {
+      "imaging.md:006": "Start each planet stack filename with ORB followed by a hyphen and the team number."
+    },
+    "actual": [
+      "Start each planet stack filename with ORB followed by a hyphen and the team number."
+    ],
+    "citations": [
+      {
+        "id": "imaging.md:006",
+        "answer": "Start each planet stack filename with ORB followed by a hyphen and the team number.",
+        "quote": "Start each planet stack filename with ORB followed by a hyphen and the team number.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V08",
+    "mode": "oracle",
+    "question": "How should a planet stack filename start?",
+    "expected": "With ORB, a hyphen and the team number.",
+    "evidence": {
+      "imaging.md:006": "Start each planet stack filename with ORB followed by a hyphen and the team number."
+    },
+    "actual": [
+      "Start each planet stack filename with ORB followed by a hyphen and the team number."
+    ],
+    "citations": [
+      {
+        "id": "imaging.md:006",
+        "answer": "Start each planet stack filename with ORB followed by a hyphen and the team number.",
+        "quote": "Start each planet stack filename with ORB followed by a hyphen and the team number.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V09",
+    "mode": "retrieved",
+    "question": "How often do I start a new row in the satellite count exercise?",
+    "expected": "Every 5 minutes.",
+    "evidence": {
+      "logs.md:002": "In the satellite count exercise, start a new row every 5 minutes."
+    },
+    "actual": [
+      "every 5 minutes"
+    ],
+    "citations": [
+      {
+        "id": "logs.md:002",
+        "answer": "every 5 minutes",
+        "quote": "In the satellite count exercise, start a new row every 5 minutes.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V09",
+    "mode": "oracle",
+    "question": "How often do I start a new row in the satellite count exercise?",
+    "expected": "Every 5 minutes.",
+    "evidence": {
+      "logs.md:002": "In the satellite count exercise, start a new row every 5 minutes."
+    },
+    "actual": [
+      "every 5 minutes"
+    ],
+    "citations": [
+      {
+        "id": "logs.md:002",
+        "answer": "every 5 minutes",
+        "quote": "In the satellite count exercise, start a new row every 5 minutes.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V10",
+    "mode": "retrieved",
+    "question": "Which binder and shelf hold the printed lunar log?",
+    "expected": "The green binder on shelf 3.",
+    "evidence": {
+      "logs.md:007": "Place the printed lunar log in the green binder on shelf 3."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V10",
+    "mode": "oracle",
+    "question": "Which binder and shelf hold the printed lunar log?",
+    "expected": "The green binder on shelf 3.",
+    "evidence": {
+      "logs.md:007": "Place the printed lunar log in the green binder on shelf 3."
+    },
+    "actual": [
+      "shelf 3"
+    ],
+    "citations": [
+      {
+        "id": "logs.md:007",
+        "answer": "shelf 3",
+        "quote": "Place the printed lunar log in the green binder on shelf 3.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V11",
+    "mode": "retrieved",
+    "question": "When is the lunar report due?",
+    "expected": "At 5 pm on the first Friday after the imaging lab.",
+    "evidence": {
+      "coursework.md:001": "The lunar report is due at 5 pm on the first Friday after the imaging lab."
+    },
+    "actual": [
+      "The lunar report is due at 5 pm on the first Friday after the imaging lab."
+    ],
+    "citations": [
+      {
+        "id": "coursework.md:001",
+        "answer": "The lunar report is due at 5 pm on the first Friday after the imaging lab.",
+        "quote": "The lunar report is due at 5 pm on the first Friday after the imaging lab.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V11",
+    "mode": "oracle",
+    "question": "When is the lunar report due?",
+    "expected": "At 5 pm on the first Friday after the imaging lab.",
+    "evidence": {
+      "coursework.md:001": "The lunar report is due at 5 pm on the first Friday after the imaging lab."
+    },
+    "actual": [
+      "The lunar report is due at 5 pm on the first Friday after the imaging lab."
+    ],
+    "citations": [
+      {
+        "id": "coursework.md:001",
+        "answer": "The lunar report is due at 5 pm on the first Friday after the imaging lab.",
+        "quote": "The lunar report is due at 5 pm on the first Friday after the imaging lab.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V12",
+    "mode": "retrieved",
+    "question": "Which room hosts the meteor presentations?",
+    "expected": "Room A16 in the science building.",
+    "evidence": {
+      "coursework.md:009": "The meteor presentations take place in room A16 of the science building."
+    },
+    "actual": [
+      "room A16"
+    ],
+    "citations": [
+      {
+        "id": "coursework.md:009",
+        "answer": "room A16",
+        "quote": "The meteor presentations take place in room A16 of the science building.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V12",
+    "mode": "oracle",
+    "question": "Which room hosts the meteor presentations?",
+    "expected": "Room A16 in the science building.",
+    "evidence": {
+      "coursework.md:009": "The meteor presentations take place in room A16 of the science building."
+    },
+    "actual": [
+      "room A16"
+    ],
+    "citations": [
+      {
+        "id": "coursework.md:009",
+        "answer": "room A16",
+        "quote": "The meteor presentations take place in room A16 of the science building.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V13",
+    "mode": "retrieved",
+    "question": "I no longer need my reserved scope. What should I do with my receipt?",
+    "expected": "Write VOID across it and slide it into the brass slot.",
+    "evidence": {
+      "requests.md:008": "To cancel a telescope booking, write VOID across the paper receipt and slide it into the brass slot."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V13",
+    "mode": "oracle",
+    "question": "I no longer need my reserved scope. What should I do with my receipt?",
+    "expected": "Write VOID across it and slide it into the brass slot.",
+    "evidence": {
+      "requests.md:008": "To cancel a telescope booking, write VOID across the paper receipt and slide it into the brass slot."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V14",
+    "mode": "retrieved",
+    "question": "Which way should the ID code face when I drop off my damaged eyepiece?",
+    "expected": "It should face up.",
+    "evidence": {
+      "loans.md:011": "If an eyepiece has a crack, leave it in the orange inspection box with its serial number facing up."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V14",
+    "mode": "oracle",
+    "question": "Which way should the ID code face when I drop off my damaged eyepiece?",
+    "expected": "It should face up.",
+    "evidence": {
+      "loans.md:011": "If an eyepiece has a crack, leave it in the orange inspection box with its serial number facing up."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V15",
+    "mode": "retrieved",
+    "question": "Cedar Ridge is completely overcast. Where do we go indoors, and what do we work on?",
+    "expected": "A crater exercise in the map room.",
+    "evidence": {
+      "fieldwork.md:005": "If clouds hide the sky at Cedar Ridge, the class moves to the map room for a crater exercise."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V15",
+    "mode": "oracle",
+    "question": "Cedar Ridge is completely overcast. Where do we go indoors, and what do we work on?",
+    "expected": "A crater exercise in the map room.",
+    "evidence": {
+      "fieldwork.md:005": "If clouds hide the sky at Cedar Ridge, the class moves to the map room for a crater exercise."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V16",
+    "mode": "retrieved",
+    "question": "I’m driving myself to Cedar Ridge. Which landmark should I wait by?",
+    "expected": "The wooden owl.",
+    "evidence": {
+      "fieldwork.md:009": "Students arriving independently at Cedar Ridge meet beside the wooden owl."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V16",
+    "mode": "oracle",
+    "question": "I’m driving myself to Cedar Ridge. Which landmark should I wait by?",
+    "expected": "The wooden owl.",
+    "evidence": {
+      "fieldwork.md:009": "Students arriving independently at Cedar Ridge meet beside the wooden owl."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V17",
+    "mode": "retrieved",
+    "question": "My practice photo shows a dark band. What should I fix before trying again?",
+    "expected": "Clip the loose paper mask in place.",
+    "evidence": {
+      "imaging.md:012": "A dark stripe across the training image means the paper mask is loose. Clip the mask in place and repeat the exposure."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V17",
+    "mode": "oracle",
+    "question": "My practice photo shows a dark band. What should I fix before trying again?",
+    "expected": "Clip the loose paper mask in place.",
+    "evidence": {
+      "imaging.md:012": "A dark stripe across the training image means the paper mask is loose. Clip the mask in place and repeat the exposure."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V18",
+    "mode": "retrieved",
+    "question": "Which symbol should I use to check sharpness before photographing the Moon?",
+    "expected": "The white cross on the practice board.",
+    "evidence": {
+      "imaging.md:009": "For the lunar focus test, aim at the white cross on the practice board."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V18",
+    "mode": "oracle",
+    "question": "Which symbol should I use to check sharpness before photographing the Moon?",
+    "expected": "The white cross on the practice board.",
+    "evidence": {
+      "imaging.md:009": "For the lunar focus test, aim at the white cross on the practice board."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V19",
+    "mode": "retrieved",
+    "question": "I didn’t see any shooting stars this round. What should I enter on my tally sheet?",
+    "expected": "The digit 0.",
+    "evidence": {
+      "logs.md:003": "For a meteor interval with no sightings, write the digit 0 in the count column."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V19",
+    "mode": "oracle",
+    "question": "I didn’t see any shooting stars this round. What should I enter on my tally sheet?",
+    "expected": "The digit 0.",
+    "evidence": {
+      "logs.md:003": "For a meteor interval with no sightings, write the digit 0 in the count column."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V20",
+    "mode": "retrieved",
+    "question": "How do I mark an incorrect satellite total? Where should I put its replacement?",
+    "expected": "Circle the old number and write the new one in the margin.",
+    "evidence": {
+      "logs.md:012": "Correct a satellite count by circling the old number and writing the new number in the margin."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V20",
+    "mode": "oracle",
+    "question": "How do I mark an incorrect satellite total? Where should I put its replacement?",
+    "expected": "Circle the old number and write the new one in the margin.",
+    "evidence": {
+      "logs.md:012": "Correct a satellite count by circling the old number and writing the new number in the margin."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V21",
+    "mode": "retrieved",
+    "question": "Does the text under my illustrations use up any of my word allowance for the planet assignment?",
+    "expected": "Yes. Figure captions count toward the 800 words.",
+    "evidence": {
+      "coursework.md:004": "Keep the planet report to 800 words. Figure captions count toward the limit."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V21",
+    "mode": "oracle",
+    "question": "Does the text under my illustrations use up any of my word allowance for the planet assignment?",
+    "expected": "Yes. Figure captions count toward the 800 words.",
+    "evidence": {
+      "coursework.md:004": "Keep the planet report to 800 words. Figure captions count toward the limit."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V22",
+    "mode": "retrieved",
+    "question": "How long is the Q&A after the satellite presentation?",
+    "expected": "Three minutes.",
+    "evidence": {
+      "coursework.md:008": "Each satellite team has eight minutes to present and three minutes for questions."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V22",
+    "mode": "oracle",
+    "question": "How long is the Q&A after the satellite presentation?",
+    "expected": "Three minutes.",
+    "evidence": {
+      "coursework.md:008": "Each satellite team has eight minutes to present and three minutes for questions."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V23",
+    "mode": "retrieved",
+    "question": "Under OR-17, what is the cutoff for borrowing a scope and where do I pick it up?",
+    "expected": "Apply by 4 pm on Thursday and collect it at the east dome.",
+    "evidence": {
+      "requests.md:001": "Under OR-17, telescope requests must reach the desk by 4 pm on Thursday.",
+      "loans.md:001": "Collect approved telescope loans at the east dome."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V23",
+    "mode": "oracle",
+    "question": "Under OR-17, what is the cutoff for borrowing a scope and where do I pick it up?",
+    "expected": "Apply by 4 pm on Thursday and collect it at the east dome.",
+    "evidence": {
+      "requests.md:001": "Under OR-17, telescope requests must reach the desk by 4 pm on Thursday.",
+      "loans.md:001": "Collect approved telescope loans at the east dome."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V24",
+    "mode": "retrieved",
+    "question": "When do OR-11 tripod requests close, and at which desk do I collect the tripod?",
+    "expected": "At 4 pm on Tuesday. Collect it at the west desk in the east dome.",
+    "evidence": {
+      "requests.md:003": "Under OR-11, tripod requests close at 4 pm on Tuesday.",
+      "loans.md:003": "Collect approved tripod loans at the west desk in the east dome."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V24",
+    "mode": "oracle",
+    "question": "When do OR-11 tripod requests close, and at which desk do I collect the tripod?",
+    "expected": "At 4 pm on Tuesday. Collect it at the west desk in the east dome.",
+    "evidence": {
+      "requests.md:003": "Under OR-11, tripod requests close at 4 pm on Tuesday.",
+      "loans.md:003": "Collect approved tripod loans at the west desk in the east dome."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V25",
+    "mode": "retrieved",
+    "question": "What comes in the survey kit, and which locker holds it?",
+    "expected": "A pocket compass and a folding ruler. Pick them up in locker 62.",
+    "evidence": {
+      "requests.md:012": "A survey kit includes a pocket compass and a folding ruler. The two items travel in one pouch.",
+      "loans.md:010": "The survey kit pouch is ready for pickup in locker 62."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V25",
+    "mode": "oracle",
+    "question": "What comes in the survey kit, and which locker holds it?",
+    "expected": "A pocket compass and a folding ruler. Pick them up in locker 62.",
+    "evidence": {
+      "requests.md:012": "A survey kit includes a pocket compass and a folding ruler. The two items travel in one pouch.",
+      "loans.md:010": "The survey kit pouch is ready for pickup in locker 62."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V26",
+    "mode": "retrieved",
+    "question": "Which map should I take to Cedar Ridge, and what distance does one square on it represent?",
+    "expected": "Take C-14. One square represents 25 metres.",
+    "evidence": {
+      "fieldwork.md:011": "For the Cedar Ridge trip, bring the map marked C-14. It shows the path past the quarry.",
+      "logs.md:009": "On field map C-14, one printed square represents 25 metres on the ground."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V26",
+    "mode": "oracle",
+    "question": "Which map should I take to Cedar Ridge, and what distance does one square on it represent?",
+    "expected": "Take C-14. One square represents 25 metres.",
+    "evidence": {
+      "fieldwork.md:011": "For the Cedar Ridge trip, bring the map marked C-14. It shows the path past the quarry.",
+      "logs.md:009": "On field map C-14, one printed square represents 25 metres on the ground."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V27",
+    "mode": "retrieved",
+    "question": "For the Birch Ridge trip, what is the map code and how many metres does each square cover?",
+    "expected": "B-41. One square represents 50 metres.",
+    "evidence": {
+      "fieldwork.md:012": "For the Birch Ridge trip, bring the map marked B-41. It shows the path past the pond.",
+      "logs.md:010": "On field map B-41, one printed square represents 50 metres on the ground."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V27",
+    "mode": "oracle",
+    "question": "For the Birch Ridge trip, what is the map code and how many metres does each square cover?",
+    "expected": "B-41. One square represents 50 metres.",
+    "evidence": {
+      "fieldwork.md:012": "For the Birch Ridge trip, bring the map marked B-41. It shows the path past the pond.",
+      "logs.md:010": "On field map B-41, one printed square represents 50 metres on the ground."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V28",
+    "mode": "retrieved",
+    "question": "How many frames go into a planet stack, and what file format should I export it in?",
+    "expected": "Use 42 frames and export as PNG.",
+    "evidence": {
+      "imaging.md:004": "Capture 42 frames for one planet stack. Discard the separate focus test before counting.",
+      "imaging.md:008": "Export the finished planet stack as a PNG file. Crop it to a square."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V28",
+    "mode": "oracle",
+    "question": "How many frames go into a planet stack, and what file format should I export it in?",
+    "expected": "Use 42 frames and export as PNG.",
+    "evidence": {
+      "imaging.md:004": "Capture 42 frames for one planet stack. Discard the separate focus test before counting.",
+      "imaging.md:008": "Export the finished planet stack as a PNG file. Crop it to a square."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V29",
+    "mode": "retrieved",
+    "question": "For meteor counts, how long does each row cover and which time system should I use?",
+    "expected": "Each row covers 15 minutes. Use local time.",
+    "evidence": {
+      "logs.md:001": "In the meteor count exercise, start a new row every 15 minutes.",
+      "logs.md:005": "Record meteor sightings in local time. Put the time zone at the top of the sheet."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V29",
+    "mode": "oracle",
+    "question": "For meteor counts, how long does each row cover and which time system should I use?",
+    "expected": "Each row covers 15 minutes. Use local time.",
+    "evidence": {
+      "logs.md:001": "In the meteor count exercise, start a new row every 15 minutes.",
+      "logs.md:005": "Record meteor sightings in local time. Put the time zone at the top of the sheet."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V30",
+    "mode": "retrieved",
+    "question": "When is the planet report due and what should I attach to it?",
+    "expected": "It is due at 5 pm on the second Friday after the imaging lab. Attach a printout of the finished planet stack.",
+    "evidence": {
+      "coursework.md:002": "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+      "coursework.md:006": "Attach a printout of the finished planet stack to the planet report."
+    },
+    "actual": [
+      "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+      "Attach a printout of the finished planet stack to the planet report."
+    ],
+    "citations": [
+      {
+        "id": "coursework.md:002",
+        "answer": "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+        "quote": "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      },
+      {
+        "id": "coursework.md:006",
+        "answer": "Attach a printout of the finished planet stack to the planet report.",
+        "quote": "Attach a printout of the finished planet stack to the planet report.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V30",
+    "mode": "oracle",
+    "question": "When is the planet report due and what should I attach to it?",
+    "expected": "It is due at 5 pm on the second Friday after the imaging lab. Attach a printout of the finished planet stack.",
+    "evidence": {
+      "coursework.md:002": "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+      "coursework.md:006": "Attach a printout of the finished planet stack to the planet report."
+    },
+    "actual": [
+      "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+      "Attach a printout of the finished planet stack to the planet report."
+    ],
+    "citations": [
+      {
+        "id": "coursework.md:002",
+        "answer": "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+        "quote": "The planet report is due at 5 pm on the second Friday after the imaging lab.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      },
+      {
+        "id": "coursework.md:006",
+        "answer": "Attach a printout of the finished planet stack to the planet report.",
+        "quote": "Attach a printout of the finished planet stack to the planet report.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V31",
+    "mode": "retrieved",
+    "question": "How much is the deposit for an OR-17 telescope loan?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V31",
+    "mode": "oracle",
+    "question": "How much is the deposit for an OR-17 telescope loan?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V32",
+    "mode": "retrieved",
+    "question": "What is the combination for locker 26 where I collect the starter kit?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V32",
+    "mode": "oracle",
+    "question": "What is the combination for locker 26 where I collect the starter kit?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V33",
+    "mode": "retrieved",
+    "question": "What does a return ticket on the Birch Ridge shuttle cost?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V33",
+    "mode": "oracle",
+    "question": "What does a return ticket on the Birch Ridge shuttle cost?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V34",
+    "mode": "retrieved",
+    "question": "Which camera brand is used in the IM-42 planet drill?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V34",
+    "mode": "oracle",
+    "question": "Which camera brand is used in the IM-42 planet drill?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V35",
+    "mode": "retrieved",
+    "question": "Which colour of ink should I use for the meteor count sheet?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V35",
+    "mode": "oracle",
+    "question": "Which colour of ink should I use for the meteor count sheet?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V36",
+    "mode": "retrieved",
+    "question": "How many marks do I lose for submitting the lunar report one day late?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V36",
+    "mode": "oracle",
+    "question": "How many marks do I lose for submitting the lunar report one day late?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V37",
+    "mode": "retrieved",
+    "question": "What’s the earliest date I can submit an OR-77 binocular request?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V37",
+    "mode": "oracle",
+    "question": "What’s the earliest date I can submit an OR-77 binocular request?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V38",
+    "mode": "retrieved",
+    "question": "How many spare batteries come with a camera loan?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V38",
+    "mode": "oracle",
+    "question": "How many spare batteries come with a camera loan?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V39",
+    "mode": "retrieved",
+    "question": "How long is the shuttle ride from the library to Cedar Ridge?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V39",
+    "mode": "oracle",
+    "question": "How long is the shuttle ride from the library to Cedar Ridge?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V40",
+    "mode": "retrieved",
+    "question": "What resolution should I use when exporting the lunar stack as a TIFF?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V40",
+    "mode": "oracle",
+    "question": "What resolution should I use when exporting the lunar stack as a TIFF?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V41",
+    "mode": "retrieved",
+    "question": "How many satellite observation intervals fit on one count sheet?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V41",
+    "mode": "oracle",
+    "question": "How many satellite observation intervals fit on one count sheet?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V42",
+    "mode": "retrieved",
+    "question": "What percentage of my course grade is the planet report worth?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "V42",
+    "mode": "oracle",
+    "question": "What percentage of my course grade is the planet report worth?",
+    "expected": "not in the notes",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  }
+]

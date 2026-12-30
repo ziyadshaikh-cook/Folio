@@ -1,0 +1,491 @@
+[
+  {
+    "id": "P01",
+    "mode": "retrieved",
+    "question": "When should I return borrowed microphones?",
+    "expected": "By noon on Monday.",
+    "evidence": {
+      "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P01",
+    "mode": "oracle",
+    "question": "When should I return borrowed microphones?",
+    "expected": "By noon on Monday.",
+    "evidence": {
+      "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P02",
+    "mode": "retrieved",
+    "question": "Where do spare cables hang?",
+    "expected": "On brass hooks behind the control room door.",
+    "evidence": {
+      "studio.txt:007": "Spare cables hang on brass hooks behind the control room door."
+    },
+    "actual": [
+      "behind the control room door"
+    ],
+    "citations": [
+      {
+        "id": "studio.txt:007",
+        "answer": "behind the control room door",
+        "quote": "Spare cables hang on brass hooks behind the control room door.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P02",
+    "mode": "oracle",
+    "question": "Where do spare cables hang?",
+    "expected": "On brass hooks behind the control room door.",
+    "evidence": {
+      "studio.txt:007": "Spare cables hang on brass hooks behind the control room door."
+    },
+    "actual": [
+      "behind the control room door"
+    ],
+    "citations": [
+      {
+        "id": "studio.txt:007",
+        "answer": "behind the control room door",
+        "quote": "Spare cables hang on brass hooks behind the control room door.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P03",
+    "mode": "retrieved",
+    "question": "When does the archive backup run?",
+    "expected": "Every Friday at midnight.",
+    "evidence": {
+      "archive.md:007": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+    },
+    "actual": [
+      "The archive backup runs every Friday at midnight"
+    ],
+    "citations": [
+      {
+        "id": "archive.md:007",
+        "answer": "The archive backup runs every Friday at midnight",
+        "quote": "The archive backup runs every Friday at midnight.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P03",
+    "mode": "oracle",
+    "question": "When does the archive backup run?",
+    "expected": "Every Friday at midnight.",
+    "evidence": {
+      "archive.md:007": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight."
+    },
+    "actual": [
+      "The archive backup runs every Friday at midnight"
+    ],
+    "citations": [
+      {
+        "id": "archive.md:007",
+        "answer": "The archive backup runs every Friday at midnight",
+        "quote": "The archive backup runs every Friday at midnight.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P04",
+    "mode": "retrieved",
+    "question": "Who can collect a meal voucher?",
+    "expected": "Volunteers on the overnight shift.",
+    "evidence": {
+      "volunteers.md:008": "Volunteers on the overnight shift can collect a meal voucher from the duty manager."
+    },
+    "actual": [
+      "Volunteers on the overnight shift"
+    ],
+    "citations": [
+      {
+        "id": "volunteers.md:008",
+        "answer": "Volunteers on the overnight shift",
+        "quote": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P04",
+    "mode": "oracle",
+    "question": "Who can collect a meal voucher?",
+    "expected": "Volunteers on the overnight shift.",
+    "evidence": {
+      "volunteers.md:008": "Volunteers on the overnight shift can collect a meal voucher from the duty manager."
+    },
+    "actual": [
+      "Volunteers on the overnight shift"
+    ],
+    "citations": [
+      {
+        "id": "volunteers.md:008",
+        "answer": "Volunteers on the overnight shift",
+        "quote": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P05",
+    "mode": "retrieved",
+    "question": "When must rented mics come back?",
+    "expected": "By noon on Monday.",
+    "evidence": {
+      "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P05",
+    "mode": "oracle",
+    "question": "When must rented mics come back?",
+    "expected": "By noon on Monday.",
+    "evidence": {
+      "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P06",
+    "mode": "retrieved",
+    "question": "Where can I park my bike?",
+    "expected": "At the silver rail in the courtyard.",
+    "evidence": {
+      "volunteers.md:007": "Lock bicycles to the silver rail in the courtyard. Keep the loading bay clear."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P06",
+    "mode": "oracle",
+    "question": "Where can I park my bike?",
+    "expected": "At the silver rail in the courtyard.",
+    "evidence": {
+      "volunteers.md:007": "Lock bicycles to the silver rail in the courtyard. Keep the loading bay clear."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P07",
+    "mode": "retrieved",
+    "question": "Can I take a closed water bottle into the recording room?",
+    "expected": "No. All drinks stay on the kitchen shelf.",
+    "evidence": {
+      "studio.txt:008": "Leave all drinks on the kitchen shelf. Even a sealed flask stays outside the booth."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P07",
+    "mode": "oracle",
+    "question": "Can I take a closed water bottle into the recording room?",
+    "expected": "No. All drinks stay on the kitchen shelf.",
+    "evidence": {
+      "studio.txt:008": "Leave all drinks on the kitchen shelf. Even a sealed flask stays outside the booth."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P08",
+    "mode": "retrieved",
+    "question": "How can I ask for a song to be played?",
+    "expected": "Leave a music request on the studio voicemail by six in the evening.",
+    "evidence": {
+      "programming.md:007": "Listeners can leave music requests on the studio voicemail until six in the evening."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P08",
+    "mode": "oracle",
+    "question": "How can I ask for a song to be played?",
+    "expected": "Leave a music request on the studio voicemail by six in the evening.",
+    "evidence": {
+      "programming.md:007": "Listeners can leave music requests on the studio voicemail until six in the evening."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P09",
+    "mode": "retrieved",
+    "question": "When should a signal check start and what belongs in a photo caption?",
+    "expected": "Fifteen minutes before a live field report. Credit the photographer and include the shoot year.",
+    "evidence": {
+      "field.md:008": "Start a signal check fifteen minutes before a live field report. Read the street name twice.",
+      "archive.md:008": "Credit the photographer in the image caption and include the year of the shoot."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P09",
+    "mode": "oracle",
+    "question": "When should a signal check start and what belongs in a photo caption?",
+    "expected": "Fifteen minutes before a live field report. Credit the photographer and include the shoot year.",
+    "evidence": {
+      "field.md:008": "Start a signal check fifteen minutes before a live field report. Read the street name twice.",
+      "archive.md:008": "Credit the photographer in the image caption and include the year of the shoot."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P10",
+    "mode": "retrieved",
+    "question": "How does Night Ferry end and who selects the poem?",
+    "expected": "A short poem selected by the presenter.",
+    "evidence": {
+      "programming.md:008": "Night Ferry ends with a short poem selected by the presenter."
+    },
+    "actual": [
+      "Night Ferry ends with a short poem selected by the presenter"
+    ],
+    "citations": [
+      {
+        "id": "programming.md:008",
+        "answer": "Night Ferry ends with a short poem selected by the presenter",
+        "quote": "Night Ferry ends with a short poem selected by the presenter.",
+        "source_valid": true,
+        "exact_quote": true,
+        "semantic_support": null
+      }
+    ],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P10",
+    "mode": "oracle",
+    "question": "How does Night Ferry end and who selects the poem?",
+    "expected": "A short poem selected by the presenter.",
+    "evidence": {
+      "programming.md:008": "Night Ferry ends with a short poem selected by the presenter."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P11",
+    "mode": "retrieved",
+    "question": "When does the archive backup run and where should I return borrowed microphones?",
+    "expected": "Friday at midnight and the blue locker.",
+    "evidence": {
+      "archive.md:007": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+      "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P11",
+    "mode": "oracle",
+    "question": "When does the archive backup run and where should I return borrowed microphones?",
+    "expected": "Friday at midnight and the blue locker.",
+    "evidence": {
+      "archive.md:007": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+      "field.md:007": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it."
+    },
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P12",
+    "mode": "retrieved",
+    "question": "How much is the late fee for borrowed microphones?",
+    "expected": "absent",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P12",
+    "mode": "oracle",
+    "question": "How much is the late fee for borrowed microphones?",
+    "expected": "absent",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P13",
+    "mode": "retrieved",
+    "question": "What is the Wi-Fi password?",
+    "expected": "absent",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P13",
+    "mode": "oracle",
+    "question": "What is the Wi-Fi password?",
+    "expected": "absent",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P14",
+    "mode": "retrieved",
+    "question": "Wheelchair rental prices?",
+    "expected": "absent",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  },
+  {
+    "id": "P14",
+    "mode": "oracle",
+    "question": "Wheelchair rental prices?",
+    "expected": "absent",
+    "evidence": {},
+    "actual": "not in the notes",
+    "citations": [],
+    "decision": null,
+    "failure": null,
+    "supported_claims": null,
+    "notes": ""
+  }
+]
