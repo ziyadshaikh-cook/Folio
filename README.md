@@ -164,6 +164,38 @@ On P11, Keywords ranked the microphone rule first and the backup rule second. Bo
 
 GitHub Actions runs the Windows/Python 3.12 locked base environment, lint, formatting, and the test suite on pushes and pull requests. Tests compare the practice report with the frozen baseline and exercise the paired answer evaluation with deterministic local fixtures. Optional real search-model tests report skips when their weights are absent. Live Ollama evaluation runs locally.
 
+## Keyword search from a notebook
+
+Install the project dependencies above. From the project directory, start the local API in PowerShell and keep the terminal open:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+In a notebook on the same computer:
+
+```python
+import requests
+
+response = requests.post(
+    "http://127.0.0.1:8000/search",
+    json={
+        "collection": "private",
+        "filename": "your-book.pdf",
+        "query": "visual thinking",
+    },
+    timeout=60,
+)
+response.raise_for_status()
+data = response.json()
+for hit in data["results"]:
+    print(hit["filename"], "page", hit["page"], "paragraph", hit["number"], hit["text"])
+for warning in data["warnings"]:
+    print(warning)
+```
+
+Use the exact filename shown under **My notes**. Omit `filename` to search all private notes. Use `"collection": "harborlight"` and omit the filename to search the demo. The API reads the selected files on each request, ranks with Keywords, and returns up to three passages. An empty results list means no keyword matched. The service has no login; keep the loopback address when starting it. Stop it with Ctrl+C.
+
 ## Retrieval evaluation
 
 **[Reranking comparison](benchmarks/reranked.md)** · See where the second pass gained or lost evidence, how long searches took and how much memory each method used.
