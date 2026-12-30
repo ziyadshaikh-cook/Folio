@@ -123,3 +123,16 @@ def test_load_runner_stops_before_first_request_on_low_memory(monkeypatch):
     monkeypatch.setattr(load_test, "send", lambda *args: pytest.fail("Must not send"))
     result = load_test.run([1], 1, ["keyword"])
     assert not result["completed"] and not result["workloads"]
+
+
+def test_parity_locates_draft_changes(monkeypatch):
+    import answer_parity
+
+    replies = iter([[], [{"source": 1, "answer": "Monday"}], [], []] * 14)
+    monkeypatch.setattr(answers, "chat", lambda p: next(replies))
+    report = answer_parity.compare()
+    assert all(
+        "prompt" not in r["varied"] and "results" not in r["varied"]
+        for r in report["rows"]
+    )
+    assert "draft" in report["rows"][0]["within_setting"]

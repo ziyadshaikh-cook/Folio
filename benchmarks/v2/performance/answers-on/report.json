@@ -1,0 +1,209 @@
+{
+  "environment": {
+    "utc": "2026-12-30T20:38:37.648019+00:00",
+    "commit": "817c07cd62e7d51dc64a72b8d5845060fcbc71bd",
+    "source_sha256": "9b01168ed13186f6cdaf770ab00af64c5968741d4cee3ef939f1a3b53c9fc5f7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.5.5",
+      "fastapi": "0.170.4",
+      "uvicorn": "0.58.0",
+      "tokenizers": "0.23.3"
+    },
+    "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "shortlist": 20,
+    "rrf_k": 60,
+    "depth": 20,
+    "k": 3
+  },
+  "reuse_demo": true,
+  "dataset_sha256": "eaa80d7e34d2630625b4e19577325e10e1e853e3c8fec2961e37eeda97efadd7",
+  "requests_per_level": 14,
+  "timeout_s": 100,
+  "cold": {
+    "bm25_answer": {
+      "ms": 926.766000000498,
+      "status": "200",
+      "stages": {
+        "load": 1.3632000009238254,
+        "retrieval": 0.40919999810284935,
+        "rewrite": 0.0,
+        "context": 0.02769999991869554,
+        "generation": 887.14550000077,
+        "verification": 0.5261000005702954,
+        "query_preprocessing": 0.011500000255182385,
+        "queue": 0.0035000011848751456,
+        "discovery": 0.2762000003713183,
+        "file_read": 0.48179999794228934,
+        "parsing": 0.12739999874611385,
+        "index_build": 0.41250000140280463,
+        "bm25_build": 0.7934999994176906,
+        "bm25": 0.3992000019934494,
+        "instruction_filter": 0.02769999991869554,
+        "total": 890.4122000021744
+      },
+      "rewrite": "disabled",
+      "answer": "refused",
+      "signature": "1680ac06082bf414de0bedb075500fe7270b134fa526adb67eb41f3dc4458bb5"
+    }
+  },
+  "workloads": [
+    {
+      "workload": "bm25_answer",
+      "users": 1,
+      "status": {
+        "200": 14
+      },
+      "latency_ms": {
+        "samples": 14,
+        "median": 751.2523000004876,
+        "p95": 987.5432999979239,
+        "p99": null,
+        "max": 987.5432999979239
+      },
+      "stage_ms": {
+        "bm25": {
+          "samples": 14,
+          "median": 0.2848999993148027,
+          "p95": 0.438300001405878,
+          "p99": null,
+          "max": 0.438300001405878
+        },
+        "context": {
+          "samples": 14,
+          "median": 0.03405000097700395,
+          "p95": 0.07230000119307078,
+          "p99": null,
+          "max": 0.07230000119307078
+        },
+        "discovery": {
+          "samples": 14,
+          "median": 0.6102000006649178,
+          "p95": 0.7337999995797873,
+          "p99": null,
+          "max": 0.7337999995797873
+        },
+        "file_read": {
+          "samples": 14,
+          "median": 1.3339499982976122,
+          "p95": 1.5865999994275626,
+          "p99": null,
+          "max": 1.5865999994275626
+        },
+        "generation": {
+          "samples": 13,
+          "median": 781.0458999992989,
+          "p95": 980.0194000017655,
+          "p99": null,
+          "max": 980.0194000017655
+        },
+        "index_build": {
+          "samples": 14,
+          "median": 0.5473999990499578,
+          "p95": 0.7671999992453493,
+          "p99": null,
+          "max": 0.7671999992453493
+        },
+        "instruction_filter": {
+          "samples": 13,
+          "median": 0.01759999940986745,
+          "p95": 0.027700003556674346,
+          "p99": null,
+          "max": 0.027700003556674346
+        },
+        "load": {
+          "samples": 14,
+          "median": 2.9593500003102235,
+          "p95": 3.2725000019127037,
+          "p99": null,
+          "max": 3.2725000019127037
+        },
+        "parsing": {
+          "samples": 14,
+          "median": 0.28235000172571745,
+          "p95": 0.32860000646905974,
+          "p99": null,
+          "max": 0.32860000646905974
+        },
+        "query_preprocessing": {
+          "samples": 14,
+          "median": 0.016149999282788485,
+          "p95": 0.023600001441081986,
+          "p99": null,
+          "max": 0.023600001441081986
+        },
+        "queue": {
+          "samples": 14,
+          "median": 0.004999999873689376,
+          "p95": 0.007099999493220821,
+          "p99": null,
+          "max": 0.007099999493220821
+        },
+        "retrieval": {
+          "samples": 14,
+          "median": 0.2963999995699851,
+          "p95": 0.456300000223564,
+          "p99": null,
+          "max": 0.456300000223564
+        },
+        "rewrite": {
+          "samples": 14,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": null,
+          "max": 0.0
+        },
+        "total": {
+          "samples": 14,
+          "median": 747.9363499987812,
+          "p95": 983.993300000293,
+          "p99": null,
+          "max": 983.993300000293
+        },
+        "verification": {
+          "samples": 13,
+          "median": 0.23220000002766028,
+          "p95": 0.40190000072470866,
+          "p99": null,
+          "max": 0.40190000072470866
+        }
+      },
+      "requests_per_second": 1.4302134887844322,
+      "failures": {
+        "numerator": 0,
+        "denominator": 14,
+        "percent": 0.0
+      },
+      "timeouts": {
+        "numerator": 0,
+        "denominator": 14,
+        "percent": 0.0
+      },
+      "answers": {
+        "refused": 9,
+        "verified": 5
+      },
+      "rewrites": {
+        "disabled": 14
+      },
+      "output_sha256": "11398394b49b79e4ffeacafaea4d272cee94767fe42f01fa7eb1bb9453ceb49e",
+      "cpu_percent_of_host": 0.1197165308692326,
+      "peak_process_mib": 56.81640625,
+      "available_before_mib": 2212.3671875,
+      "counters": {
+        "folio_requests_total{operation=\"answer\",status=\"200\"}": 14,
+        "folio_refusals_total": 9,
+        "folio_cache_total{cache=\"demo\",result=\"hit\"}": 14
+      }
+    }
+  ],
+  "completed": true,
+  "startup_ms": 40.78309999749763
+}

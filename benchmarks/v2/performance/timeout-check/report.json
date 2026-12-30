@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "utc": "2026-12-30T20:39:12.448981+00:00",
+    "commit": "817c07cd62e7d51dc64a72b8d5845060fcbc71bd",
+    "source_sha256": "9b01168ed13186f6cdaf770ab00af64c5968741d4cee3ef939f1a3b53c9fc5f7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.5.5",
+      "fastapi": "0.170.4",
+      "uvicorn": "0.58.0",
+      "tokenizers": "0.23.3"
+    },
+    "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "shortlist": 20,
+    "rrf_k": 60,
+    "depth": 20,
+    "k": 3
+  },
+  "reuse_demo": false,
+  "dataset_sha256": "eaa80d7e34d2630625b4e19577325e10e1e853e3c8fec2961e37eeda97efadd7",
+  "requests_per_level": 1,
+  "timeout_s": 0.001,
+  "cold": {
+    "answer": {
+      "ms": 44.171199999254895,
+      "status": "timeout",
+      "stages": {},
+      "rewrite": null,
+      "answer": null,
+      "signature": "17e71049fd76b89c32c5293018486569fa5026bbf4f5ad16d82804780a8857dc"
+    }
+  },
+  "workloads": [],
+  "completed": false,
+  "startup_ms": 53.6500000016531,
+  "stop": "First request failed."
+}
