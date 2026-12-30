@@ -1,3 +1,5 @@
+<img src="docs/folio-logo.svg" alt="Folio logo: folded pages forming an F" width="84" height="84">
+
 # Folio · Hybrid Offline Passage Retrieval with Citation-Grounded Answer Extraction
 
 Folio searches PDFs, Word documents, Markdown and text notes on your computer. It compares keyword and semantic search, combines their rankings, and can rerank the results with a local model. Each passage links the evidence to its filename, paragraph and, for PDFs, page number. An optional experimental answer mode selects short phrases from the retrieved text and shows the supporting quotes.
@@ -7,6 +9,20 @@ Folio searches PDFs, Word documents, Markdown and text notes on your computer. I
 **[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
 
 **Looking for a book?** Put it directly in [`private_notes/`](private_notes/), then choose **My notes** from the top-right menu. **All files** searches only the selected collection.
+
+## Start the app and API together with Docker Desktop
+
+Start Docker Desktop in Linux container mode and wait for the engine to run. Put your PDFs directly in `private_notes/` (create the folder if needed). From the Folio project folder run:
+
+```powershell
+docker compose up --build -d
+```
+
+Open [Folio](http://127.0.0.1:8501) and select **My notes**, or use the notebook example below with the Docker URL `http://127.0.0.1:8001/search`. Both ports are published only to your computer. If a native Folio service already uses a port, stop it first or set `$env:FOLIO_UI_PORT = "8502"` or `$env:FOLIO_API_PORT = "8002"` before starting Compose and use the corresponding URL.
+
+The first build downloads Python and the base dependencies. Only allowlisted app files and the five fictional Harborlight notes enter the image. Both services read your PDFs through a read-only mount of the same local folder. You can add a PDF on your laptop and click **Reload notes** without rebuilding. Stop both services with `docker compose down`.
+
+The image supports Keywords, BM25 and Literal phrase. For Embeddings, Combined and Reranked, use the native model setup below. Optional answer drafting in Compose requires a running Ollama model reachable from Docker Desktop at `host.docker.internal:11434`.
 
 ## Run on Windows
 
@@ -63,7 +79,7 @@ Keep Ollama running locally. Search as usual, choose an installed answer model a
 
 **Include nearby sentences** considers the paragraph on either side of each of the three search hits within the same file and page. It joins likely PDF sentence continuations within a section and shows the paragraph range in the citation. Each hit contributes up to six sentences ranked by overlap with the question. A shared text budget limits input size. Check the full page if a long sentence or a passage across a page break is missing.
 
-Folio connects directly to `127.0.0.1:11434` without a proxy. It sends the question, headings and numbered sentences from the first result, adding a second result for questions with “and” or multiple question marks. All three results remain visible. This simple rule reduced confusion on validation. It can miss a second fact when the question uses other wording. In default context mode Folio uses complete sentences within the first 1,000 characters of each passage and looks up quotes, filenames and pages locally. Keep the local service and computer private.
+The native app connects directly to `127.0.0.1:11434` without a proxy. It sends the question, headings and numbered sentences from the first result, adding a second result for questions with “and” or multiple question marks. All three results remain visible. This simple rule reduced confusion on validation. It can miss a second fact when the question uses other wording. In default context mode Folio uses complete sentences within the first 1,000 characters of each passage and looks up quotes, filenames and pages locally. Keep the local service and computer private.
 
 Folio checks each source against the supplied passages and verifies the quote and the copied answer text. It looks for up to two shared topic words, requires explicit policy codes and checks complete numeric values, including signs and decimal digits. Two different values for the same label require separate question parts with distinguishing words in the cited sentences. If any claim fails, Folio says **not in the notes**. This means the selected text did not pass these checks. A paraphrase or an answer further down the page can still be valid. A phrase that passes can also refer to the wrong person or time. Check the original passage before using it.
 

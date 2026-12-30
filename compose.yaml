@@ -1,0 +1,26 @@
+name: folio
+x-runtime: &runtime
+  image: folio-local:dev
+  pull_policy: never
+  volumes:
+    - type: bind
+      source: ./private_notes
+      target: /app/private_notes
+      read_only: true
+      bind:
+        create_host_path: false
+
+services:
+  app:
+    <<: *runtime
+    build: .
+    environment:
+      FOLIO_DOCKER_DESKTOP: "1"
+    ports:
+      - "127.0.0.1:${FOLIO_UI_PORT:-8501}:8501"
+  api:
+    <<: *runtime
+    depends_on: [app]
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports:
+      - "127.0.0.1:${FOLIO_API_PORT:-8001}:8000"

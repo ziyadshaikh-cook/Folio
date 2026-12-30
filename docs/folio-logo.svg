@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112" role="img" aria-labelledby="title">
+  <title id="title">Folio — folded pages forming an F</title>
+  <rect x="1" y="1" width="110" height="110" rx="26" fill="#221b39" stroke="#746698" stroke-width="2"/>
+  <path d="M24 35 40 25v54L24 89z" fill="#8b72ef"/>
+  <path d="m32 30 16-10v54L32 84z" fill="#b1a2f8"/>
+  <path d="M40 26h47L76 41H56v10h22L67 66H56v13L40 89z" fill="#f7f2ff"/>
+</svg>

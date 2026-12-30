@@ -1,6 +1,7 @@
 """Optional local extractive answers. Only Folio assigns document citations."""
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
@@ -83,8 +84,13 @@ def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, s
 
 
 def chat(payload: dict) -> list:
-    """Fixed loopback endpoint, no proxy, redirects, tools or model downloads."""
-    conn = HTTPConnection("127.0.0.1", 11434, timeout=90)
+    """Connect directly to the local Ollama service."""
+    host = (
+        "host.docker.internal"
+        if os.getenv("FOLIO_DOCKER_DESKTOP") == "1"
+        else "127.0.0.1"
+    )
+    conn = HTTPConnection(host, 11434, timeout=90)
     try:
         conn.request(
             "POST",

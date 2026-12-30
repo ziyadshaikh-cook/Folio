@@ -36,11 +36,19 @@ def local_chat(monkeypatch):
     conn = Connection()
 
     def connect(host, port, timeout):
-        assert (host, port) == ("127.0.0.1", 11434)
+        conn.endpoint = (host, port)
         return conn
 
     monkeypatch.setattr(answers, "HTTPConnection", connect)
     return conn
+
+
+def test_docker_desktop_routes_chat_to_local_host(monkeypatch, local_chat):
+    from answers import chat
+
+    monkeypatch.setenv("FOLIO_DOCKER_DESKTOP", "1")
+    chat({})
+    assert local_chat.endpoint == ("host.docker.internal", 11434)
 
 
 def test_request_is_cpu_only_and_citations_come_from_the_app(local_chat):
@@ -51,6 +59,7 @@ def test_request_is_cpu_only_and_citations_come_from_the_app(local_chat):
     assert reply[0].answer == "Friday" and reply[0].paragraph == p
     assert reply[0].quote == p.text
     assert local_chat.closed
+    assert local_chat.endpoint == ("127.0.0.1", 11434)
     assert local_chat.payload["options"]["num_gpu"] == 0
     assert local_chat.payload["model"] == "qwen2.5:0.5b"
     assert "personal.pdf" not in str(local_chat.payload)
