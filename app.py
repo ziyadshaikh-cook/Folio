@@ -7,6 +7,7 @@ from html import escape
 
 import streamlit as st
 
+import rewriting
 from answers import AnswerError, draft
 from bm25 import BM25Hit, BM25Index
 from combined import DEPTH, CombinedHit, CombinedIndex
@@ -74,7 +75,10 @@ def result_card(
 ) -> str:
     p = hit.paragraph
     ranks = ""
-    if isinstance(hit, BM25Hit):
+    if isinstance(hit, rewriting.QueryHit):
+        score = f"Query RRF {hit.score:.5f}"
+        ranks = f'<div class="hint">Original {rank_label(hit.original_rank)} · Rewrite {rank_label(hit.rewritten_rank)}</div>'
+    elif isinstance(hit, BM25Hit):
         score = f"BM25 score {hit.score:.5g}"
     elif isinstance(hit, EmbeddingHit):
         score = f"Cosine {hit.score:.3f}"
@@ -350,6 +354,24 @@ def main() -> None:
             filename = selection
 
     query, method = search_controls(demo)
+    modes = {
+        "Disabled": "original",
+        "Rewrite query": "rewrite",
+        "Search original and rewritten": "both",
+    }
+    choice = st.selectbox(
+        "Query rewriting · experimental",
+        list(modes),
+        key="rewrite_mode",
+        width=300,
+        help="Optional local Qwen search. Answers always use your original question.",
+    )
+
+    def run(engine):
+        return rewriting.search(
+            engine, query, modes[choice], filename=filename, method=method
+        )
+
     if not words(query) or len(query) > 500:
         st.html(
             '<p class="empty">Enter a word or question of up to 500 characters.</p>'
@@ -365,11 +387,11 @@ def main() -> None:
                     search = (
                         RerankedIndex(combined) if method == "reranked" else combined
                     )
-                results = search.search(query, filename=filename)
+                result = run(search)
         elif method == "embeddings":
-            results = embedding_index(index, demo).search(query, filename=filename)
+            result = run(embedding_index(index, demo))
         else:
-            results = index.search(query, method, filename=filename)
+            result = run(index)
     except RerankError:
         st.html(
             '<p class="empty">Reranking is unavailable. Check the local cross-encoder '
@@ -390,6 +412,14 @@ def main() -> None:
             "that your Python installation includes SQLite FTS5.</p>"
         )
         return
+    results = result.hits
+    if result.change.status == "applied":
+        with st.expander("Rewritten search query"):
+            st.text(result.change.query)
+    elif result.change.status != "disabled":
+        st.caption(
+            f"Using your original query. Rewrite status · {result.change.status}"
+        )
     if not results:
         st.html(
             '<p class="empty"><b>No matches found.</b> Try fewer words or switch search methods.</p>'

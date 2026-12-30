@@ -13,6 +13,7 @@
 !refusal.py
 !rerank.py
 !retrieval.py
+!rewriting.py
 !style.css
 !.streamlit/
 .streamlit/**
