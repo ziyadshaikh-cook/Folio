@@ -58,3 +58,13 @@ The [CPU run](../benchmarks/v2/performance/cpu/report.json) used 14 warm samples
 | Invalid request | 2 / 7 / 12 | 14 / 8 / 13 | 42/42 rejected |
 
 The single inference slot limits CPU oversubscription. Longer queues explain much of the additional delay. The small sample means p95 equals the maximum for these runs.
+
+### Local generation and rewriting
+
+The [local Qwen run](../benchmarks/v2/performance/ollama/report.json) returned HTTP 200 for all 40 warm requests. Ten searches using both query variants took a median 261 ms with one client and 1,241 ms with five. Ten answer requests took 712 ms and 2,857 ms respectively. Each answer group returned four verified outputs and six refusals. The five-client median queue delay alone was 2,258 ms for answers. Process CPU excludes the separate Ollama service.
+
+A [second capacity check](../benchmarks/v2/performance/ollama-capacity/report.json) repeated both workloads with `--users 1 5 10 --requests 10 --workloads rewrite answer`. Ten clients completed all ten rewrites but one answer request hit the five-second queue bound (HTTP 429). The answer failure rate was 1/10 at that level. The runner stopped as designed. Answer p95 was 5,539 ms across all ten attempts. Prefer one client for local generation. The [one-millisecond deadline check](../benchmarks/v2/performance/timeout-check/report.json) separately timed out on the first request, so it has no warm samples. These two reports intentionally have completed=false.
+
+### Did the optimization preserve answers?
+
+The 14-case BM25 answer runs [with reuse off](../benchmarks/v2/performance/answers-off/report.json) and [with reuse on](../benchmarks/v2/performance/answers-on/report.json) both produced five verified answers and nine refusals. The full output digests differed. Neither aggregate contains enough detail to identify that difference. A [paired diagnostic](../benchmarks/v2/performance/parity/report.json) then ran each of the same 14 questions off, on, on, off. All 14 had identical retrieval, prompt, draft, citation and displayed answer digests across settings. P14 made no model call. Run `python answer_parity.py --run investigate1` to repeat. This uses the FastAPI test client with real local Qwen, wrapping the live call to hash its input and output. It cannot prove deterministic inference or explain the first discrepancy. No answer speedup or semantic quality gain is claimed.
