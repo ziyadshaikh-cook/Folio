@@ -59,6 +59,7 @@ def test_profiling_switch_and_timeout(monkeypatch):
 
 
 def test_small_bounded_load_report_has_no_persisted_queries(monkeypatch):
+    monkeypatch.setattr(load_test, "available", lambda: 2048)
     with pytest.raises(ValueError):
         load_test.run([11], 2, ["keyword"])
     with pytest.raises(ValueError):
@@ -115,3 +116,10 @@ def test_optional_demo_bm25_reuses_only_identical_content(monkeypatch, tmp_path)
     monkeypatch.delenv("FOLIO_REUSE_DEMO")
     client.post("/search", json=data)
     assert len(builds) == 5
+
+
+def test_load_runner_stops_before_first_request_on_low_memory(monkeypatch):
+    monkeypatch.setattr(load_test, "available", lambda: 512)
+    monkeypatch.setattr(load_test, "send", lambda *args: pytest.fail("Must not send"))
+    result = load_test.run([1], 1, ["keyword"])
+    assert not result["completed"] and not result["workloads"]

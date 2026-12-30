@@ -1,16 +1,48 @@
 """Document and retrieval lifecycle for local clients. Caller owns session state."""
 
+import os
 from contextlib import ExitStack, closing
+from threading import Lock
+from time import monotonic
 
 import embeddings
 import retrieval
 import rewriting
 from bm25 import BM25Index
 from combined import CombinedIndex
-from profiling import stage
+from profiling import event, stage
 from rerank import RerankedIndex
 
 METHODS = ("keyword", "phrase", "bm25", "embeddings", "combined", "reranked")
+
+
+class DemoBM25:
+    """One opt-in read-only demo database. Hold the lock only for lexical search."""
+
+    def __init__(self):
+        self.lock = Lock()
+        self.db = None
+        self.expires = 0.0
+
+    def search(self, index, query, filename):
+        with self.lock:
+            if (
+                self.db is None
+                or monotonic() >= self.expires
+                or self.db.paragraphs != index.paragraphs
+            ):
+                event("demo_miss")
+                db = BM25Index(index.paragraphs.values())
+                if self.db is not None:
+                    self.db.close()
+                self.db = db
+                self.expires = monotonic() + 300
+            else:
+                event("demo_hit")
+            return rewriting.search(self.db, query, filename=filename)
+
+
+DEMO_BM25 = DemoBM25()
 
 
 class UnknownFile(ValueError):
@@ -103,6 +135,17 @@ def search(
 ):
     if method not in METHODS:
         raise ValueError("Unsupported search method.")
+    if (
+        demo
+        and state is None
+        and method == "bm25"
+        and mode == "original"
+        and os.getenv("FOLIO_REUSE_DEMO") == "1"
+        and len(index.paragraphs) <= 500
+        and sum(len(p.text) + len(p.heading) for p in index.paragraphs.values())
+        <= 500000
+    ):
+        return DEMO_BM25.search(index, question, filename)
     with ExitStack() as stack:
         engine = index
         if method in {"bm25", "combined", "reranked"}:
