@@ -126,7 +126,12 @@ class Index:
                 self.postings[word].add(pid)
 
     def search(
-        self, query: str, method: str = "keyword", *, filename: str | None = None
+        self,
+        query: str,
+        method: str = "keyword",
+        *,
+        filename: str | None = None,
+        limit: int = TOP_K,
     ) -> list[Hit]:
         terms = words(query)
         if not terms:
@@ -151,4 +156,6 @@ class Index:
             raise ValueError("Unknown search method")
 
         ranked = sorted(scores, key=lambda pid: (-scores[pid], pid))
-        return [Hit(self.paragraphs[pid], scores[pid]) for pid in ranked[:TOP_K]]
+        return [
+            Hit(self.paragraphs[pid], scores[pid]) for pid in ranked[: max(0, limit)]
+        ]

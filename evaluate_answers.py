@@ -129,7 +129,52 @@ def report(model):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=(MODEL, "llama3.2"), default=MODEL)
-    results = report(parser.parse_args().model)
+    import rag_eval
+    from compare import METHODS, SPLITS
+    from experiments import directory, write
+
+    parser.add_argument("--split", choices=SPLITS)
+    parser.add_argument("--method", choices=METHODS, default="keyword")
+    parser.add_argument("--nearby", action="store_true")
+    parser.add_argument("--repair", action="store_true")
+    parser.add_argument("--run")
+    parser.add_argument("--grade", action="store_true")
+    args = parser.parse_args()
+    if args.run:
+        path = directory("answers", args.run)
+        if args.grade:
+
+            def read(name):
+                f = path / name
+                if f.is_symlink():
+                    parser.error("Linked review file.")
+                return json.loads(f.read_text(encoding="utf8"))
+
+            scores = rag_eval.grade(read("report.json"), read("review.json"))
+            print(json.dumps(scores, indent=2))
+            raise SystemExit(0)
+        if path.exists() or not args.split:
+            parser.error("Choose a new run name and a development split.")
+        results = rag_eval.evaluate(
+            args.split, args.method, args.model, args.nearby, args.repair
+        )
+        write(path / "report.json", results)
+        write(path / "review.json", rag_eval.review_rows(results))
+        print(json.dumps(results["summary"], indent=2))
+        raise SystemExit(
+            int(
+                any(results["summary"][a]["errors"]["numerator"] for a in rag_eval.ARMS)
+            )
+        )
+    if (
+        args.split
+        or args.grade
+        or args.method != "keyword"
+        or args.nearby
+        or args.repair
+    ):
+        parser.error("Provide --run NAME for v2.")
+    results = report(args.model)
     print(json.dumps(results, indent=2))
     raise SystemExit(
         int(

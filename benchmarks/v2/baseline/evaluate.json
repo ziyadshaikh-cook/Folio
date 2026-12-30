@@ -1,0 +1,531 @@
+{
+  "cases": [
+    {
+      "id": "P01",
+      "kind": "direct",
+      "question": "When should I return borrowed microphones?",
+      "answer": "By noon on Monday.",
+      "evidence": [
+        {
+          "id": "field.md:007",
+          "file": "field.md",
+          "heading": "Microphone returns"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "field.md:007",
+          "filename": "field.md",
+          "number": 7,
+          "heading": "Microphone returns",
+          "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+          "score": 3
+        },
+        {
+          "id": "field.md:002",
+          "filename": "field.md",
+          "number": 2,
+          "heading": "Weather cover",
+          "text": "Slip the yellow sleeve over the mixer when rain starts. Leave the vents clear.",
+          "score": 1
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P02",
+      "kind": "direct",
+      "question": "Where do spare cables hang?",
+      "answer": "On brass hooks behind the control room door.",
+      "evidence": [
+        {
+          "id": "studio.txt:007",
+          "file": "studio.txt",
+          "heading": "Spare cables"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "studio.txt:007",
+          "filename": "studio.txt",
+          "number": 7,
+          "heading": "Spare cables",
+          "text": "Spare cables hang on brass hooks behind the control room door.",
+          "score": 3
+        },
+        {
+          "id": "field.md:001",
+          "filename": "field.md",
+          "number": 1,
+          "heading": "Loan kits",
+          "text": "Each loan kit includes a handheld recorder, a windscreen and two spare batteries.",
+          "score": 1
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P03",
+      "kind": "direct",
+      "question": "When does the archive backup run?",
+      "answer": "Every Friday at midnight.",
+      "evidence": [
+        {
+          "id": "archive.md:007",
+          "file": "archive.md",
+          "heading": "Backup schedule"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "archive.md:007",
+          "filename": "archive.md",
+          "number": 7,
+          "heading": "Backup schedule",
+          "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+          "score": 3
+        },
+        {
+          "id": "archive.md:003",
+          "filename": "archive.md",
+          "number": 3,
+          "heading": "Tape loans",
+          "text": "Only the archive steward may take an original reel out of the building.",
+          "score": 2
+        },
+        {
+          "id": "field.md:002",
+          "filename": "field.md",
+          "number": 2,
+          "heading": "Weather cover",
+          "text": "Slip the yellow sleeve over the mixer when rain starts. Leave the vents clear.",
+          "score": 2
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P04",
+      "kind": "direct",
+      "question": "Who can collect a meal voucher?",
+      "answer": "Volunteers on the overnight shift.",
+      "evidence": [
+        {
+          "id": "volunteers.md:008",
+          "file": "volunteers.md",
+          "heading": "Meal vouchers"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "volunteers.md:008",
+          "filename": "volunteers.md",
+          "number": 8,
+          "heading": "Meal vouchers",
+          "text": "Volunteers on the overnight shift can collect a meal voucher from the duty manager.",
+          "score": 5
+        },
+        {
+          "id": "archive.md:006",
+          "filename": "archive.md",
+          "number": 6,
+          "heading": "Oral history",
+          "text": "Each oral history interview needs a written transcript before it can enter the permanent collection.",
+          "score": 2
+        },
+        {
+          "id": "archive.md:001",
+          "filename": "archive.md",
+          "number": 1,
+          "heading": "Master recordings",
+          "text": "Save each master recording as a stereo WAV file at 48 kHz. Keep the raw take alongside the finished mix.",
+          "score": 1
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P05",
+      "kind": "paraphrase",
+      "question": "When must rented mics come back?",
+      "answer": "By noon on Monday.",
+      "evidence": [
+        {
+          "id": "field.md:007",
+          "file": "field.md",
+          "heading": "Microphone returns"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "field.md:002",
+          "filename": "field.md",
+          "number": 2,
+          "heading": "Weather cover",
+          "text": "Slip the yellow sleeve over the mixer when rain starts. Leave the vents clear.",
+          "score": 1
+        },
+        {
+          "id": "programming.md:004",
+          "filename": "programming.md",
+          "number": 4,
+          "heading": "Repeat slots",
+          "text": "A rerun must carry the date of its original broadcast in the introduction.",
+          "score": 1
+        },
+        {
+          "id": "volunteers.md:006",
+          "filename": "volunteers.md",
+          "number": 6,
+          "heading": "Interview paperwork",
+          "text": "The producer must deliver signed release forms within two working days of the interview.",
+          "score": 1
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P06",
+      "kind": "paraphrase",
+      "question": "Where can I park my bike?",
+      "answer": "At the silver rail in the courtyard.",
+      "evidence": [
+        {
+          "id": "volunteers.md:007",
+          "file": "volunteers.md",
+          "heading": "Bike parking"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "archive.md:004",
+          "filename": "archive.md",
+          "number": 4,
+          "heading": "Listening booth",
+          "text": "Visitors can hear old shows in the listening booth on Wednesday afternoons.",
+          "score": 1
+        },
+        {
+          "id": "archive.md:006",
+          "filename": "archive.md",
+          "number": 6,
+          "heading": "Oral history",
+          "text": "Each oral history interview needs a written transcript before it can enter the permanent collection.",
+          "score": 1
+        },
+        {
+          "id": "programming.md:007",
+          "filename": "programming.md",
+          "number": 7,
+          "heading": "Music requests",
+          "text": "Listeners can leave music requests on the studio voicemail until six in the evening.",
+          "score": 1
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P07",
+      "kind": "paraphrase",
+      "question": "Can I take a closed water bottle into the recording room?",
+      "answer": "No. All drinks stay on the kitchen shelf.",
+      "evidence": [
+        {
+          "id": "studio.txt:008",
+          "file": "studio.txt",
+          "heading": "Coffee break"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "archive.md:001",
+          "filename": "archive.md",
+          "number": 1,
+          "heading": "Master recordings",
+          "text": "Save each master recording as a stereo WAV file at 48 kHz. Keep the raw take alongside the finished mix.",
+          "score": 4
+        },
+        {
+          "id": "archive.md:006",
+          "filename": "archive.md",
+          "number": 6,
+          "heading": "Oral history",
+          "text": "Each oral history interview needs a written transcript before it can enter the permanent collection.",
+          "score": 3
+        },
+        {
+          "id": "studio.txt:003",
+          "filename": "studio.txt",
+          "number": 3,
+          "heading": "Quiet light",
+          "text": "A pulsing violet lamp means a recording is in progress. Wait in the corridor until it goes dark.",
+          "score": 3
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P08",
+      "kind": "paraphrase",
+      "question": "How can I ask for a song to be played?",
+      "answer": "Leave a music request on the studio voicemail by six in the evening.",
+      "evidence": [
+        {
+          "id": "programming.md:007",
+          "file": "programming.md",
+          "heading": "Music requests"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "archive.md:006",
+          "filename": "archive.md",
+          "number": 6,
+          "heading": "Oral history",
+          "text": "Each oral history interview needs a written transcript before it can enter the permanent collection.",
+          "score": 2
+        },
+        {
+          "id": "field.md:004",
+          "filename": "field.md",
+          "number": 4,
+          "heading": "Travel claims",
+          "text": "Submit bus tickets to the treasurer within fourteen days of a reporting trip.",
+          "score": 2
+        },
+        {
+          "id": "studio.txt:002",
+          "filename": "studio.txt",
+          "number": 2,
+          "heading": "Guest limit",
+          "text": "Studio B has seats for three guests in addition to the host.",
+          "score": 2
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P09",
+      "kind": "two_passage",
+      "question": "When should a signal check start and what belongs in a photo caption?",
+      "answer": "Fifteen minutes before a live field report. Credit the photographer and include the shoot year.",
+      "evidence": [
+        {
+          "id": "field.md:008",
+          "file": "field.md",
+          "heading": "Signal checks"
+        },
+        {
+          "id": "archive.md:008",
+          "file": "archive.md",
+          "heading": "Photo credits"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "archive.md:008",
+          "filename": "archive.md",
+          "number": 8,
+          "heading": "Photo credits",
+          "text": "Credit the photographer in the image caption and include the year of the shoot.",
+          "score": 4
+        },
+        {
+          "id": "field.md:008",
+          "filename": "field.md",
+          "number": 8,
+          "heading": "Signal checks",
+          "text": "Start a signal check fifteen minutes before a live field report. Read the street name twice.",
+          "score": 4
+        },
+        {
+          "id": "archive.md:002",
+          "filename": "archive.md",
+          "number": 2,
+          "heading": "Catalogue numbers",
+          "text": "Catalogue numbers start with HR, followed by the broadcast year and a four-digit sequence.",
+          "score": 3
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P10",
+      "kind": "paraphrase",
+      "question": "How does Night Ferry end and who selects the poem?",
+      "answer": "A short poem selected by the presenter.",
+      "evidence": [
+        {
+          "id": "programming.md:008",
+          "file": "programming.md",
+          "heading": "Night ferry"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "programming.md:008",
+          "filename": "programming.md",
+          "number": 8,
+          "heading": "Night ferry",
+          "text": "Night Ferry ends with a short poem selected by the presenter.",
+          "score": 4
+        },
+        {
+          "id": "archive.md:002",
+          "filename": "archive.md",
+          "number": 2,
+          "heading": "Catalogue numbers",
+          "text": "Catalogue numbers start with HR, followed by the broadcast year and a four-digit sequence.",
+          "score": 2
+        },
+        {
+          "id": "archive.md:008",
+          "filename": "archive.md",
+          "number": 8,
+          "heading": "Photo credits",
+          "text": "Credit the photographer in the image caption and include the year of the shoot.",
+          "score": 2
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P11",
+      "kind": "two_passage",
+      "question": "When does the archive backup run and where should I return borrowed microphones?",
+      "answer": "Friday at midnight and the blue locker.",
+      "evidence": [
+        {
+          "id": "archive.md:007",
+          "file": "archive.md",
+          "heading": "Backup schedule"
+        },
+        {
+          "id": "field.md:007",
+          "file": "field.md",
+          "heading": "Microphone returns"
+        }
+      ],
+      "keyword": [
+        {
+          "id": "field.md:007",
+          "filename": "field.md",
+          "number": 7,
+          "heading": "Microphone returns",
+          "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+          "score": 4
+        },
+        {
+          "id": "archive.md:007",
+          "filename": "archive.md",
+          "number": 7,
+          "heading": "Backup schedule",
+          "text": "The archive backup runs every Friday at midnight. Leave the transfer drive connected overnight.",
+          "score": 3
+        },
+        {
+          "id": "archive.md:002",
+          "filename": "archive.md",
+          "number": 2,
+          "heading": "Catalogue numbers",
+          "text": "Catalogue numbers start with HR, followed by the broadcast year and a four-digit sequence.",
+          "score": 2
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P12",
+      "kind": "unanswerable",
+      "question": "How much is the late fee for borrowed microphones?",
+      "answer": "absent",
+      "evidence": [],
+      "keyword": [
+        {
+          "id": "field.md:007",
+          "filename": "field.md",
+          "number": 7,
+          "heading": "Microphone returns",
+          "text": "Return borrowed microphones to the blue locker by noon on Monday. Coil each cable loosely before packing it.",
+          "score": 3
+        },
+        {
+          "id": "field.md:006",
+          "filename": "field.md",
+          "number": 6,
+          "heading": "Remote line",
+          "text": "For the harbor parade, reserve the remote line through the engineering desk.",
+          "score": 2
+        },
+        {
+          "id": "programming.md:003",
+          "filename": "programming.md",
+          "number": 3,
+          "heading": "Pitch meetings",
+          "text": "Producers hear ideas for new shows on the first Tuesday of each month.",
+          "score": 2
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P13",
+      "kind": "unanswerable",
+      "question": "What is the Wi-Fi password?",
+      "answer": "absent",
+      "evidence": [],
+      "keyword": [
+        {
+          "id": "studio.txt:003",
+          "filename": "studio.txt",
+          "number": 3,
+          "heading": "Quiet light",
+          "text": "A pulsing violet lamp means a recording is in progress. Wait in the corridor until it goes dark.",
+          "score": 2
+        },
+        {
+          "id": "archive.md:001",
+          "filename": "archive.md",
+          "number": 1,
+          "heading": "Master recordings",
+          "text": "Save each master recording as a stereo WAV file at 48 kHz. Keep the raw take alongside the finished mix.",
+          "score": 1
+        },
+        {
+          "id": "archive.md:002",
+          "filename": "archive.md",
+          "number": 2,
+          "heading": "Catalogue numbers",
+          "text": "Catalogue numbers start with HR, followed by the broadcast year and a four-digit sequence.",
+          "score": 1
+        }
+      ],
+      "phrase": []
+    },
+    {
+      "id": "P14",
+      "kind": "unanswerable",
+      "question": "Wheelchair rental prices?",
+      "answer": "absent",
+      "evidence": [],
+      "keyword": [],
+      "phrase": []
+    }
+  ],
+  "keyword": {
+    "answerable": 11,
+    "complete_at_3": 7,
+    "misses": 4,
+    "unanswerable": 3,
+    "false_positives": 2,
+    "identical_runs": 14
+  },
+  "phrase": {
+    "answerable": 11,
+    "complete_at_3": 0,
+    "misses": 11,
+    "unanswerable": 3,
+    "false_positives": 0,
+    "identical_runs": 14
+  }
+}

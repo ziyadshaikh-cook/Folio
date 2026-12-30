@@ -83,14 +83,17 @@ def sources(question: str, passages: list[Paragraph]) -> list[tuple[Paragraph, s
     return refs
 
 
-def chat(payload: dict) -> list:
-    """Connect directly to the local Ollama service."""
-    host = (
+def local_host():
+    return (
         "host.docker.internal"
         if os.getenv("FOLIO_DOCKER_DESKTOP") == "1"
         else "127.0.0.1"
     )
-    conn = HTTPConnection(host, 11434, timeout=90)
+
+
+def local_json(payload: dict, timeout: float = 90) -> dict:
+    """Connect directly to the local Ollama service."""
+    conn = HTTPConnection(local_host(), 11434, timeout=timeout)
     try:
         conn.request(
             "POST",
@@ -102,14 +105,33 @@ def chat(payload: dict) -> list:
         if response.status != 200:
             raise AnswerError("Local model unavailable.")
         envelope = json.loads(response.read(65536))
-        claims = json.loads(envelope["message"]["content"])["claims"]
-        if not isinstance(claims, list) or not all(isinstance(c, dict) for c in claims):
-            raise AnswerError("Invalid claims.")
-        return claims
+        data = json.loads(envelope["message"]["content"])
+        if not isinstance(data, dict):
+            raise AnswerError("Invalid response.")
+        return data
     except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
         raise AnswerError("Local answer request failed.") from exc
     finally:
         conn.close()
+
+
+def chat(payload: dict) -> list:
+    claims = local_json(payload).get("claims")
+    if not isinstance(claims, list) or not all(isinstance(c, dict) for c in claims):
+        raise AnswerError("Invalid claims.")
+    return claims
+
+
+def generation_options(auto_device=False):
+    return {
+        **({} if auto_device else {"num_gpu": 0}),
+        "num_ctx": 4096 if auto_device else 2048,
+        "num_predict": 160,
+        "temperature": 0,
+        "seed": 42,
+        "num_thread": 4,
+        "repeat_penalty": 1.1,
+    }
 
 
 def draft(
@@ -120,6 +142,7 @@ def draft(
     refs=None,
     model=MODEL,
     auto_device=False,
+    raw_out=None,
 ) -> list[Claim]:
     if model not in (MODEL, "llama3.2"):
         raise ValueError("Unknown local answer model")
@@ -167,17 +190,11 @@ def draft(
                     ),
                 },
             ],
-            "options": {
-                **({} if auto_device else {"num_gpu": 0}),
-                "num_ctx": 4096 if auto_device else 2048,
-                "num_predict": 160,
-                "temperature": 0,
-                "seed": 42,
-                "num_thread": 4,
-                "repeat_penalty": 1.1,
-            },
+            "options": generation_options(auto_device),
         }
     )
+    if raw_out is not None:
+        raw_out.extend(raw)
     result = []
     for item in raw[:2]:
         number, answer = item.get("source"), item.get("answer")
