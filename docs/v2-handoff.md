@@ -110,4 +110,16 @@ All paths in the last row share the benchmarks/v2 prefix. To see individual file
 
 No accounts, remote access, destructive document routes, OCR, cloud telemetry or production deployment. Model availability probes cannot certify usable weights. Instruction filtering remains heuristic. Misleading quotations can pass. Heavy inference is serialized, there is no hard cancellation inside a native model, and repeated CPU benchmarks are sensitive to other work. Private documents are local and unencrypted. Local ports are accessible to other local processes. Model settings, the two test corpora and the small sample size limit generalization.
 
-Before any final run, have reviewers grade both development sheets and inspect meaning changes. Resolve or explicitly accept the recorded answer variability, decide which validation-only configurations to compare, record model digests, freeze the scoring rubric, configuration, environment and release commit, and rerun the container smoke checks on that commit. **Final evaluation remains pending separate authorization.** Never tune against its outcomes.
+### Frozen release candidate
+
+The [release protocol](v2-release.md) freezes code at `a8b0aff`, the model digest, generation options, demo notes, API dependencies and scoring rubric. Only the normal Keyword path is in scope. The [rewrite review](v2-rewriting.md) found changes in meaning. Rewriting and BM25 reuse remain off. The earlier BM25 discrepancy is unresolved and outside the selected configuration. Repeatability on the selected path is evidence for these practice questions only.
+
+| Local check | Result |
+|---|---|
+| Python 3.12.10 | 219 tests passed, no skips, 92.69% statement coverage across 26 modules |
+| Packaging | Both Docker builds passed UI and API health checks. All 32 build and Compose inputs matched the release files. The temporary project used an empty document mount and was removed. |
+| Live container requests | Both builds found the microphone rule with Keywords and BM25 and verified the Friday midnight backup answer. The CPU build also found the rule with Embeddings, Combined and Reranked. |
+| Two native practice rehearsals | 14/14 ranked lists, displayed responses and citations matched between runs. The rankings and displayed text also matched the earlier keyword practice run. |
+| Practice quality | Complete evidence for 7/11 answerable cases, 7/11 false refusals, 3/3 correct refusals. These are existing practice questions and add no independent cases. |
+
+**Pending explicit authorization** for the reserved evaluation and separately for GitHub publication. No hosted CI result is available. The reserved schema remains unverified. Never tune against final outcomes.

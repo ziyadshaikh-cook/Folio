@@ -26,6 +26,13 @@ Append `--methods keyword bm25` for a lightweight run. Each case supplies one lo
 
 Practice accepted two changes, repeated ten questions and rejected two outputs. P05 gained complete evidence in Keywords, BM25 and Combined when the model expanded “mics” to “microphones”. Validation applied 14 changes, repeated 17 and rejected 11. All methods returned results for 12/12 absent facts. Neither gains nor losses in complete evidence occurred on validation. The extra median 385 ms (p95 569 ms) gives no reason to enable rewriting by default.
 
-**Meaning still needs review.** V08 drops “stack” from “planet stack filename”. V26 introduces “square units” in a question about distance. These are warning signs even when the required passage stays in the top three. In a copy of the queries array, compare original and query for each applied change. Mark meaning_preserved true only if the target, requested attribute, scope, numbers and constraints all remain equivalent. Mark false for a change and null for uncertainty. Report true, false and unresolved counts separately. The stored true values for unchanged or fallback rows mean byte-identical search text. No semantic grades are claimed for applied changes.
+**Release review of the 16 applied changes.** A language model compared the saved pairs for target, requested attribute, constraints and scope. The raw runs remain unchanged. Unchanged and rejected queries are excluded from these judgments.
+
+| Split | Equivalent | Changed | Uncertain |
+|---|---|---|---|
+| Practice | 1 (P04) | 0 | 1 (P05) |
+| Validation | 8 (V06, V12, V14, V21, V29, V35, V36, V39) | 5 (V02, V08, V26, V34, V40) | 1 (V03) |
+
+P05 softens “must” to “should”. V03 makes the pickup location ambiguous. V02 asks for a selection process instead of a form ID. V08 drops “stack” from the filename type. V26 changes a distance into square units. V40 asks for the best resolution, which can differ from the required one. V34 still asks about the same camera brand but also asks which drill. Rewriting stays disabled.
 
 **Synthetic loss, outside both splits.** The regression test `test_synthetic_rewrite_can_lose_evidence` replays the actual P05 wording against a new collection. A deadline uses “rented mics” and three distractors use “microphones” and “returned”. Original ranks the deadline first. Rewriting pushes it below all three distractors. Both retains it. This constructed example demonstrates a risk and contributes no benchmark points.

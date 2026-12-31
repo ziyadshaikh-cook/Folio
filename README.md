@@ -6,7 +6,7 @@ Folio searches PDFs, Word documents, Markdown and text notes on your computer. I
 
 **2.0 release candidate** · Keywords remains the default. The interface and local API share search and checked answers. Rewriting, nearby context, citation correction and demo BM25 reuse are opt-in. See the [release evidence and rollback guide](docs/v2-handoff.md), [answer evaluation](docs/v2-evaluation.md), [rewriting comparison](docs/v2-rewriting.md), [API and Docker guide](docs/v2-api.md) and [profiling and load tests](docs/v2-performance.md).
 
-On the fictional validation collection, Keywords found all required passages for 17/30 answerable questions. Even with the right passages supplied directly, local Qwen and the verifier withheld 17/30 answers. This is why search quality, displayed answers and reviewer decisions are recorded separately. [112 evaluations completed](benchmarks/v2/answers/review.md) across practice and validation. **Final evaluation requires separate authorization.**
+On the fictional validation collection, Keywords found all required passages for 17/30 answerable questions. Even with the right passages supplied directly, local Qwen and the verifier withheld 17/30 answers. This is why search quality, displayed answers and reviewer decisions are recorded separately. [112 evaluations completed](benchmarks/v2/answers/review.md) across practice and validation. See the [frozen settings and practice rehearsal](docs/v2-release.md). **Final evaluation requires separate authorization.**
 
 ![A microphone return question leads through local passage ranking to the blue locker rule in field.md, paragraph 007.](docs/folio-passage-retrieval.svg)
 
