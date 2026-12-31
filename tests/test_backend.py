@@ -123,6 +123,12 @@ def test_invalid_citation_and_outage_are_distinct(monkeypatch):
     )
 
 
+def test_public_api_version(monkeypatch):
+    monkeypatch.setattr("api.installed_models", lambda: None)
+    assert client.get("/health").json()["version"] == "2.0.0"
+    assert client.get("/openapi.json").json()["info"]["version"] == "2.0.0"
+
+
 def test_health_and_missing_models(monkeypatch, tmp_path):
     import api
     import embeddings

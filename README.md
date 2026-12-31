@@ -213,7 +213,7 @@ for warning in data["warnings"]:
 
 Use `"collection": "private"` and add `"filename": "your-book.pdf"` to limit a search to one document. Add `"retrieval": "bm25"` to change the ranking. Send the same request to `/answer` for a local draft with citations.
 
-The [API guide](docs/v2-api.md) covers request fields, errors, `/health` and `/metrics`. The API retains the tested build identifier `2.0.0-rc.1` in its health response.
+On `main`, both `/health` and `/openapi.json` report API version `2.0.0`. The [API guide](docs/v2-api.md) covers request fields, errors and local metrics.
 
 ## Retrieval evaluation
 

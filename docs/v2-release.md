@@ -50,7 +50,9 @@ The runner checked the Python sources, parsed demo corpus, rubric, dependency lo
 
 ## Safe rehearsal
 
-Start the local Ollama service. From the repository root, run the following command.
+Use a separate checkout of the original `v2.0` tag for this rehearsal. The API version change on `main` changed the source fingerprint, so the frozen runner rejects that checkout before reading questions. Keep the original release lock intact.
+
+Start the local Ollama service. From the root of the tagged checkout, run the following command.
 
 ```powershell
 .\.venv\Scripts\python.exe release_runner.py --practice

@@ -26,7 +26,7 @@ import retrieval
 import service
 from refusal import REFUSAL
 
-VERSION = "2.0.0-rc.1"
+VERSION = "2.0.0"
 app = FastAPI(title="Folio", version=VERSION, docs_url=None, redoc_url=None)
 Model = Literal["qwen2.5:0.5b", "llama3.2"]
 Method = Literal["keyword", "phrase", "bm25", "embeddings", "combined", "reranked"]

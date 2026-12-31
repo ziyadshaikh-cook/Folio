@@ -43,7 +43,22 @@ def test_refuse_wrong_confirmation(monkeypatch):
     assert not runner.OUTPUT.exists()
 
 
-def test_practice_pass_uses_only_normal_search(monkeypatch, capsys):
+def test_release_lock_rejects_post_release_sources():
+    assert runner.exp.environment()["source_sha256"] != runner.lock()["source_sha256"]
+    with pytest.raises(ValueError, match="freeze mismatch"):
+        runner.main(["--practice"])
+    assert not runner.OUTPUT.exists()
+
+
+@pytest.fixture
+def practice_lock(monkeypatch):
+    # Freeze the current sources for these isolated practice tests only.
+    lock = runner.lock()
+    lock["source_sha256"] = runner.exp.environment()["source_sha256"]
+    monkeypatch.setattr(runner, "lock", lambda: lock)
+
+
+def test_practice_pass_uses_only_normal_search(monkeypatch, capsys, practice_lock):
     seen = []
 
     def respond(payload):
@@ -78,7 +93,7 @@ def test_practice_pass_uses_only_normal_search(monkeypatch, capsys):
         runner.grade_saved("../other")
 
 
-def test_model_failure_cannot_score_as_refusal(monkeypatch):
+def test_model_failure_cannot_score_as_refusal(monkeypatch, practice_lock):
     def fail(payload):
         raise answers.AnswerError("offline")
 
@@ -88,7 +103,7 @@ def test_model_failure_cannot_score_as_refusal(monkeypatch):
     assert not list(runner.OUTPUT.glob("*/scores.json"))
 
 
-def test_freeze_and_repeat_guard(monkeypatch):
+def test_freeze_and_repeat_guard(monkeypatch, practice_lock):
     monkeypatch.setattr(runner, "model_info", lambda: {"digest": "changed"})
     with pytest.raises(ValueError, match="freeze"):
         runner.main(["--practice"])

@@ -2,7 +2,9 @@
 
 **[Final evaluation completed](v2-release.md)** · Keywords retrieved complete evidence for 22/25 answerable questions. The reviewer gave 5/25 full credit and 2/25 partial credit. Folio refused the remaining 18 and correctly declined all five questions without evidence. The sections below record development and release checks separately.
 
-Development started on `feature/folio-v2` from `622477ee646a919610ced9fbc6c77a12b6c2561c`. That rollback point is newer than the original v1.0 tag. The frozen API still identifies its build as `2.0.0-rc.1`.
+Development started on `feature/folio-v2` from `622477ee646a919610ced9fbc6c77a12b6c2561c`. That rollback point is newer than the original v1.0 tag.
+
+After tagging `v2.0`, we updated the API version on `main` to `2.0.0`. The tag and the evaluated build report `2.0.0-rc.1`. Only the version label changed in the application. The [evaluation report](v2-release.md) still describes the original run.
 
 ## Recommended configuration
 
