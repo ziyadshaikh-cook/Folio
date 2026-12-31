@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="folio-architecture-title folio-architecture-desc">
+  <title id="folio-architecture-title">Folio 2.0 local search architecture</title>
+  <desc id="folio-architecture-desc">Streamlit and FastAPI use one local search service to read and rank files, with optional Ollama drafting and citation checks on the retrieved passages.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 20V0H20" fill="none" stroke="#1b4f9c" stroke-opacity=".09"/>
+    </pattern>
+    <style>
+      text {font-family:Geist,Arial,sans-serif;fill:#1a2744;font-size:17px}
+      .caption {font-family:'Geist Mono',Consolas,monospace;font-size:14px;letter-spacing:1.4px;fill:#3d4f72}
+      .name {font-size:22px;font-weight:600}
+      .tech {font-family:'Geist Mono',Consolas,monospace;font-size:16px;fill:#3d4f72}
+      .on-blue {fill:#fff}
+      .box {fill:#f4f7fb;stroke:#3d4f72;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#f4f7fb"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <text x="32" y="44" class="caption">FOLIO 2.0 / LOCAL ARCHITECTURE</text>
+  <text x="928" y="44" text-anchor="end" class="caption">RUNTIME · 0A152D8</text>
+  <path d="M32 60H928M32 548H928" stroke="#b7c3d4" fill="none"/>
+  <g fill="none" stroke="#3d4f72" stroke-width="2">
+    <path d="M168 184V224" marker-end="url(#arrow)"/>
+    <path d="M480 184V224" marker-end="url(#arrow)"/>
+    <path d="M792 184V224" marker-end="url(#arrow)"/>
+    <path d="M168 364V404" marker-end="url(#arrow)"/>
+    <path d="M304 464H340" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M616 464H652" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="32" y="84" width="272" height="100" rx="6" class="box"/>
+  <rect x="344" y="84" width="272" height="100" rx="6" class="box"/>
+  <rect x="656" y="84" width="272" height="100" rx="6" fill="#e8eef5" stroke="#3d4f72" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="168" y="126" class="name">Streamlit app</text>
+    <text x="168" y="156" class="tech">app.py</text>
+    <text x="480" y="126" class="name">FastAPI</text>
+    <text x="480" y="156" class="tech">/search · /answer</text>
+    <text x="792" y="126" class="name">Local documents</text>
+    <text x="792" y="156" class="tech">PDF · DOCX · MD · TXT</text>
+  </g>
+  <rect x="32" y="228" width="896" height="136" rx="6" fill="#1b4f9c"/>
+  <text x="56" y="267" class="name on-blue">Shared search service</text>
+  <text x="904" y="266" class="tech on-blue" text-anchor="end">service.py</text>
+  <path d="M56 284H904M356 300V348" stroke="#fff" stroke-opacity=".42" fill="none"/>
+  <text x="56" y="316" class="on-blue">Read files and split passages.</text>
+  <text x="56" y="341" class="on-blue">Keep headings and page numbers.</text>
+  <text x="380" y="316" class="on-blue">Rank by keywords, exact phrase, BM25 or embeddings.</text>
+  <text x="380" y="341" class="on-blue">Combine BM25 and vector ranks or rerank with MiniLM.</text>
+  <rect x="32" y="408" width="272" height="112" rx="6" fill="#e8eef5" stroke="#1b4f9c" stroke-width="2"/>
+  <rect x="344" y="408" width="272" height="112" rx="6" class="box"/>
+  <rect x="656" y="408" width="272" height="112" rx="6" class="box"/>
+  <g text-anchor="middle">
+    <text x="168" y="446" class="name">Search results</text>
+    <text x="168" y="476">Up to three passages</text>
+    <text x="168" y="500">with source locations</text>
+    <text x="480" y="446" class="name">Local draft</text>
+    <text x="480" y="476">Ollama reads selected</text>
+    <text x="480" y="500">sentences and the question</text>
+    <text x="792" y="446" class="name">Citation check</text>
+    <text x="792" y="476">Show a cited answer</text>
+    <text x="792" y="500">or decline to answer</text>
+  </g>
+  <path d="M32 572H72" stroke="#3d4f72" stroke-width="2"/>
+  <text x="84" y="578" class="tech">Search</text>
+  <path d="M196 572H236" stroke="#3d4f72" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="248" y="578" class="tech">Optional answer</text>
+  <text x="928" y="578" class="caption" text-anchor="end">ON YOUR COMPUTER</text>
+</svg>

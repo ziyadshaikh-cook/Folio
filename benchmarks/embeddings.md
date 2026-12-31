@@ -62,4 +62,4 @@ In a separate Streamlit AppTest run on the demo, the first switch to Embeddings 
 
 ## Reproduce
 
-Follow the [optional installation steps](../README.md#optional-offline-embeddings). Run `python -B compare.py --method all` for both collections. For a separate process per method, run `python -B compare.py --split validation --method embeddings` and repeat with `keyword` or `bm25`. The all-method run shares loaded model weights across collections. Expect timing differences between runs.
+Follow the [optional installation steps](../docs/setup.md#optional-offline-embeddings). Run `python -B compare.py --method all` for both collections. For a separate process per method, run `python -B compare.py --split validation --method embeddings` and repeat with `keyword` or `bm25`. The all-method run shares loaded model weights across collections. Expect timing differences between runs.

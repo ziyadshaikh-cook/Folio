@@ -1,10 +1,10 @@
 # Verify Folio locally
 
-Run the [verification commands](../README.md#verify-locally) from the repository root with the development dependencies installed. The test suite uses fictional data and creates temporary PDF and Word files. It does not require personal notes.
+Run the [verification commands](#verify-locally) from the repository root with the development dependencies installed. The test suite uses fictional data and creates temporary PDF and Word files. It does not require personal notes.
 
 ## Automated checks
 
-The [2.0 release record](v2-handoff.md) links each experiment and its limitations. The [README commands](../README.md#verify-locally) cover every root Python module, retaining the 80% statement coverage gate.
+The [2.0 release record](v2-handoff.md) links each experiment and its limitations. The [commands below](#verify-locally) cover every root Python module, retaining the 80% statement coverage gate.
 
 | Test file | What it checks |
 | --- | --- |
@@ -44,3 +44,48 @@ Test coverage measures which statements ran. It cannot establish that a result a
 ## Local file safety
 
 Keep personal notes in `private_notes/`. The published examples use fictional data. Keep local release runs and grading worksheets out of Git. Only the [aggregate final results](../benchmarks/v2/final-summary.json) belong in the release alongside the [report](v2-release.md). Use trusted documents, keep the server bound to loopback and review dependency advisories for your installed versions. Folio skips protected or unreadable PDFs and limits the unpacked size of Word documents. These checks do not guarantee that an arbitrary file is safe to parse.
+
+## Verify locally
+
+Tests use local fixtures for Ollama. Real inference tests for optional search models can skip if their weights are missing. Statement coverage cannot tell you whether a passage answers a question. Use the [retrieval evaluation](search.md#retrieval-evaluation) for that.
+
+Run these from the project root with the development dependencies installed.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pip check
+$files = (Get-ChildItem -File *.py).Name
+$modules = Get-ChildItem -File *.py | ForEach-Object {"--cov=$($_.BaseName)"}
+& $python -m compileall -q @files tests
+& $python -m ruff check @files tests
+& $python -m ruff format --check @files tests
+& $python -m ruff check --select S @files
+& $python -m pytest -q -rs tests @modules --cov-report=term-missing --cov-fail-under=80
+& $python evaluate.py
+& $python -B compare.py
+```
+
+The last two commands print fresh JSON without modifying the snapshots. The first reproduces the original practice results. The second compares Keywords and BM25 on practice and validation. With both models installed, use `& $python -B compare.py --method all` to include Embeddings, Combined and Reranked. To test just one, use `--method embeddings`, `--method combined` or `--method reranked`. See [automated checks](#automated-checks) for test coverage.
+
+## Four-question practice diagnostic
+
+The [final evaluation](v2-release.md) used normal search once per question. Separately, the [112 development evaluations](../benchmarks/v2/answers/review.md) covered 14 practice and 42 validation questions in two modes. See the [development protocol and frozen grading rubric](v2-evaluation.md). Its authorization note records the state before the final run. The four-case diagnostic below uses practice data only.
+
+Run `python evaluate_answers.py` with the local Qwen model installed and Ollama running. Use `--model llama3.2` to evaluate the other supported answer model. The command prints JSON for four fictional practice questions. For each question it runs the default drafting and verification steps twice, first with Keyword search results and then with only the passages named in the practice key. The known-evidence run preserves the rank order of shared passages.
+
+For the two-part microphone question, a complete answer needs both **Friday at midnight** from `archive.md:007` and **blue locker** from `field.md:007`. The report records the ranked passages, numbered sentences supplied to the model, proposed claims, copied-quote checks, and claims displayed after verification. A copied deadline can pass citation checks and still miss the requested location. The scorer checks these specific extractive phrases and their source IDs. It is a diagnostic for these cases, not a general judge of answer quality.
+
+The controls ask about the microphone deadline, the backup schedule, and a microphone late fee absent from the demo. For an absent fact, the known-evidence run supplies no sentences and skips the model. A service error is recorded separately and gives the command a nonzero exit code. Timings separate setup, keyword lookup and drafting. The first answer request can include model startup.
+
+One paired run used Qwen `qwen2.5:0.5b` (model ID `a8b0c5157701`) with Ollama 0.40.26 on CPU. These four practice cases diagnose behavior and are too few to estimate general answer accuracy. [Recorded inputs, drafts, citations, and outcomes](../benchmarks/practice-answers-qwen.json)
+
+| Practice question | Keyword results | Known evidence only |
+|---|---|---|
+| P11 · Backup time and microphone return location | False refusal | False refusal |
+| P03 · Backup time | Correct answer | Correct answer |
+| P01 · Microphone return deadline | False refusal | False refusal |
+| P12 · Microphone late fee | Correct refusal | Correct refusal (empty input) |
+
+On P11, Keywords ranked the microphone rule first and the backup rule second. Both runs sent the same numbered sentences. Qwen cited the microphone sentence for its backup-time claim and gave a drive-handling instruction as its other answer. Verification withheld the draft. On P12, Qwen proposed a $20 fee in the retrieved run, and verification withheld that unsupported claim.
+
+GitHub Actions runs the Windows/Python 3.12 locked base environment, lint, formatting, and the test suite on pushes and pull requests. Tests compare the practice report with the frozen baseline and exercise the paired answer evaluation with deterministic local fixtures. Optional real search-model tests report skips when their weights are absent. Live Ollama evaluation runs locally.

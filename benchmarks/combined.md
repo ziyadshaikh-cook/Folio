@@ -41,7 +41,7 @@ With these settings, even two twentieth-place votes give more points than a sing
 
 ## Reproduce the comparison
 
-After [setting up MiniLM](../README.md#optional-offline-embeddings), run `.\.venv\Scripts\python.exe -B compare.py --method all` from the project root. This also runs the original Keywords baseline. The linked snapshot contains only BM25, Embeddings and Combined.
+After [setting up MiniLM](../docs/setup.md#optional-offline-embeddings), run `.\.venv\Scripts\python.exe -B compare.py --method all` from the project root. This also runs the original Keywords baseline. The linked snapshot contains only BM25, Embeddings and Combined.
 
 The evaluator uses the original headings, paragraphs and IDs, without the app's vector cache. It warms up each question, times five more searches per question on CPU and checks ordered results and scores after rebuilding. The 95th percentile covers 70 practice searches or 210 validation searches per method. It excludes index construction and UI rendering. Later builds can reuse model weights already in memory, so their build times are not cold startup comparisons.
 

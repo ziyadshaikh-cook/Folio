@@ -36,7 +36,7 @@ Combined still takes up to 20 candidates from each search and uses reciprocal ra
 
 A complete hit needs every required paragraph ID in the first three. MRR@3 averages the reciprocal position of the first correct paragraph on answerable questions, scoring zero if missing. An absent question counts separately when any passage appears.
 
-After [installing both local models](../README.md#optional-offline-reranking), run the following from the repository root in PowerShell. Each invocation prints fresh rankings and scores for one method and collection.
+After [installing both local models](../docs/setup.md#optional-offline-reranking), run the following from the repository root in PowerShell. Each invocation prints fresh rankings and scores for one method and collection.
 
 ~~~powershell
 foreach ($split in 'practice','validation') {

@@ -26,7 +26,7 @@ Now you know the deadline is **noon on Monday**. You found it by reading the sou
 
 - **Keywords** gives one point per distinct matching word. Try this when you remember some of the wording.
 - **BM25** gives uncommon words more weight. Try “Where can I park my bike?” in the demo. The Bike parking section rises to first place because “bike” is a useful clue.
-- **Embeddings** compares the meaning of the question with each paragraph. After [local setup](../README.md#optional-offline-embeddings), try “When must rented mics come back?” MiniLM finds the microphone return rule despite the different wording.
+- **Embeddings** compares the meaning of the question with each paragraph. After [local setup](setup.md#optional-offline-embeddings), try “When must rented mics come back?” MiniLM finds the microphone return rule despite the different wording.
 - **Combined** gives points for a passage's position in each search. A passage ranked highly by both can beat a passage ranked first by only one. [See when that helps and when it hurts](../benchmarks/combined.md).
 - **Reranked** reads your question together with each of the 20 best Combined passages, then shows the three highest scores. If a result says **Combined #8**, it started in eighth place. [Compare the extra time and results](../benchmarks/reranked.md).
 - **Literal phrase** looks for an exact sequence of characters, ignoring case. Try `borrowed microphones` when you remember the phrase.

@@ -42,7 +42,7 @@ Requests over 16 KiB return 413. Validation errors return 422 without echoing th
 
 ## Docker Desktop
 
-Use [the existing setup instructions](../README.md) for one-time model preparation. Start Ollama locally. The default Compose file uses the lightweight target, while the [Compose override](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) selects a separate [CPU build stage](https://docs.docker.com/build/building/multi-stage/). Both map only loopback ports. Defaults are UI 8501 and API 8001. Use one configuration at a time.
+Use [the model setup instructions](setup.md#optional-local-answers) for one-time model preparation. Start Ollama locally. The default Compose file uses the lightweight target, while the [Compose override](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) selects a separate [CPU build stage](https://docs.docker.com/build/building/multi-stage/). Both map only loopback ports. Defaults are UI 8501 and API 8001. Use one configuration at a time.
 
 ```powershell
 docker compose up --build -d --wait
@@ -53,3 +53,35 @@ docker compose -f compose.yaml -f compose.models.yaml down
 ```
 
 The optional build downloads Linux Python dependencies. It mounts existing .models read-only and keeps vectors in a local named volume. It never pulls model weights. The read-only document mount defaults to private_notes. For a demo set FOLIO_NOTES_DIR to an empty local directory. Set FOLIO_MODELS_DIR to override the model root. Do not use untrusted mount sources. Volume contents remain sensitive after shutdown. Do not share the cache or include it in backup archives. Host Ollama must be reachable from Docker Desktop via host.docker.internal. Use the native loopback setup if unavailable. No configuration needs a public port.
+
+## Keyword search from a notebook
+
+Install the [Windows dependencies](setup.md#run-on-windows). From the project directory, start the local API in PowerShell and keep the terminal open:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+In a notebook on the same computer:
+
+```python
+import requests
+
+response = requests.post(
+    "http://127.0.0.1:8000/search",
+    json={
+        "collection": "private",
+        "filename": "your-book.pdf",
+        "query": "visual thinking",
+    },
+    timeout=60,
+)
+response.raise_for_status()
+data = response.json()
+for hit in data["results"]:
+    print(hit["filename"], "page", hit["page"], "paragraph", hit["number"], hit["text"])
+for warning in data["warnings"]:
+    print(warning)
+```
+
+Use the exact filename shown under **My notes**. Omit `filename` to search all private notes. Use `"collection": "harborlight"` and omit the filename to search the demo. The original request reads the selected files, ranks with Keywords and returns up to three passages. Set `"retrieval": "bm25"` to change methods or POST the same request to `/answer` to ask the local model. The service has no login. Keep the loopback address and stop it with Ctrl+C.

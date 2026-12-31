@@ -1,14 +1,29 @@
-# Folio 2.0 release candidate work log
+# Folio 2.0 · Architecture and release checks
 
 **[Final evaluation completed](v2-release.md)** · Keywords retrieved complete evidence for 22/25 answerable questions. The reviewer gave 5/25 full credit and 2/25 partial credit. Folio refused the remaining 18 and correctly declined all five questions without evidence. The sections below record development and release checks separately.
 
-Base and rollback point on main is `622477ee646a919610ced9fbc6c77a12b6c2561c`. The checkout was clean. Work stays on `feature/folio-v2` with local checkpoints. The original v1.0 tag is older. No publishing or history rewrite.
+Development started on `feature/folio-v2` from `622477ee646a919610ced9fbc6c77a12b6c2561c`. That rollback point is newer than the original v1.0 tag. The frozen API still identifies its build as `2.0.0-rc.1`.
 
 ## Recommended configuration
 
 Run one local worker with Keywords, original query, top three, Qwen CPU only on explicit request, default context, repair off and demo index reuse off. Use Embeddings as the strongest optional validation retrieval method. A high retrieval score did not establish answer quality. No setting was promoted from practice results. A file boundary breach or unsupported change to verification is a release blocker. Rewriting would need better validation coverage, preserved meaning and acceptable latency before reconsideration.
 
 ## How a request moves
+
+![Folio local search architecture](folio-architecture.svg)
+
+The diagram follows the running app at `0a152d8`. Both entry points call Python functions directly. The app does not send its searches through the API. Solid arrows show the search path. Dashed arrows show optional answer drafting.
+
+| Connection | Implementation |
+|---|---|
+| Streamlit → search | [app.py](../app.py#L298) passes the selected method, file and session state. |
+| FastAPI → search | [api.py](../api.py#L253) sends a validated local request to the same service. |
+| Documents → search | [service.py](../service.py#L87) reads files from the selected collection through [retrieval.py](../retrieval.py#L99). |
+| Search → passages | [app.py](../app.py#L339) and [api.py](../api.py#L276) use the ranked hits, capped at [three](../retrieval.py#L15). |
+| Passages → local draft | [app.py](../app.py#L353) and [api.py](../api.py#L288) pass the question and passages to [pipeline.py](../pipeline.py#L44). [answers.py](../answers.py#L100) calls Ollama. |
+| Draft → citation check | [pipeline.py](../pipeline.py#L59) compares proposals with the supplied sentences using [refusal.py](../refusal.py#L35). |
+
+The detailed flow below includes optional retrieval methods and offline scoring. Tests, documentation, assets and build configuration sit outside the request path.
 
 Previously Streamlit selected all six methods and called drafting directly. The API rebuilt a keyword index per call. Now the interface owns presentation and session state, while service.py selects the indexes for either client. The evaluator reuses the existing independent comparison indexes, and pipeline.py runs the same checked answer path for UI, API and paired trials.
 
@@ -104,9 +119,9 @@ All paths in the last row share the benchmarks/v2 prefix. To see individual file
 
 ### Local operation and rollback
 
-1. Use the [Windows setup](../README.md#run-on-windows). Run `.\.venv\Scripts\python.exe -m streamlit run app.py` for the UI or `.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000 --no-access-log` for the API.
+1. Use the [Windows setup](setup.md#run-on-windows). Run `.\.venv\Scripts\python.exe -m streamlit run app.py` for the UI or `.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000 --no-access-log` for the API.
 2. Alternatively use `docker compose up --build -d --wait` or the [model override](v2-api.md#docker-desktop). Use the matching Compose files with down to stop. Do not delete cache volumes unless intentionally clearing them.
-3. Stop native processes with Ctrl+C. Confirm a clean working tree with `git status --short`. Switch to the unchanged base with `git switch main` and verify `git rev-parse HEAD` against the full rollback ID above. If main has advanced, `git switch --detach 622477ee646a919610ced9fbc6c77a12b6c2561c` selects the recorded snapshot. Return with `git switch feature/folio-v2`. Rebuild the selected version's containers when applicable. Switching branches leaves ignored local documents and caches in place.
+3. Stop native processes with Ctrl+C and check for unsaved work with `git status --short`. From a clean checkout, `git switch --detach 622477ee646a919610ced9fbc6c77a12b6c2561c` selects the pre-2.0 snapshot. Return with `git switch -`. Rebuild the selected version's containers when applicable. Switching branches leaves ignored local documents and caches in place.
 
 ### Remaining limitations and release gate
 
@@ -124,4 +139,4 @@ The [release protocol](v2-release.md) freezes code at `a8b0aff`, the model diges
 | Two native practice rehearsals | 14/14 ranked lists, displayed responses and citations matched between runs. The rankings and displayed text also matched the earlier keyword practice run. |
 | Practice quality | Complete evidence for 7/11 answerable cases, 7/11 false refusals, 3/3 correct refusals. These are existing practice questions and add no independent cases. |
 
-The authorized run at `ef615e1` completed once with the frozen code and settings. The [aggregate results](../benchmarks/v2/final-summary.json) and [evaluation report](v2-release.md) summarize the saved responses. A separate local test of a clean file set without weights, private notes or the final key passed 217 software tests and skipped the two optional model checks. No hosted CI result is available.
+The authorized run at `ef615e1` completed once with the frozen code and settings. The [aggregate results](../benchmarks/v2/final-summary.json) and [evaluation report](v2-release.md) summarize the saved responses. A separate local test of a clean file set without weights, private notes or the final key passed 217 software tests and skipped the two optional model checks. [GitHub Actions passed on the evaluated code and results documentation](https://github.com/ziyadshaikh-cook/Folio/actions/runs/52957888731).
