@@ -18,7 +18,8 @@ def isolated(monkeypatch, tmp_path):
         return original(path, *args, **kwargs)
 
     monkeypatch.setattr(Path, "open", guarded)
-    monkeypatch.setattr(runner, "OUTPUT", tmp_path / "runs")
+    monkeypatch.setattr(runner.exp, "REPORTS", tmp_path / "reports" / "v2")
+    monkeypatch.setattr(runner, "OUTPUT", runner.exp.REPORTS / "release-runs")
     monkeypatch.setattr(answers, "chat", lambda payload: [])
     monkeypatch.setattr(runner, "model_info", lambda: runner.lock()["ollama"])
 
@@ -65,6 +66,16 @@ def test_practice_pass_uses_only_normal_search(monkeypatch, capsys):
     review = json.loads((path / "review.json").read_bytes())
     assert len(review) == 14 and all(r["decision"] is None for r in review)
     assert review[2]["citations"][0]["id"] == "archive.md:007"
+    review[2].update(decision="correct", failure="none", supported_claims=1)
+    (path / "review.json").write_text(json.dumps(review), encoding="utf8")
+    monkeypatch.setattr(
+        answers, "chat", lambda p: pytest.fail("Offline grade called model")
+    )
+    assert runner.main(["--grade", path.name]) == 0
+    scores = json.loads(capsys.readouterr().out)["retrieved"]
+    assert scores["pending"] == 13 and scores["correct"]["numerator"] == 1
+    with pytest.raises(ValueError):
+        runner.grade_saved("../other")
 
 
 def test_model_failure_cannot_score_as_refusal(monkeypatch):

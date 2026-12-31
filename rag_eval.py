@@ -267,7 +267,7 @@ def evaluate(split, method="keyword", model=answers.MODEL, nearby=False, repair=
     }
 
 
-def review_rows(report):
+def review_rows(report, *, modes=ARMS):
     return [
         {
             "id": r["id"],
@@ -283,12 +283,12 @@ def review_rows(report):
             "notes": "",
         }
         for r in report["rows"]
-        for mode in ARMS
+        for mode in modes
     ]
 
 
-def grade(report, reviews):
-    for original, row in zip(review_rows(report), reviews, strict=True):
+def grade(report, reviews, *, modes=ARMS):
+    for original, row in zip(review_rows(report, modes=modes), reviews, strict=True):
         if any(
             row.get(k) != v
             for k, v in original.items()
@@ -322,7 +322,7 @@ def grade(report, reviews):
         if row["decision"] == "correct" and k != len(row["citations"]):
             raise ValueError("A correct answer requires support for all claims.")
     scores = {}
-    for mode in ARMS:
+    for mode in modes:
         done = [r for r in reviews if r["mode"] == mode and r["decision"]]
         answerable = sum(bool(r["evidence"]) for r in done)
         denominators = {
