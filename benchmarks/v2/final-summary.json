@@ -1,0 +1,92 @@
+{
+  "run_commit": "ef615e10842e62636ea06c71d438d11684c830a1",
+  "utc": "2026-12-31T11:08:43.678813+00:00",
+  "runs": 1,
+  "questions": 30,
+  "answerable": 25,
+  "unanswerable": 5,
+  "retrieval": {
+    "complete_at_3": {
+      "numerator": 22,
+      "denominator": 25,
+      "percent": 88.0
+    },
+    "micro_recall_at_3": {
+      "numerator": 27,
+      "denominator": 30,
+      "percent": 90.0
+    },
+    "precision_at_3": {
+      "numerator": 27,
+      "denominator": 75,
+      "percent": 36.0
+    },
+    "mrr_at_3": 0.8066666666666668,
+    "binary_ndcg_at_3": 0.8220260217087858,
+    "results_on_absent": {
+      "numerator": 5,
+      "denominator": 5,
+      "percent": 100.0
+    }
+  },
+  "false_refusals": {
+    "numerator": 18,
+    "denominator": 25,
+    "percent": 72.0
+  },
+  "correct_refusals": {
+    "numerator": 5,
+    "denominator": 5,
+    "percent": 100.0
+  },
+  "refusals_despite_complete_top_3": {
+    "numerator": 15,
+    "denominator": 22,
+    "percent": 68.18
+  },
+  "displayed_on_answerable": {
+    "numerator": 7,
+    "denominator": 25,
+    "percent": 28.0
+  },
+  "single_reviewer_displayed_answers_only": {
+    "reviewed": 7,
+    "correct": {
+      "numerator": 5,
+      "denominator": 7,
+      "percent": 71.43
+    },
+    "partial": {
+      "numerator": 2,
+      "denominator": 7,
+      "percent": 28.57
+    },
+    "incorrect": {
+      "numerator": 0,
+      "denominator": 7,
+      "percent": 0.0
+    },
+    "unsupported": {
+      "numerator": 0,
+      "denominator": 7,
+      "percent": 0.0
+    },
+    "unknown": {
+      "numerator": 0,
+      "denominator": 7,
+      "percent": 0.0
+    }
+  },
+  "full_credit_on_answerable": {
+    "numerator": 5,
+    "denominator": 25,
+    "percent": 20.0
+  },
+  "server_latency_ms": {
+    "samples": 30,
+    "median": 756.9081000001461,
+    "p95": 1513.1340000007185,
+    "p99": null,
+    "max": 3030.8752000000823
+  }
+}

@@ -1,12 +1,26 @@
 <img src="docs/folio-logo.svg" alt="Folio logo: folded pages forming an F" width="84" height="84">
 
-# Folio · Hybrid Offline Passage Retrieval with Citation-Grounded Answer Extraction
+# Folio 2.0 · Local document search with cited answers
 
-Folio searches PDFs, Word documents, Markdown and text notes on your computer. It compares keyword and semantic search, combines their rankings, and can rerank the results with a local model. Each passage links the evidence to its filename, paragraph and, for PDFs, page number. An optional experimental answer mode selects short phrases from the retrieved text and shows the supporting quotes.
+Folio searches PDFs, Word documents, Markdown and text files on your computer. Start with keyword search, compare it with semantic search, or combine their rankings. Each result shows the source file, paragraph and, for PDFs, page number. Optional local answer drafting shows the quotes behind each claim.
 
-**2.0 release candidate** · Keywords remains the default. The interface and local API share search and checked answers. Rewriting, nearby context, citation correction and demo BM25 reuse are opt-in. See the [release evidence and rollback guide](docs/v2-handoff.md), [answer evaluation](docs/v2-evaluation.md), [rewriting comparison](docs/v2-rewriting.md), [API and Docker guide](docs/v2-api.md) and [profiling and load tests](docs/v2-performance.md).
+**[Quick start](#start-the-app-and-api-together-with-docker-desktop)** · [Windows setup](#run-on-windows) · [Try the demo](#try-the-demo) · [API guide](docs/v2-api.md) · [Final evaluation](docs/v2-release.md)
 
-On the fictional validation collection, Keywords found all required passages for 17/30 answerable questions. Even with the right passages supplied directly, local Qwen and the verifier withheld 17/30 answers. This is why search quality, displayed answers and reviewer decisions are recorded separately. [112 evaluations completed](benchmarks/v2/answers/review.md) across practice and validation. See the [frozen settings and practice rehearsal](docs/v2-release.md). **Final evaluation requires separate authorization.**
+## Final evaluation
+
+**Search found all required evidence for 22 of 25 answerable questions. Folio displayed an answer for seven.** In 15 cases, the right passages appeared in the top three but Folio still declined to answer. If the app says “not in the notes,” check the passages before concluding that the information is missing.
+
+| Result from one 30-question run | Count | Rate |
+|---|---:|---:|
+| All required passages in the top three | 22 of 25 answerable | 88% |
+| Answer received full credit | 5 of 25 answerable | 20% |
+| Answer received partial credit | 2 of 25 answerable | 8% |
+| Declined despite available evidence | 18 of 25 answerable | 72% |
+| Correctly declined when evidence was absent | 5 of 5 unanswerable | 100% |
+
+One reviewer graded all seven displayed answers. The run used Keywords and Qwen 2.5 0.5B on CPU against five fictional notes. Median server response time was **0.76 seconds**. See the [results, limitations and frozen settings](docs/v2-release.md) or [aggregate JSON](benchmarks/v2/final-summary.json).
+
+The interface and local API share search and citation checks. Query rewriting, nearby sentences, citation correction and demo BM25 reuse are optional. See the [release evidence and rollback guide](docs/v2-handoff.md), [rewriting comparison](docs/v2-rewriting.md) and [profiling and load tests](docs/v2-performance.md).
 
 ![A microphone return question leads through local passage ranking to the blue locker rule in field.md, paragraph 007.](docs/folio-passage-retrieval.svg)
 
@@ -167,7 +181,7 @@ The encoder uses the first 256 tokens, including special tokens, for each passag
 
 ## End-to-end answer evaluation
 
-For **all 14 practice and 42 validation cases**, see the [paired evaluation and grading rubric](docs/v2-evaluation.md). Use a new name for every run. The original four-case diagnostic below remains available.
+The [final evaluation](docs/v2-release.md) used normal search once per question. Separately, the [112 development evaluations](benchmarks/v2/answers/review.md) covered 14 practice and 42 validation questions in two modes. See the [development protocol and frozen grading rubric](docs/v2-evaluation.md). Its authorization note records the state before the final run. The four-case diagnostic below uses practice data only.
 
 Run `python evaluate_answers.py` with the local Qwen model installed and Ollama running. Use `--model llama3.2` to evaluate the other supported answer model. The command prints JSON for four fictional practice questions. For each question it runs the default drafting and verification steps twice: once with Keyword search results and once with only the passages named in the practice key. The known-evidence run preserves the rank order of shared passages.
 
@@ -253,7 +267,7 @@ The benchmark uses [14 practice questions](evaluation/practice.json) against the
 
 Literal search returned nothing for all 14 questions because none occurred verbatim in a heading or passage. This explains both its zero false positives and its zero evidence hits. Keyword search handled exact vocabulary well but missed “rented mics” when the note said “borrowed microphones”.
 
-These results describe a small practice set with some shared evidence. They do not estimate performance on personal books or the 30 reserved final questions. PDF and Word support is tested separately. See the [worked examples](baseline/README.md) and [ranked passages and scores](baseline/practice-results.json).
+These results describe a small practice set with some shared evidence. The [30-question final run](docs/v2-release.md) is reported separately. Neither set measures performance on personal books. PDF and Word support is tested separately. See the [worked examples](baseline/README.md) and [ranked passages and scores](baseline/practice-results.json).
 
 ## Verify locally
 

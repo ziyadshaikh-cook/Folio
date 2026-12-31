@@ -13,6 +13,7 @@ The [2.0 release record](v2-handoff.md) links each experiment and its limitation
 | [test_backend.py](../tests/test_backend.py) | Six UI/API result comparisons, citations, redacted errors, concurrency and document changes |
 | [test_performance.py](../tests/test_performance.py) | Timing and queue accounting, safe metrics, bounded workload, temporary data isolation and reuse |
 | [test_release.py](../tests/test_release.py) | Grade consistency, replay without inference, exclusive report creation, Docker imports, dataset and CI boundaries |
+| [test_release_runner.py](../tests/test_release_runner.py) | Approval checks, freeze mismatches, repeat protection, practice requests and offline grading without access to the final key |
 | [test_retrieval.py](../tests/test_retrieval.py) | Paragraph boundaries, heading inheritance, file selection, distinct words, ties and literal matches |
 | [test_bm25.py](../tests/test_bm25.py) | Ranking, code-like queries, accented words, SQLite operators, empty results and file scope |
 | [test_combined.py](../tests/test_combined.py) | Rank arithmetic, tie order, shortlist depth, file scope and results found by only one method |
@@ -42,4 +43,4 @@ Test coverage measures which statements ran. It cannot establish that a result a
 
 ## Local file safety
 
-Keep personal notes in `private_notes/`. The demo and benchmark folders are public fictional data. Use trusted documents, keep the server bound to loopback and review dependency advisories for your installed versions. Folio skips protected or unreadable PDFs and limits the unpacked size of Word documents. These checks do not guarantee that an arbitrary file is safe to parse.
+Keep personal notes in `private_notes/`. The published examples use fictional data. Keep local release runs and grading worksheets out of Git. Only the [aggregate final results](../benchmarks/v2/final-summary.json) belong in the release alongside the [report](v2-release.md). Use trusted documents, keep the server bound to loopback and review dependency advisories for your installed versions. Folio skips protected or unreadable PDFs and limits the unpacked size of Word documents. These checks do not guarantee that an arbitrary file is safe to parse.

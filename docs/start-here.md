@@ -1,6 +1,6 @@
 # How Folio finds a passage
 
-For the 2.0 architecture and measured results, see the [release guide](v2-handoff.md). Start with the original search below. The extra controls are optional.
+For the 2.0 architecture, see the [release guide](v2-handoff.md). The [final evaluation](v2-release.md) shows why it helps to check the passages even when Folio declines to answer. Start with the original search below. The extra controls are optional.
 
 Imagine you volunteer at a radio station. You borrowed a microphone. You remember reading a return deadline, but you have five files and no idea which one mentions it.
 
@@ -75,7 +75,7 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | `notes/archive.md`, `notes/field.md`, `notes/programming.md` | Recording archives, equipment and fieldwork, and radio schedules respectively. |
 | `notes/studio.txt`, `notes/volunteers.md` | Studio rules in plain text and volunteer policies in Markdown. |
 | `private_notes/.gitkeep` | Empty marker so Git creates your personal notes folder. |
-| `evaluation/practice.json`, `evaluation/final.json` | Practice questions for development and the reserved final exam. |
+| [Practice questions](../evaluation/practice.json) and [final report](v2-release.md) | Use practice for development. The final evaluation has already run once. |
 | `tests/test_retrieval.py`, `tests/test_app.py`, `tests/test_evaluate.py` | Check search rules, page interactions and evaluation calculations respectively. |
 | `tests/test_documents.py` | Builds temporary PDF and Word examples to check extraction, source details, errors and filtering. |
 | `tests/test_bm25.py`, `tests/test_combined.py`, `tests/test_compare.py` | Check SQLite ranking, combined ranks, file filters and benchmark metrics. |

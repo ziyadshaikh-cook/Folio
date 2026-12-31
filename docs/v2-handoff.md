@@ -1,5 +1,7 @@
 # Folio 2.0 release candidate work log
 
+**[Final evaluation completed](v2-release.md)** · Keywords retrieved complete evidence for 22/25 answerable questions. The reviewer gave 5/25 full credit and 2/25 partial credit. Folio refused the remaining 18 and correctly declined all five questions without evidence. The sections below record development and release checks separately.
+
 Base and rollback point on main is `622477ee646a919610ced9fbc6c77a12b6c2561c`. The checkout was clean. Work stays on `feature/folio-v2` with local checkpoints. The original v1.0 tag is older. No publishing or history rewrite.
 
 ## Recommended configuration
@@ -122,4 +124,4 @@ The [release protocol](v2-release.md) freezes code at `a8b0aff`, the model diges
 | Two native practice rehearsals | 14/14 ranked lists, displayed responses and citations matched between runs. The rankings and displayed text also matched the earlier keyword practice run. |
 | Practice quality | Complete evidence for 7/11 answerable cases, 7/11 false refusals, 3/3 correct refusals. These are existing practice questions and add no independent cases. |
 
-**Pending explicit authorization** for the reserved evaluation and separately for GitHub publication. No hosted CI result is available. The reserved schema remains unverified. Never tune against final outcomes.
+The authorized run at `ef615e1` completed once with the frozen code and settings. The [aggregate results](../benchmarks/v2/final-summary.json) and [evaluation report](v2-release.md) summarize the saved responses. A separate local test of a clean file set without weights, private notes or the final key passed 217 software tests and skipped the two optional model checks. No hosted CI result is available.
