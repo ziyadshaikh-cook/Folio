@@ -22,6 +22,8 @@ $env:FOLIO_REUSE_DEMO = "0"
 
 The last command intentionally sets a one-millisecond client deadline and should stop with nonzero status. The server can finish an in-flight generation. This checks client behavior independently of the simulated API 504 regression. Invalid requests intentionally return 422 and count as failed HTTP requests. Other workloads expect 200. Errors stop the next level. The runner checks available RAM before each workload and level where supported, stopping below 1 GiB. Avoid other memory-heavy programs. It caps concurrent clients at ten and requests per level at 300. Clients wait for a response before taking another request. Short runs may finish before all client slots fill.
 
+The isolated server uses an empty temporary directory for its private collection. To check this build without running any models, use `python load_test.py --run smoke1 --users 1 5 --requests 10 --workloads keyword bm25 invalid`.
+
 ## What the numbers mean
 
 Client latency includes new connection setup and body parsing. Requests per second counts attempted requests divided by elapsed wall time. Median, nearest-rank p95 and maximum include errors. p99 is omitted below 100 samples. CPU is the runner and server's combined process CPU time divided by elapsed time and logical CPU count. Peak process memory is a running high-water mark, not the change caused by one workload. Ollama runs separately and is excluded from CPU and RAM. Neither simulated volume nor local throughput establishes real use.

@@ -1,0 +1,119 @@
+{
+  "environment": {
+    "utc": "2026-12-30T20:43:53.969891+00:00",
+    "commit": "455a99f64e099203ffe5061e89f21beb4c1571ef",
+    "source_sha256": "e01ef7f3aaa09cd5be3faa5bdd8aba78965c5775ca8b80f7adcd9ebaa5fc9ba0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "packages": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.5.5",
+      "fastapi": "0.170.4",
+      "uvicorn": "0.58.0",
+      "tokenizers": "0.23.3"
+    },
+    "encoder": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "reranker": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "shortlist": 20,
+    "rrf_k": 60,
+    "depth": 20,
+    "k": 3
+  },
+  "original_practice_identical": true,
+  "comparison": {
+    "practice_keyword": {
+      "cases": 14,
+      "same_ids": 14,
+      "same_scores": 14,
+      "same_summary": true,
+      "complete_at_3": 7,
+      "same_after_rebuild": 14,
+      "matching_repetitions": 70
+    },
+    "practice_bm25": {
+      "cases": 14,
+      "same_ids": 14,
+      "same_scores": 14,
+      "same_summary": true,
+      "complete_at_3": 8,
+      "same_after_rebuild": 14,
+      "matching_repetitions": 70
+    },
+    "practice_embeddings": {
+      "cases": 14,
+      "same_ids": 14,
+      "same_scores": 14,
+      "same_summary": true,
+      "complete_at_3": 11,
+      "same_after_rebuild": 14,
+      "matching_repetitions": 70
+    },
+    "practice_combined": {
+      "cases": 14,
+      "same_ids": 14,
+      "same_scores": 14,
+      "same_summary": true,
+      "complete_at_3": 9,
+      "same_after_rebuild": 14,
+      "matching_repetitions": 70
+    },
+    "practice_reranked": {
+      "cases": 14,
+      "same_ids": 14,
+      "same_scores": 14,
+      "same_summary": true,
+      "complete_at_3": 10,
+      "same_after_rebuild": 14,
+      "matching_repetitions": 70
+    },
+    "validation_keyword": {
+      "cases": 42,
+      "same_ids": 42,
+      "same_scores": 42,
+      "same_summary": true,
+      "complete_at_3": 17,
+      "same_after_rebuild": 42,
+      "matching_repetitions": 210
+    },
+    "validation_bm25": {
+      "cases": 42,
+      "same_ids": 42,
+      "same_scores": 42,
+      "same_summary": true,
+      "complete_at_3": 20,
+      "same_after_rebuild": 42,
+      "matching_repetitions": 210
+    },
+    "validation_embeddings": {
+      "cases": 42,
+      "same_ids": 42,
+      "same_scores": 42,
+      "same_summary": true,
+      "complete_at_3": 29,
+      "same_after_rebuild": 42,
+      "matching_repetitions": 210
+    },
+    "validation_combined": {
+      "cases": 42,
+      "same_ids": 42,
+      "same_scores": 42,
+      "same_summary": true,
+      "complete_at_3": 25,
+      "same_after_rebuild": 42,
+      "matching_repetitions": 210
+    },
+    "validation_reranked": {
+      "cases": 42,
+      "same_ids": 42,
+      "same_scores": 42,
+      "same_summary": true,
+      "complete_at_3": 28,
+      "same_after_rebuild": 42,
+      "matching_repetitions": 210
+    }
+  }
+}

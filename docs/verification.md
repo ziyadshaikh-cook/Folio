@@ -4,8 +4,15 @@ Run the [verification commands](../README.md#verify-locally) from the repository
 
 ## Automated checks
 
+The [2.0 release record](v2-handoff.md) links each experiment and its limitations. The [README commands](../README.md#verify-locally) cover every root Python module, retaining the 80% statement coverage gate.
+
 | Test file | What it checks |
 | --- | --- |
+| [test_pipeline_eval.py](../tests/test_pipeline_eval.py) | Retrieved versus oracle evidence, stage attribution, missed spans, timeouts and manual review |
+| [test_rewriting.py](../tests/test_rewriting.py) | Protected terms, invalid responses, scope, original question visibility and improvements and losses |
+| [test_backend.py](../tests/test_backend.py) | Six UI/API result comparisons, citations, redacted errors, concurrency and document changes |
+| [test_performance.py](../tests/test_performance.py) | Timing and queue accounting, safe metrics, bounded workload, temporary data isolation and reuse |
+| [test_release.py](../tests/test_release.py) | Grade consistency, replay without inference, exclusive report creation, Docker imports, dataset and CI boundaries |
 | [test_retrieval.py](../tests/test_retrieval.py) | Paragraph boundaries, heading inheritance, file selection, distinct words, ties and literal matches |
 | [test_bm25.py](../tests/test_bm25.py) | Ranking, code-like queries, accented words, SQLite operators, empty results and file scope |
 | [test_combined.py](../tests/test_combined.py) | Rank arithmetic, tie order, shortlist depth, file scope and results found by only one method |

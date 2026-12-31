@@ -4,6 +4,10 @@
 
 Folio searches PDFs, Word documents, Markdown and text notes on your computer. It compares keyword and semantic search, combines their rankings, and can rerank the results with a local model. Each passage links the evidence to its filename, paragraph and, for PDFs, page number. An optional experimental answer mode selects short phrases from the retrieved text and shows the supporting quotes.
 
+**2.0 release candidate** · Keywords remains the default. The interface and local API share search and checked answers. Rewriting, nearby context, citation correction and demo BM25 reuse are opt-in. See the [release evidence and rollback guide](docs/v2-handoff.md), [answer evaluation](docs/v2-evaluation.md), [rewriting comparison](docs/v2-rewriting.md), [API and Docker guide](docs/v2-api.md) and [profiling and load tests](docs/v2-performance.md).
+
+On the fictional validation collection, Keywords found all required passages for 17/30 answerable questions. Even with the right passages supplied directly, local Qwen and the verifier withheld 17/30 answers. This is why search quality, displayed answers and reviewer decisions are recorded separately. **Human grading is pending. Final evaluation requires separate authorization.**
+
 ![A microphone return question leads through local passage ranking to the blue locker rule in field.md, paragraph 007.](docs/folio-passage-retrieval.svg)
 
 **[Start with the illustrated beginner’s guide](docs/start-here.md)** for a worked question, a simple explanation of the code and a file map.
@@ -22,7 +26,7 @@ Open [Folio](http://127.0.0.1:8501) and select **My notes**, or use the notebook
 
 The first build downloads Python and the base dependencies. Only allowlisted app files and the five fictional Harborlight notes enter the image. Both services read your PDFs through a read-only mount of the same local folder. You can add a PDF on your laptop and click **Reload notes** without rebuilding. Stop both services with `docker compose down`.
 
-The image supports Keywords, BM25 and Literal phrase. For Embeddings, Combined and Reranked, use the native model setup below. Optional answer drafting in Compose requires a running Ollama model reachable from Docker Desktop at `host.docker.internal:11434`.
+The lightweight image supports Keywords, BM25 and Literal phrase. For Embeddings, Combined and Reranked, use the native model setup below or the [optional CPU Compose configuration](docs/v2-api.md#docker-desktop). Optional answer drafting and rewriting in Compose require an installed Ollama model reachable from Docker Desktop at `host.docker.internal:11434`.
 
 ## Run on Windows
 
@@ -135,6 +139,8 @@ Open **Surrounding paragraphs** under a result to read the paragraph before and 
 
 ## How ranking works
 
+The [optional rewriting control](docs/v2-rewriting.md) can search a local paraphrase or fuse its ranking with the original. It starts disabled. Invalid rewrites fall back to the submitted question. Inspect a changed query before relying on its results. Answer drafting always receives the original question.
+
 [retrieval.py](retrieval.py) splits at blank lines and Markdown ATX headings with one to six hash marks. Each paragraph inherits the latest heading. Internal line breaks and Markdown text are retained. This small parser does not interpret underline-style headings, code fences, lists or tables specially.
 
 The filename and one-based paragraph position form an ID such as `field.md:007`, displayed as **field.md · ¶ 007**. Adding a different file leaves existing IDs alone. Renaming a file or inserting an earlier paragraph in it can change IDs. Keep the comparison corpus fixed.
@@ -161,6 +167,8 @@ The encoder uses the first 256 tokens, including special tokens, for each passag
 
 ## End-to-end answer evaluation
 
+For **all 14 practice and 42 validation cases**, see the [paired evaluation and grading rubric](docs/v2-evaluation.md). Use a new name for every run. The original four-case diagnostic below remains available.
+
 Run `python evaluate_answers.py` with the local Qwen model installed and Ollama running. Use `--model llama3.2` to evaluate the other supported answer model. The command prints JSON for four fictional practice questions. For each question it runs the default drafting and verification steps twice: once with Keyword search results and once with only the passages named in the practice key. The known-evidence run preserves the rank order of shared passages.
 
 For the two-part microphone question, a complete answer needs both **Friday at midnight** from `archive.md:007` and **blue locker** from `field.md:007`. The report records the ranked passages, numbered sentences supplied to the model, proposed claims, copied-quote checks, and claims displayed after verification. A copied deadline can pass citation checks and still miss the requested location. The scorer checks these specific extractive phrases and their source IDs. It is a diagnostic for these cases, not a general judge of answer quality.
@@ -185,7 +193,7 @@ GitHub Actions runs the Windows/Python 3.12 locked base environment, lint, forma
 Install the project dependencies above. From the project directory, start the local API in PowerShell and keep the terminal open:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 In a notebook on the same computer:
@@ -210,7 +218,7 @@ for warning in data["warnings"]:
     print(warning)
 ```
 
-Use the exact filename shown under **My notes**. Omit `filename` to search all private notes. Use `"collection": "harborlight"` and omit the filename to search the demo. The API reads the selected files on each request, ranks with Keywords, and returns up to three passages. An empty results list means no keyword matched. The service has no login; keep the loopback address when starting it. Stop it with Ctrl+C.
+Use the exact filename shown under **My notes**. Omit `filename` to search all private notes. Use `"collection": "harborlight"` and omit the filename to search the demo. The original request reads the selected files, ranks with Keywords and returns up to three passages. Set `"retrieval": "bm25"` to change methods or POST the same request to `/answer` to ask the local model. See [all six methods, health, metrics and error responses](docs/v2-api.md). The service has no login. Keep the loopback address and stop it with Ctrl+C.
 
 ## Retrieval evaluation
 
@@ -256,11 +264,13 @@ Run these from the project root with the development dependencies installed.
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip check
-& $python -m compileall -q app.py answers.py refusal.py protection.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py tests
-& $python -m ruff check .
-& $python -m ruff format --check .
-& $python -m ruff check --select S app.py answers.py refusal.py protection.py retrieval.py document_readers.py evaluate.py bm25.py embeddings.py combined.py rerank.py compare.py
-& $python -m pytest -q tests --cov=app --cov=answers --cov=refusal --cov=protection --cov=retrieval --cov=document_readers --cov=evaluate --cov=bm25 --cov=embeddings --cov=combined --cov=rerank --cov=compare --cov-report=term-missing --cov-fail-under=80
+$files = (Get-ChildItem -File *.py).Name
+$modules = Get-ChildItem -File *.py | ForEach-Object {"--cov=$($_.BaseName)"}
+& $python -m compileall -q @files tests
+& $python -m ruff check @files tests
+& $python -m ruff format --check @files tests
+& $python -m ruff check --select S @files
+& $python -m pytest -q -rs tests @modules --cov-report=term-missing --cov-fail-under=80
 & $python evaluate.py
 & $python -B compare.py
 ```

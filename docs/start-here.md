@@ -1,5 +1,7 @@
 # How Folio finds a passage
 
+For the 2.0 architecture and measured results, see the [release guide](v2-handoff.md). Start with the original search below. The extra controls are optional.
+
 Imagine you volunteer at a radio station. You borrowed a microphone. You remember reading a return deadline, but you have five files and no idea which one mentions it.
 
 **Folio is a search box for those files.** Type a question and it brings back the paragraphs most likely to help. You can read the original words and see where they came from. Everything runs on your computer.
@@ -49,6 +51,12 @@ For a book, select **My notes**. With multiple documents, **Search in** lets you
 | File | What it does |
 | --- | --- |
 | [app.py](../app.py) | Builds the Streamlit page, reads the question and displays highlighted passages. |
+| [api.py](../api.py) | Accepts local JSON requests and reports availability and timings. |
+| [service.py](../service.py) | Shares document loading, index selection and scoped search between the UI and API. |
+| [rewriting.py](../rewriting.py) | Validates an optional local paraphrase and can combine two rankings. |
+| [pipeline.py](../pipeline.py) | Prepares evidence, drafts answers and applies the same refusal rules in all clients. |
+| [rag_eval.py](../rag_eval.py) | Compares retrieved and oracle evidence. Keeps reviewer decisions separate from automatic checks. |
+| [profiling.py](../profiling.py) | Times individual stages and counts events without recording questions. |
 | [retrieval.py](../retrieval.py) | Opens files with `pathlib`, splits paragraphs, builds the index and counts points with `Counter`. |
 | [document_readers.py](../document_readers.py) | Turns PDF pages and Word paragraphs or table rows into searchable passages. It keeps page numbers for PDFs. |
 | [bm25.py](../bm25.py) | Builds an in-memory SQLite index and ranks paragraphs using BM25. |
