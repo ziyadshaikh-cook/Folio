@@ -58,6 +58,39 @@ def test_profiling_switch_and_timeout(monkeypatch):
     assert "folio_timeouts_total" in client.get("/metrics").text
 
 
+def test_total_includes_queue_when_profiling_is_off(monkeypatch):
+    import api
+
+    clock = [0.0]
+
+    def wait_for_slot(timeout):
+        clock[0] += 0.5
+        return True
+
+    monkeypatch.setenv("FOLIO_PROFILE", "0")
+    monkeypatch.setattr(api, "perf_counter", lambda: clock[0])
+    monkeypatch.setattr(api.inference, "acquire", wait_for_slot)
+    monkeypatch.setattr(api.inference, "release", lambda: None)
+    r = client.post(
+        "/answer", json={"collection": "harborlight", "query": "nomatch9876"}
+    )
+    assert r.json()["timings_ms"]["total"] == 500
+
+
+def test_load_server_uses_empty_collection_and_restores_settings(monkeypatch, tmp_path):
+    import retrieval
+    import embeddings
+
+    monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
+    (tmp_path / "fixture.txt").write_text("fictional fixture")
+    previous = embeddings.CACHE_DIR
+    with load_test.server():
+        assert retrieval.PRIVATE != tmp_path
+        assert not list(retrieval.note_files(retrieval.PRIVATE))
+        assert embeddings.CACHE_DIR != previous
+    assert retrieval.PRIVATE == tmp_path and embeddings.CACHE_DIR == previous
+
+
 def test_small_bounded_load_report_has_no_persisted_queries(monkeypatch):
     monkeypatch.setattr(load_test, "available", lambda: 2048)
     with pytest.raises(ValueError):
