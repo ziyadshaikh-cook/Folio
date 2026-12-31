@@ -1,0 +1,118 @@
+{
+  "retrieved": {
+    "reviewed": 42,
+    "reviewed_answerable": 30,
+    "reviewed_absent": 12,
+    "pending": 0,
+    "correct": {
+      "numerator": 11,
+      "denominator": 30,
+      "percent": 36.67
+    },
+    "partial": {
+      "numerator": 1,
+      "denominator": 30,
+      "percent": 3.33
+    },
+    "incorrect": {
+      "numerator": 0,
+      "denominator": 30,
+      "percent": 0.0
+    },
+    "false_refusal": {
+      "numerator": 18,
+      "denominator": 30,
+      "percent": 60.0
+    },
+    "correct_refusal": {
+      "numerator": 12,
+      "denominator": 12,
+      "percent": 100.0
+    },
+    "unsupported": {
+      "numerator": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "error": {
+      "numerator": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "unknown": {
+      "numerator": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "claim_support": {
+      "numerator": 14,
+      "denominator": 14,
+      "percent": 100.0
+    },
+    "unsupported_claims": 0,
+    "failures": {
+      "none": 23,
+      "citation_verification": 5,
+      "generation": 1,
+      "ranking": 12,
+      "retrieval": 1
+    }
+  },
+  "oracle": {
+    "reviewed": 42,
+    "reviewed_answerable": 30,
+    "reviewed_absent": 12,
+    "pending": 0,
+    "correct": {
+      "numerator": 11,
+      "denominator": 30,
+      "percent": 36.67
+    },
+    "partial": {
+      "numerator": 2,
+      "denominator": 30,
+      "percent": 6.67
+    },
+    "incorrect": {
+      "numerator": 0,
+      "denominator": 30,
+      "percent": 0.0
+    },
+    "false_refusal": {
+      "numerator": 17,
+      "denominator": 30,
+      "percent": 56.67
+    },
+    "correct_refusal": {
+      "numerator": 12,
+      "denominator": 12,
+      "percent": 100.0
+    },
+    "unsupported": {
+      "numerator": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "error": {
+      "numerator": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "unknown": {
+      "numerator": 0,
+      "denominator": 42,
+      "percent": 0.0
+    },
+    "claim_support": {
+      "numerator": 15,
+      "denominator": 15,
+      "percent": 100.0
+    },
+    "unsupported_claims": 0,
+    "failures": {
+      "none": 23,
+      "generation": 2,
+      "citation_verification": 17
+    }
+  }
+}

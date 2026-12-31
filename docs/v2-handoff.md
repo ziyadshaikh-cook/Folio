@@ -85,7 +85,7 @@ Real local Qwen 2.5 0.5B, original Keywords, default context and verification, n
 | Validation retrieved | 17/30 | 17/30 | 11/30 | 18/30 | 12/12 | 0/12 | 14/14 | 1,765 |
 | Validation oracle | — | 30/30 | 11/30 | 17/30 | 12/12 | 0/12 | 15/15 | 1,267 |
 
-Human-reviewed correctness, partial credit, unsupported claims and semantic citation support are pending for all 112 arm records. Exact matches can include extra text. Absent oracle cases receive no evidence and trivially refuse. Token counts for the evidence alone are unavailable. Practice P02 returned “behind the control room door” but missed “brass hooks”. Validation had 12 ranking failures and one candidate miss before preparation. With the correct evidence, 17 drafts still failed the verifier. Keep the refusal checks and investigate these drafts before changing search or claiming an improvement.
+[112 evaluations completed](../benchmarks/v2/answers/review.md) across 56 development questions in two modes. Exact matches can include extra text. Absent oracle cases receive no evidence and trivially refuse. Token counts for the evidence alone are unavailable. Practice P02 returned “behind the control room door” but missed “brass hooks”. Validation had 12 ranking failures and one candidate miss before preparation. With the correct evidence, 17 drafts still failed the verifier. Keep the refusal checks and investigate these drafts before changing search or claiming an improvement.
 
 ### Files and responsibilities
 

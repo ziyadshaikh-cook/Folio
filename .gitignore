@@ -17,3 +17,10 @@ htmlcov/
 *.docx
 private_notes/*
 !private_notes/.gitkeep
+
+# Local grading worksheets and duplicate run reports
+/benchmarks/v2/answers/human-*/
+/benchmarks/v2/answers/practice/report.json
+/benchmarks/v2/answers/practice/review.json
+/benchmarks/v2/answers/validation/report.json
+/benchmarks/v2/answers/validation/review.json
