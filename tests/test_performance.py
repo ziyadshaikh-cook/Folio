@@ -78,8 +78,8 @@ def test_total_includes_queue_when_profiling_is_off(monkeypatch):
 
 
 def test_load_server_uses_empty_collection_and_restores_settings(monkeypatch, tmp_path):
-    import retrieval
     import embeddings
+    import retrieval
 
     monkeypatch.setattr(retrieval, "PRIVATE", tmp_path)
     (tmp_path / "fixture.txt").write_text("fictional fixture")

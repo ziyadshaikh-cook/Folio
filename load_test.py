@@ -14,12 +14,14 @@ from http.client import HTTPConnection, HTTPException
 from pathlib import Path
 from threading import Thread
 from time import perf_counter, process_time, sleep
+from unittest.mock import patch
 
 import uvicorn
 
 import api
 import embeddings
 import profiling
+import retrieval
 from experiments import (
     dataset_hash,
     development_data,
@@ -83,7 +85,12 @@ def available():
 @contextmanager
 def server():
     # The OS assigns a free port. Never attach to an existing server.
-    with socket.socket() as sock, tempfile.TemporaryDirectory() as tmp:
+    with (
+        socket.socket() as sock,
+        tempfile.TemporaryDirectory() as tmp,
+        patch.object(retrieval, "PRIVATE", Path(tmp)),
+        patch.object(embeddings, "CACHE_DIR", Path(tmp) / "vectors"),
+    ):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
         config = uvicorn.Config(
@@ -96,8 +103,6 @@ def server():
         )
         instance = uvicorn.Server(config)
         worker = Thread(target=instance.run, kwargs={"sockets": [sock]}, daemon=True)
-        previous = embeddings.CACHE_DIR
-        embeddings.CACHE_DIR = Path(tmp)
         worker.start()
         try:
             until = perf_counter() + 12
@@ -109,7 +114,6 @@ def server():
         finally:
             instance.should_exit = True
             worker.join(timeout=100)
-            embeddings.CACHE_DIR = previous
 
 
 def send(port, workload, question, timeout):

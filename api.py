@@ -324,11 +324,11 @@ def execute(request):
     profile = profiling.CURRENT.get()
     if profile and profile.enabled:
         times.update(profile.ms)
-    times["total"] = (perf_counter() - start) * 1000 + times.get("queue", 0)
     return {**data, "timings_ms": times}
 
 
 def handle(request):
+    start = perf_counter()
     if not slots.acquire(blocking=False):
         raise HTTPException(429, "Busy. Try again shortly.")
     heavy = (
@@ -343,7 +343,9 @@ def handle(request):
                 acquired = inference.acquire(timeout=5)
             if not acquired:
                 raise HTTPException(429, "Local model busy.")
-        return execute(request)
+        response = execute(request)
+        response["timings_ms"]["total"] = (perf_counter() - start) * 1000
+        return response
     except service.UnknownFile as exc:
         raise HTTPException(404, "File not found in this collection.") from exc
     except sqlite3.Error as exc:
